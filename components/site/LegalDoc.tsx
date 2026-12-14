@@ -1,6 +1,6 @@
 import { renderInlineLinks } from "@/components/site/Faq";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageSection } from "@/lib/content";
+import type { PageCta, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
 // Shared body renderer for the legal pages (privacy, terms, cookies). The
@@ -12,10 +12,14 @@ export function LegalDoc({
   config,
   sections,
   heroText,
+  ctas,
 }: {
   config: SiteConfig;
   sections: PageSection[];
   heroText: string;
+  // A page that names its own closing action (about) renders it here instead
+  // of the shared back-to-tool link; legal pages keep the default.
+  ctas?: PageCta[];
 }) {
   const ui = uiStringsFor(config.language ?? "en");
   return (
@@ -35,9 +39,21 @@ export function LegalDoc({
           </section>
         ))}
         <p className="legal-tool-link">
-          <a className="quiet-link" href="/">
-            {ui.backToTool}
-          </a>
+          {ctas && ctas.length > 0
+            ? ctas.map((cta) => (
+                <a
+                  className={cta.primary ? "ss-primary" : "quiet-link"}
+                  href={cta.href}
+                  key={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))
+            : (
+              <a className="quiet-link" href="/">
+                {ui.backToTool}
+              </a>
+            )}
         </p>
       </div>
       <nav className="legal-index" aria-label={ui.onPageTitle}>

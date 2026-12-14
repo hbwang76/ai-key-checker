@@ -154,12 +154,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Audio Normalizer Online",
+      "description": "What Audio Normalizer Online is, who it is for, and how it works: free in-browser loudness normalization with no upload, no sign-up and no waiting.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-14",
+      "canonical": "/about/"
     }
   ],
   "nav": [
     {
       "label": "Normalizer",
       "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -684,6 +699,10 @@
     {
       "title": "Trust",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"
