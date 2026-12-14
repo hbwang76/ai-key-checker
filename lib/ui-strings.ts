@@ -12,13 +12,68 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  navLabel: "Site",
+  // legal pages
+  backToTool: "Back to the normalizer",
+  onPageTitle: "On this page",
+  // contact form
+  contactFormLabel: "Contact the site",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactStatusSent: "Thanks — your message is with us. If you asked for a reply, watch {email}.",
+  contactStatusError: "Something went wrong sending your message. Please try again.",
+  // normalizer: input
+  chooseFile: "Choose an audio file",
+  fileSelectedLabel: "File chosen",
+  dropHint: "MP3, WAV, FLAC, OGG, M4A or AAC — decoded on your device, never uploaded",
+  dropAria: "Audio normalizer: drop a file, pick a loudness target and export",
+  targetLabel: "Target loudness",
+  customLabel: "Custom target (LUFS)",
+  customPlaceholder: "e.g. −16",
+  formatLabel: "Export format",
+  formatWav: "WAV — uncompressed, for further editing",
+  formatMp3: "MP3 — smaller, ready to publish",
+  // normalizer: action
+  primaryNotReady: "Choose a file to start",
+  primaryReady: "Normalize and export",
+  primaryWorking: "Working…",
+  toolHint: "Nothing uploads. Measuring, gain and export all run in your browser.",
+  // normalizer: progress
+  progressLabel: "Normalization progress",
+  stageReading: "Reading and decoding your file",
+  stageMeasuring: "Measuring loudness (LUFS)",
+  stageApplying: "Applying the gain",
+  stageRemeasure: "Checking the new loudness",
+  stageEncodingWav: "Writing the WAV",
+  stageEncodingMp3: "Encoding the MP3",
+  // normalizer: result
+  beforeLabel: "Before",
+  afterLabel: "After",
+  lufsUnit: "LUFS",
+  gainLine: "Gain applied: {gain}",
+  limiterNote: "On target, with peaks held to −1 dBFS so nothing clips.",
+  onTarget: "On target.",
+  silentRepaired: "The file measured as digital silence, so it was repaired and exported unchanged at {target}. A silent file has no loudness to raise.",
+  silentUnchanged: "The file measured as digital silence, so it was exported unchanged at {target}. A silent file has no loudness to raise.",
+  waveformAria: "Waveform of the normalized file",
+  downloadWav: "Download WAV",
+  downloadMp3: "Download MP3",
+  measuredNote: "Measured with the same BS.1770 method streaming platforms use.",
+  // normalizer: errors and retry
+  retry: "Try again",
+  errorDecode: "This file could not be decoded. Try exporting it as WAV or MP3 and loading that instead.",
+  errorMp3: "The MP3 could not be encoded. Try the WAV export instead.",
+  errorCustom: "Enter a target between −40 and 0 LUFS.",
+  errorEmpty: "That file is empty. Choose an audio file with sound in it.",
+  errorNoWebAudio: "This browser cannot decode audio in the page. Try a current version of Chrome, Edge, Firefox or Safari.",
+  errorGeneric: "Something went wrong. Try the file again, or a different one.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -36,6 +91,11 @@ export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
+}
+
+/** Slot-filling shorthand the tools use: fmt(t.gainLine, { gain: "−3.2 dB" }). */
+export function fmt(template: string, values: Record<string, string | number>): string {
+  return formatMessage(template, values);
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */

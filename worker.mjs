@@ -156,10 +156,148 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------------------------------------------------------------------------
+// The site's own /api routes (owner-accounts.md). The pages call:
+//   POST /api/_site/events   — the in-page record lib/shipsite-events.ts sends
+//   POST /api/_site/contact  — the contact form (the bare /api/contact alias
+//                              is kept for older links)
+// Every other /api path answers 404 JSON, never a page.
+// ---------------------------------------------------------------------------
+
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+// Payment-lifecycle names belong to the payment platform's webhook, never to
+// a browser's beacon: a forged or doubled purchase row would sit in the
+// owner's revenue. Refuse them and store nothing.
+const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const CONTACT_WINDOW_MS = 60 * 60 * 1000;
+const CONTACT_WINDOW_MAX = 5;
+
+function randomId(prefix) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const byte of bytes) hex += byte.toString(16).padStart(2, "0");
+  return `${prefix}${hex}`;
+}
+
+function apiJson(body, status, extraHeaders) {
+  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...(extraHeaders ?? {}) };
+  if (!headers["set-cookie"]) delete headers["set-cookie"];
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+async function readJson(request) {
+  try {
+    const body = await request.json();
+    return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+  } catch {
+    return null;
+  }
+}
+
+async function eventsRoute(request, env) {
+  if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  if (!body) return apiJson({ error: "bad_json" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return apiJson({ error: "bad_name" }, 400);
+  if (REFUSED_EVENT_NAMES.has(name)) return apiJson({ error: "refused_name" }, 400);
+  const path = typeof body.path === "string" && body.path.length <= 512 ? body.path : "/";
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  let propsJson;
+  try {
+    propsJson = JSON.stringify(props);
+  } catch {
+    return apiJson({ error: "bad_props" }, 400);
+  }
+  if (propsJson.length > 4096) return apiJson({ error: "props_too_long" }, 400);
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(randomId("evt_"), name, path, propsJson, new Date().toISOString(), sid)
+      .run();
+  } catch (error) {
+    console.warn(`event_insert_failed: ${error?.message ?? error}`);
+    return apiJson({ error: "store_failed" }, 500);
+  }
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+}
+
+function visitorCookieId(request) {
+  const header = request.headers.get("cookie");
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === "ss_v" && /^[0-9a-f]{16}$/.test(rest.join("="))) return rest.join("=");
+  }
+  return null;
+}
+
+async function contactRoute(request, env) {
+  if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  if (!body) return apiJson({ error: "bad_json" }, 400);
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return apiJson({ error: "bad_email" }, 400);
+  }
+  if (!message || message.length > 5000) return apiJson({ error: "bad_message" }, 400);
+  // One visitor, one short burst per hour. The QA probe names its visit with
+  // x-shipsite-qa-visit, and that header is the rate key when present — never
+  // the address alone on a preview. A real visitor gets a first-party cookie
+  // on the first send; the address is only the last resort.
+  const cookieVisitor = visitorCookieId(request);
+  const qaVisit = request.headers.get("x-shipsite-qa-visit") ?? "";
+  const visitorKey = (qaVisit || cookieVisitor || `ip:${request.headers.get("cf-connecting-ip") ?? "unknown"}`).slice(0, 128);
+  const now = Date.now();
+  try {
+    const row = await env.DB.prepare("SELECT window_started_at, count FROM shipsite_contact_rate WHERE visitor_key = ?")
+      .bind(visitorKey)
+      .first();
+    const inWindow = Boolean(row) && now - Number(row.window_started_at) < CONTACT_WINDOW_MS;
+    const count = inWindow ? Number(row.count) : 0;
+    if (count >= CONTACT_WINDOW_MAX) return apiJson({ error: "rate_limited" }, 429);
+    const startedAt = inWindow ? Number(row.window_started_at) : now;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_rate (visitor_key, window_started_at, count) VALUES (?, ?, ?) ON CONFLICT (visitor_key) DO UPDATE SET window_started_at = excluded.window_started_at, count = excluded.count",
+    )
+      .bind(visitorKey, String(startedAt), count + 1)
+      .run();
+    const path = typeof body.path === "string" && body.path.length <= 512 ? body.path : "/";
+    const payload = { ...body, email, message };
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(randomId("msg_"), path, JSON.stringify(payload), new Date().toISOString())
+      .run();
+    const extra = cookieVisitor ? {} : { "set-cookie": `ss_v=${randomId("")}; Max-Age=31536000; Secure; SameSite=Lax; Path=/` };
+    return apiJson({ ok: true }, 200, extra);
+  } catch (error) {
+    console.warn(`contact_insert_failed: ${error?.message ?? error}`);
+    return apiJson({ error: "store_failed" }, 500);
+  }
+}
+
+async function handleApi(request, env, pathname) {
+  switch (pathname) {
+    case "/api/_site/events":
+      return eventsRoute(request, env);
+    case "/api/_site/contact":
+    case "/api/contact":
+      return contactRoute(request, env);
+    default:
+      return apiJson({ error: "not_found" }, 404);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The site's own /api routes answer from the Worker before the asset
+    // layer is asked; anything under /api/ the code below does not serve
+    // still answers 404 (never a page, never a redirect).
+    const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/")) return handleApi(request, env, pathname);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
