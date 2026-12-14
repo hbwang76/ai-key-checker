@@ -32,10 +32,10 @@ type RunResult = {
 };
 
 const PRESETS: { value: TargetValue; label: string }[] = [
-  { value: "-14", label: "-14" },
-  { value: "-16", label: "-16" },
-  { value: "-23", label: "-23" },
-  { value: "custom", label: "Custom" },
+  { value: "-14", label: "-14 LUFS (streaming)" },
+  { value: "-16", label: "-16 LUFS (podcast)" },
+  { value: "-23", label: "-23 LUFS (broadcast)" },
+  { value: "custom", label: "Custom LUFS…" },
 ];
 
 function formatDb(value: number | null): string {
@@ -340,6 +340,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
               type="file"
               id="source"
               name="source"
+              data-tool-input="source"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
               onChange={(e) => pickFile(e.target.files?.[0])}
               aria-label={ui.dropAria}
@@ -372,26 +373,26 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
               <span className="field-label" id="target-label">
                 {ui.targetLabel}
               </span>
-              <div className="target-preset" role="group" aria-labelledby="target-label">
+              <select
+                id="target"
+                name="target"
+                data-tool-input="target"
+                value={target}
+                onChange={(e) => setTarget(e.target.value as TargetValue)}
+                aria-labelledby="target-label"
+              >
                 {PRESETS.map((preset) => (
-                  <button
-                    key={preset.value}
-                    type="button"
-                    className="preset"
-                    data-value={preset.value}
-                    aria-pressed={target === preset.value}
-                    onClick={() => setTarget(preset.value)}
-                  >
+                  <option key={preset.value} value={preset.value}>
                     {preset.label}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
             </div>
             <div className="field">
               <label className="field-label" htmlFor="format">
                 {ui.formatLabel}
               </label>
-              <select id="format" name="format" value={format} onChange={(e) => setFormat(e.target.value as FormatValue)}>
+              <select id="format" name="format" data-tool-input="format" value={format} onChange={(e) => setFormat(e.target.value as FormatValue)}>
                 <option value="wav">{ui.formatWav}</option>
                 <option value="mp3">{ui.formatMp3}</option>
               </select>
@@ -404,6 +405,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
             <input
               id="custom-lufs"
               name="custom-lufs"
+              data-tool-input="custom-lufs"
               type="number"
               inputMode="decimal"
               min={-40}
@@ -473,6 +475,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
                 )}
                 {result.silent === false && (
                   <>
+                    <p className="gain-line">{fmt(ui.targetLine, { target: formatDb(result.targetUsed) })}</p>
                     <p className="gain-line">{fmt(ui.gainLine, { gain: formatDb(result.gainDb) })}</p>
                     <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />
                     <p className="ok">{result.limited ? ui.limiterNote : ui.onTarget}</p>

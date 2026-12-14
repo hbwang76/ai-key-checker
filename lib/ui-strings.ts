@@ -58,6 +58,7 @@ const primary = {
   afterLabel: "After",
   lufsUnit: "LUFS",
   gainLine: "Gain applied: {gain}",
+  targetLine: "Normalized to {target} LUFS.",
   limiterNote: "On target, with peaks held to −1 dBFS so nothing clips.",
   onTarget: "On target.",
   silentRepaired: "The file measured as digital silence, so it was repaired and exported unchanged at {target}. A silent file has no loudness to raise.",
