@@ -1,0 +1,694 @@
+{
+  "title": "Audio Normalizer Online — Free, No Upload",
+  "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
+  "brandName": "Audio Normalizer Online",
+  "domain": "ai-key-checker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Audio Normalization Online — Free, No Upload, No Sign-Up",
+    "description": "Free audio normalization online: measure your file's LUFS, pick a target loudness, and export MP3 or WAV. Nothing is uploaded — it all runs in your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Normalizer",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "63d0e24636dc5543513276f10f05a1a39e31482e1579b17120509273af551c6d",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:281106e15a1cb7c1c1f6078a6807494e182484d02142e6860410cea4363482b8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Audio Normalizer Online",
+    "description": "Write to Audio Normalizer Online about a result that looks wrong, a missing feature or a privacy request. The message form is the way to reach the site.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "df0bba8be9faf88a03038bd121de0115e932478ad303ceb4fa2e2c75971f6fa7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d4c1d21cc34aea528580a627123c45a89d75699efacd312da96fd3c12df22eb8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy — Your Files Never Leave Your Device",
+    "description": "Audio Normalizer Online privacy: audio files are processed in your browser and never uploaded. No accounts, no tracking cookies, nothing stored about you.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b87634e522c11cb8e38ad7f55ef55243cf71e66f08e3d720e9a3c3b81eeb2e71",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use",
+    "description": "Terms of use for Audio Normalizer Online: free browser-based audio normalization, provided as is, with no affiliation to the brands mentioned on the site.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b4071103d7f5f90fed110fc9791e02f32614bfb5e4713d0769f4b03d79b73725",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies",
+    "description": "Audio Normalizer Online sets no advertising or tracking cookies. What may be stored in your browser and how to clear it.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6bf96ee5cf7f58e6e40a51266ab4706fc391608ac731bfe06da21ef675f24c40",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-14"
+  }
+],
+  "nav": [
+  {
+    "label": "Normalizer",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#17191b",
+  "surface": "#202427",
+  "text": "#edeff1",
+  "accent": "#e8a33d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "why-browser",
+    "loudness-targets",
+    "compare",
+    "closing"
+  ],
+  "density": "compact",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#17191b",
+    "surface": "#202427",
+    "text": "#edeff1",
+    "accent": "#e8a33d",
+    "secondary": "#7dd3a0",
+    "gradient": {
+      "angle": 180,
+      "from": "#302a1f",
+      "to": "#564225"
+    },
+    "font": "'Public Sans',system-ui,sans-serif",
+    "headingFont": "'Familjen Grotesk',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0.7,0.3,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Hit -14 without a studio.",
+    "lede": "Drop in your file, pick a loudness target, and export — the audio never leaves your device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "loudness-normalizer"
+      },
+      {
+        "type": "hero",
+        "variant": "整屏工具台：一行紧凑标题之下一整块工具卡片占满首屏",
+        "motion": "结果出现时波形与数字 150ms 淡入上移"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "loudness-normalizer"
+        },
+        {
+          "type": "hero",
+          "variant": "工具台：h1 一行 + 整块工具卡，结果区在主按钮下原地出现",
+          "motion": "结果 150ms 淡入"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "三步各带一行说明，代码绘制的流程小图形",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "alert",
+                  "variant": "info",
+                  "label": "Your file never leaves your device — everything runs in this browser tab."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "对比式短段，逐条说明不上传的好处",
+          "source": "why-browser"
+        },
+        {
+          "type": "cards",
+          "variant": "三张平台目标卡，数字大字、平台名小字，复现目标线母题",
+          "source": "loudness-targets"
+        },
+        {
+          "type": "table",
+          "variant": "本站与上传式工具、桌面软件的三列对比表，移动端转为带标签的行卡",
+          "source": "compare"
+        },
+        {
+          "type": "group",
+          "variant": "深色收尾带，氛围图衬底，一个按钮回工具",
+          "source": "closing",
+          "children": [
+            {
+              "type": "actions",
+              "source": "closing",
+              "label": "Normalize a file now"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "联系页短英雄：h1 与一句说明，视觉重心即表单"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "loudness-normalizer",
+    "title": "Audio Normalizer",
+    "jtbd": "Decodes a local audio file in the browser, measures its integrated loudness (LUFS), applies the gain to reach the chosen target preset or custom value, and exports the normalized MP3 or WAV file; the file is never uploaded.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a 3-5 min podcast or music file, MP3 or WAV, 4-10 MB"
+        }
+      },
+      {
+        "id": "target",
+        "kind": "select",
+        "label": "Target loudness",
+        "required": true,
+        "options": [
+          {
+            "value": "-14",
+            "label": "-14 LUFS (streaming)"
+          },
+          {
+            "value": "-16",
+            "label": "-16 LUFS (podcast)"
+          },
+          {
+            "value": "-23",
+            "label": "-23 LUFS (broadcast)"
+          },
+          {
+            "value": "custom",
+            "label": "Custom LUFS…"
+          }
+        ]
+      },
+      {
+        "id": "custom-lufs",
+        "kind": "number",
+        "label": "Custom LUFS (-40 to 0)"
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "required": true,
+        "options": [
+          {
+            "value": "wav",
+            "label": "WAV (16-bit)"
+          },
+          {
+            "value": "mp3",
+            "label": "MP3"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Normalized audio file with a before/after loudness report",
+      "description": "结果卡片显示测得的 before → after LUFS、增益量与目标线波形；Download WAV / Download MP3 按钮导出归一化后的文件"
+    },
+    "acceptance": [
+      {
+        "id": "streaming-wav",
+        "given": {
+          "target": "-14",
+          "format": "wav"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "-14"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "download",
+            "target": "Download WAV",
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "podcast-mp3",
+        "given": {
+          "target": "-16",
+          "format": "mp3"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "-16"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "custom-target",
+        "given": {
+          "target": "custom",
+          "custom-lufs": "-18",
+          "format": "wav"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "-18"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "解码、测量、加增益与导出全部用 Web Audio API 在访客浏览器完成，音频字节零外传"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Decodes a local audio file in the browser, measures its integrated loudness (LUFS), applies the gain to reach the chosen target preset or custom value, and exports the normalized MP3 or WAV file; the file is never uploaded."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "faadea578d6d6889204116d918170db52cb1a7da4b26effac197c1f176c7f891",
+  "assetPlan": [
+  {
+    "path": "/images/entities/cut-audio-normalizer.svg",
+    "subject": "Cut Audio normalizer",
+    "purpose": "",
+    "alt": "Cut Audio normalizer",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cut-audio-normalizer",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mp3louder.svg",
+    "subject": "mp3louder.com",
+    "purpose": "",
+    "alt": "mp3louder.com",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mp3louder",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/online-audio-converter.svg",
+    "subject": "online-audio-converter.com (123apps)",
+    "purpose": "",
+    "alt": "online-audio-converter.com (123apps)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "online-audio-converter",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/audioalter.svg",
+    "subject": "Audioalter",
+    "purpose": "",
+    "alt": "Audioalter",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "audioalter",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#17191B;--surface:#202427;--surface-alt:#262B2E;--surface-deep:#1B1F22;--surface-raise:#2E363C;--text:#EDEFF1;--text-dim:#B9C0C4;--accent:#E8A33D;--accent-hover:#F0B258;--on-accent:#17191B;--success:#7DD3A0;--error:#E5765F;--line:#6E7780;--radius:10px;--radius-sm:6px;--font-heading:'Familjen Grotesk',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif}\n \nbody{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);height:52px;font-family:var(--font-heading);font-weight:600;font-size:17px;transition:background .15s cubic-bezier(.2,.7,.3,1),transform .15s cubic-bezier(.2,.7,.3,1),opacity .15s}\n.ss-primary:hover{background:var(--accent-hover)}\n.ss-primary:active{background:#D8952F;transform:scale(.98)}\n.ss-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px}\n.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}\n.ss-secondary,.choose,.target-preset button{background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius);height:44px;transition:background .15s,border-color .15s}\n.ss-secondary:hover,.choose:hover,.target-preset button:hover{background:var(--surface-raise);border-color:var(--text-dim)}\n.ss-secondary:active,.choose:active,.target-preset button:active{background:var(--surface-deep)}\n.ss-secondary:focus-visible,.choose:focus-visible,.target-preset button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.target-preset button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}\n.target-preset button[aria-disabled=true],[aria-disabled=true]{opacity:.5;cursor:not-allowed}\nselect,input,textarea{appearance:none;background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-sm);height:44px;font-family:var(--font-body);font-size:16px;width:100%}\nselect:hover,input:hover{background:var(--surface-raise);border-color:var(--text-dim)}\nselect:active,input:active{background:var(--surface-deep)}\nselect:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\nselect{background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat}\nselect:disabled,input:disabled{opacity:.5;cursor:not-allowed}\n.ss-drop{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface-alt)}\n.ss-drop:hover{background:var(--surface-raise);border-color:var(--text-dim)}\n.ss-drop.is-dragover{border:2px solid var(--accent);background:var(--accent-soft)}\n.slider{appearance:none;height:6px;border-radius:3px;background:var(--surface-deep)}\n.slider::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent);cursor:pointer}\n.slider::-webkit-slider-thumb:hover{transform:scale(1.1)}\n.slider:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \nhtml[data-state=empty] .result-part{display:none}\nhtml[data-state=empty] .target-preset button{opacity:.5}\nhtml[data-state=empty] .ss-tool select{opacity:.5}\nhtml[data-state=error] .err{display:flex}\n.err{display:none;align-items:flex-start;gap:10px;color:var(--error);font-size:15px;margin-top:14px}\n.err .retry{color:var(--text);text-decoration:underline;background:none;border:0;cursor:pointer;padding:0;font:inherit}\n@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\nhtml[data-state=done] #result{animation:rise .28s cubic-bezier(.2,.7,.3,1)}\nhtml[data-state=working] .bar i{transition:width .3s}\n \n@media(max-width:900px){table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:4px 0}td::before{content:attr(data-label);display:block;font-size:13px;color:var(--text-dim)}tr{padding:14px 0;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "loudness-normalizer"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Normalizer",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Audio Normalizer Online is an independent, ad-supported free tool. Your audio is processed in your browser and never uploaded. Not affiliated with any platform or software mentioned on this site."
+}

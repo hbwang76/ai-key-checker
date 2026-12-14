@@ -1,0 +1,55 @@
+{
+  "title": "Contact Audio Normalizer Online",
+  "description": "Write to Audio Normalizer Online about a result that looks wrong, a missing feature or a privacy request. The message form is the way to reach the site.",
+  "h1": "Contact",
+  "heroText": "This site has no team mailbox or phone line. The message form below reaches the person who runs it, and every message gets a reply.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages here are about the tool itself. Whatever the reason, say what you were doing and what you expected.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the file type, the loudness the tool measured and the target you chose, plus what you expected instead. Without those details a wrong result cannot be reproduced."
+        },
+        {
+          "title": "A missing feature or bug",
+          "body": "Describe the step where it went wrong, your browser and your device. Screenshots of the tool's screen help."
+        },
+        {
+          "title": "A privacy or data request",
+          "body": "There is nothing to delete, because files are never uploaded or stored. Write anyway if you need written confirmation of how the tool handles data."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Some requests fall outside what this tool is, and it is quicker to say so up front.",
+      "items": [
+        {
+          "title": "Recovering files",
+          "body": "The site never receives your audio, so a lost or mis-exported file cannot be recovered here. Keep your original before normalizing."
+        },
+        {
+          "title": "Copyright questions",
+          "body": "This site does not host or distribute audio and cannot advise on rights or licensing of other people's recordings."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Audio Normalizer Online",
+    "url": "https://site.example/contact/"
+  }
+}

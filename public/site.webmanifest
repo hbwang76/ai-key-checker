@@ -1,0 +1,16 @@
+{
+  "name": "Audio Normalizer Online",
+  "short_name": "Audio Normalizer Online",
+  "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17191b",
+  "theme_color": "#17191b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

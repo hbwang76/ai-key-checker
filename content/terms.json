@@ -1,0 +1,30 @@
+{
+  "title": "Terms of Use",
+  "description": "Terms of use for Audio Normalizer Online: free browser-based audio normalization, provided as is, with no affiliation to the brands mentioned on the site.",
+  "h1": "Terms of Use",
+  "heroText": "The terms below cover use of this free browser tool. Using the site means accepting them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "Use the tool for audio you have the right to process. Do not use the site to break the law or another service's rules, and do not attempt to interfere with how the site works. The tool is provided free of charge and there is no account to terminate: stop using the site whenever you like."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is, without any guarantee of results or fitness for a particular purpose. Loudness measurement is a technical estimate, and normalized output should be listened to before publishing. To the fullest extent the law allows, the site's operator is not liable for losses arising from use of the tool or reliance on its output."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independence and trademarks",
+      "body": "This site is independent and is not affiliated with, endorsed by or sponsored by any platform or brand its pages mention. Names such as platform loudness references are used to describe the task, and they remain the property of their owners. Links to other sites are provided for information, and this site is not responsible for their content."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/"
+  }
+}

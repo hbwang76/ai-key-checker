@@ -1,0 +1,31 @@
+{
+ "collection": "loudness-targets",
+ "observedAt": "2026-12-14T09:00:05.484Z",
+ "recordCount": 2,
+ "records": [
+  {
+   "name": "Spotify",
+   "fields": {
+    "loudness-target": "-14 LUFS",
+    "behavior-if-louder": "turns the track down",
+    "behavior-if-quieter": "turns the track up, which can reveal noise floor",
+    "recommendation": "normalize to -14 LUFS before upload for the most control",
+    "platform-type": "streaming platform",
+    "normalizes-uploads": "yes"
+   },
+   "sourceUrl": "https://cut.audio/normalizer/"
+  },
+  {
+   "name": "Podcasts",
+   "fields": {
+    "loudness-target": "-16 LUFS",
+    "recommending-platforms": "Apple Podcasts, Spotify for Podcasters",
+    "rationale": "speech has less dynamic range than music",
+    "listening-context": "listeners often use earbuds in noisy environments",
+    "comparison": "slightly quieter than music targets",
+    "benefit": "keeps every episode at a consistent loudness so listeners can listen hands-free"
+   },
+   "sourceUrl": "https://cut.audio/normalizer/"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Privacy — Your Files Never Leave Your Device",
+  "description": "Audio Normalizer Online privacy: audio files are processed in your browser and never uploaded. No accounts, no tracking cookies, nothing stored about you.",
+  "h1": "Privacy",
+  "heroText": "Short version: your audio is never uploaded. The tool works entirely in your browser, and this page explains what that means in practice.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-handle",
+      "title": "What the tool handles",
+      "body": "The only data the tool touches is the file you choose and the settings you pick.",
+      "items": [
+        {
+          "title": "Your audio file",
+          "body": "It is decoded, measured and normalized inside your browser. It is never transmitted to a server, never stored by this site, and it is gone from memory when you close or reload the page."
+        },
+        {
+          "title": "Your settings",
+          "body": "Your chosen target and export format live only in the page in front of you. Nothing about them is recorded."
+        }
+      ]
+    },
+    {
+      "id": "data-we-do-not-collect",
+      "title": "What is not collected",
+      "body": "There are no accounts here, so there is no sign-up data, no email list and no profile to build. The site sets no advertising or tracking cookies and does not buy or sell audience data. Standard technical records the hosting provider generates when serving the pages, such as request logs, are kept by the host for security and are outside this site's control."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to use them",
+      "body": "Because nothing personal is collected, there is normally nothing to access, correct or delete. If your local law gives you rights you want exercised in writing, or if you have a privacy question this page does not answer, use the contact page's message form and say it is a privacy request."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy",
+    "url": "https://site.example/privacy/"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "title": "Audio Normalization Online — Free, No Upload, No Sign-Up",
+  "description": "Free audio normalization online: measure your file's LUFS, pick a target loudness, and export MP3 or WAV. Nothing is uploaded — it all runs in your browser.",
+  "h1": "Audio normalization online",
+  "heroText": "Drop in a file, see how loud it actually is, and export it at the loudness your platform expects — free, with no sign-up, and the file never leaves your browser. There is no upload step because the whole job runs on your own device.",
+  "ctas": [
+    {
+      "label": "Normalize a file",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How your files stay private",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, and none of them sends your audio anywhere. The measuring, the gain adjustment and the export all happen in your browser.",
+      "steps": [
+        {
+          "title": "Choose your file",
+          "body": "Pick an MP3, WAV, FLAC or other common audio file from your device. It is decoded locally, so nothing is transmitted to a server."
+        },
+        {
+          "title": "See the loudness and set the target",
+          "body": "The tool measures your file's integrated loudness in LUFS, the unit streaming platforms use. Choose a preset target or enter a custom one."
+        },
+        {
+          "title": "Export at the right volume",
+          "body": "The tool applies the gain needed to hit your target loudness and exports a normalized MP3 or WAV, ready to publish."
+        }
+      ]
+    },
+    {
+      "id": "why-browser",
+      "title": "Why in-browser matters",
+      "body": "Most normalization sites ask you to upload your recording first. That means a wait, a size limit, and a copy of your audio sitting on someone else's server.",
+      "items": [
+        {
+          "title": "Free, with no sign-up",
+          "body": "The tool is free to use as often as you like. There is no account, no daily cap and no watermark on the output."
+        }
+      ]
+    },
+    {
+      "id": "loudness-targets",
+      "title": "What loudness should I target?",
+      "body": "Streaming platforms and podcast apps level the audio they serve, so the question is not how loud you can make a file but how close it sits to the platform's reference. Aim near the target and your episode or video will not be quietly turned down next to someone else's louder upload.",
+      "items": [
+        {
+          "title": "Podcasts",
+          "body": "Podcast platforms commonly sit around −16 to −18 LUFS, with −16 LUFS a widely used target for stereo episodes."
+        },
+        {
+          "title": "Music for streaming",
+          "body": "Music services generally reference about −14 LUFS. Mastering loudness is a separate craft; this tool gets a finished file onto target."
+        },
+        {
+          "title": "Video",
+          "body": "Online video commonly lands near −14 LUFS as well, with dialogue kept well above music in the mix."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "How this compares",
+      "body": "Free audio normalization online usually means uploading your recording to someone else's server first. These are the tools people most often land on for this job, with the difference that matters before you pick one.",
+      "table": {
+        "caption": "Normalizer tools compared",
+        "columns": [
+          "Tool",
+          "How it works",
+          "Cost"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cut Audio normalizer",
+              "Runs in the browser and measures LUFS; sells a Windows desktop app for batch work",
+              "Free"
+            ],
+            "status": "working",
+            "recordKey": "cut-audio-normalizer",
+            "evidenceRefs": [
+              "ev_025"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://cut.audio/normalizer"
+          },
+          {
+            "cells": [
+              "mp3louder.com",
+              "Browser-based decibel boost, up to 10 files at a time",
+              "Free, ad-supported"
+            ],
+            "status": "working",
+            "recordKey": "mp3louder",
+            "evidenceRefs": [
+              "ev_026"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://mp3louder.com/"
+          },
+          {
+            "cells": [
+              "online-audio-converter.com (123apps)",
+              "Uploads your file to its servers, where it is held for a few hours before deletion",
+              "Free; Premium $6/month across 51 apps"
+            ],
+            "status": "working",
+            "recordKey": "online-audio-converter",
+            "evidenceRefs": [
+              "ev_027"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://online-audio-converter.com/"
+          },
+          {
+            "cells": [
+              "Audioalter",
+              "Free tool set including a volume changer",
+              "Free, ad-supported"
+            ],
+            "status": "working",
+            "recordKey": "audioalter",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://audioalter.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "closing",
+      "title": "Normalize a file now",
+      "body": "The tool is right here on this page, and it never asks for an account. The rules for using the site are in the [terms of use](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this audio normalization really free?",
+      "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost and no usage limit. No account is needed and no sign-up appears at any point."
+    },
+    {
+      "question": "What is the difference between peak and loudness normalization?",
+      "answer": "Peak normalization only lifts the loudest sample to a ceiling, which says nothing about how loud the file feels. Loudness normalization measures perceived loudness in LUFS and adjusts the whole file to a target, which is how streaming and podcast platforms level audio."
+    },
+    {
+      "question": "Which export formats can I get?",
+      "answer": "MP3 and WAV. WAV keeps your file uncompressed for further editing; MP3 is a smaller file ready to publish straight away."
+    },
+    {
+      "question": "What if a result looks wrong?",
+      "answer": "Very quiet or heavily compressed files can measure oddly, and a target set far from the file's current loudness can sound uneven. Check the measured LUFS against your target and try a closer one. If the result still looks wrong, tell us through the [contact page](/contact/) and include the file type, the measured value and the target you chose."
+    },
+    {
+      "question": "Are my files stored anywhere?",
+      "answer": "No. The file is read and processed entirely inside your browser and is never transmitted to a server, so there is no stored copy to request or delete. See the [privacy page](/privacy/) for the full detail."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Audio Normalizer Online",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Audio Normalizer Online",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audio Normalizer Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this audio normalization really free?",
+            "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost and no usage limit. No account is needed and no sign-up appears at any point."
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between peak and loudness normalization?",
+            "answer": "Peak normalization only lifts the loudest sample to a ceiling, which says nothing about how loud the file feels. Loudness normalization measures perceived loudness in LUFS and adjusts the whole file to a target, which is how streaming and podcast platforms level audio."
+          },
+          {
+            "@type": "Question",
+            "name": "Which export formats can I get?",
+            "answer": "MP3 and WAV. WAV keeps your file uncompressed for further editing; MP3 is a smaller file ready to publish straight away."
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "answer": "Very quiet or heavily compressed files can measure oddly, and a target set far from the file's current loudness can sound uneven. Check the measured LUFS against your target and try a closer one. If the result still looks wrong, tell us through the contact page and include the file type, the measured value and the target you chose."
+          },
+          {
+            "@type": "Question",
+            "name": "Are my files stored anywhere?",
+            "answer": "No. The file is read and processed entirely inside your browser and is never transmitted to a server, so there is no stored copy to request or delete. See the privacy page for the full detail."
+          }
+        ]
+      }
+    ]
+  }
+}
