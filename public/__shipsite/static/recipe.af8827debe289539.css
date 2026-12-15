@@ -5,17 +5,17 @@ body{background:var(--background);color:var(--text);font-family:var(--font-body)
 .ss-primary:hover{background:var(--accent-hover)}
 .ss-primary:active{background:#D8952F;transform:scale(.98)}
 .ss-primary:focus-visible{outline:2px solid var(--text);outline-offset:2px}button{cursor:pointer}
-.ss-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.ss-primary[aria-disabled=true]{opacity:1;cursor:not-allowed}
 .ss-secondary,.choose{background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius);height:44px;transition:background .15s,border-color .15s;cursor:pointer}
 .ss-secondary:hover,.choose:hover{background:var(--surface-raise);border-color:var(--text-dim)}
 .ss-secondary:active,.choose:active{background:var(--surface-deep)}
 .ss-secondary:focus-visible,.choose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [aria-disabled=true]{opacity:.5;cursor:not-allowed}
-select,input,textarea{appearance:none;background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-sm);height:44px;font-family:var(--font-body);font-size:16px;width:100%}
+select,input,textarea{appearance:none;background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-sm);height:44px;font-family:var(--font-body);font-size:16px;width:100%;padding-inline:var(--space-s)}
 select:hover,input:hover{background:var(--surface-raise);border-color:var(--text-dim)}
 select:active,input:active{background:var(--surface-deep)}
 select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--text-dim) 50%),linear-gradient(135deg,var(--text-dim) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer;padding-inline:var(--space-s) var(--space-m)}
 select:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 .ss-drop{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface-alt)}
 .ss-drop:hover{background:var(--surface-raise);border-color:var(--text-dim)}
@@ -34,5 +34,14 @@ html[data-state=error] .err{display:flex}
 html[data-state=done] #result{animation:rise .28s cubic-bezier(.2,.7,.3,1)}
 html[data-state=working] .bar i{transition:width .3s}
  
+.faq-list{gap:var(--space-2xs-xs)}
+.faq-list .ss-faq-item{border-block-end:0}
+
+/* First screen (P4): the whole tool fits one 900px desktop screen before running; the primary control reads on mobile before a file is chosen */
+.site-main .ss-tool{padding:var(--space-s-m)}
+.site-main .ss-tool-body{gap:var(--space-s-m)}
+.site-main .ss-tool-part{gap:var(--space-2xs-xs)}
+.site-main .ss-drop{min-block-size:8rem;padding:var(--space-s) var(--space-m)}
+.site-main .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:var(--space-2xs-xs)}
 @media(max-width:900px){table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:4px 0}td::before{content:attr(data-label);display:block;font-size:13px;color:var(--text-dim)}tr{padding:14px 0;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

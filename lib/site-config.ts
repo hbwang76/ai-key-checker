@@ -137,6 +137,23 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** The owner's analytics tags, kept current by Shipsite. The loader component
+ * (components/AnalyticsTags.tsx) appends each configured tag on the production
+ * build only; absent here, no analytics tag is ever rendered. */
+export type AnalyticsTagsConfig = {
+  /** GA4 measurement id (G-…). */
+  ga4?: string;
+  /** Google Tag Manager container id (GTM-…). */
+  gtm?: string;
+  /** Microsoft Clarity project id. */
+  clarity?: string;
+  /** Cloudflare Web Analytics beacon token. */
+  cloudflare?: string;
+  /** Plausible: either the site's domain (the vendor's default script) or an
+   * object carrying the script src the build points at plus the domain. */
+  plausible?: { src?: string; domain?: string } | string;
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -201,6 +218,8 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics tags (see AnalyticsTagsConfig); rendered on the production build only. */
+  analyticsTags?: AnalyticsTagsConfig;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
