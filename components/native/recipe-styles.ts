@@ -69,7 +69,6 @@ body {
   z-index: 20;
   background: rgba(11, 15, 23, 0.8);
   backdrop-filter: blur(12px);
-  border-block-end: 1px solid var(--line);
 }
 .chrome-bar {
   display: flex;
@@ -279,7 +278,7 @@ body {
   transition: box-shadow 0.2s, filter 0.2s;
 }
 .ss-primary:hover { box-shadow: var(--shadow-glow); filter: brightness(1.08); }
-.ss-primary[aria-disabled="true"] { opacity: 0.6; box-shadow: none; filter: none; }
+.ss-primary[aria-disabled="true"] { opacity: 1; cursor: not-allowed; box-shadow: none; filter: none; }
 .ss-secondary, .quiet-link {
   display: inline-flex;
   align-items: center;
@@ -364,6 +363,11 @@ body {
 .retry:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 /* ── FAQ ──────────────────────────────────────────────────────────────── */
+/* Hairlines are off (only real tables and form fields keep lines): sections
+   separate with space, a tone step or scale. Overrides the kit's FAQ rules. */
+.ss-faq { border-block-start: 0; gap: var(--space-xs-s); }
+.ss-faq-item { border-block-end: 0; }
+main :where(.ss-faq-item, details:not([class], .ss-tool details)) { border-block-end: 0; border-block-start: 0; }
 .ss-faq-item > summary { transition: color 0.2s; border-radius: var(--radius-sm); }
 .ss-faq-item > summary:hover { color: var(--accent-hover); }
 .ss-faq-item > summary::after {
@@ -398,7 +402,6 @@ body {
 /* ── Footer ───────────────────────────────────────────────────────────── */
 .site-footer {
   margin-block-start: var(--space-xl);
-  border-block-start: 1px solid var(--line);
   background: var(--surface-deep);
 }
 .chrome-foot {
