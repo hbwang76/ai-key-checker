@@ -36,9 +36,9 @@ export function FaqBlock({
   return (
     <section className="block faq-block" id="faq">
       <h2>{title}</h2>
-      <div className="faq-list">
+      <div className="faq-list ss-faq">
         {items.map((item) => (
-          <details key={item.question}>
+          <details key={item.question} className="ss-faq-item">
             <summary>{item.question}</summary>
             <p>{renderInlineLinks(item.answer)}</p>
           </details>

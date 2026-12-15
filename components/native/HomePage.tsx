@@ -99,9 +99,6 @@ function CompareSection({ section }: { section: PageSection }) {
 function ClosingSection({ section, ctas }: { section: PageSection; ctas: { label: string; href: string; primary?: boolean }[] }) {
   return (
     <section className="closing" id={section.id}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="closing-bg" src="/images/console-closing.svg" alt="" aria-hidden="true" />
-      <div className="closing-scrim" aria-hidden="true" />
       <div className="closing-inner">
         <h2>{section.title}</h2>
         <p>{renderInlineLinks(section.body)}</p>
@@ -156,8 +153,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="page-blocks">
           <section className="hero" id="tool">
             <h1>{content.h1}</h1>
-            <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>
             <NormalizerTool ui={ui} />
+            <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>
           </section>
           {blocks.map((section) => (
             <HomeSection key={section.id} section={section} ctas={content.ctas} />

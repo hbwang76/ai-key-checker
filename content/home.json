@@ -5,14 +5,9 @@
   "heroText": "Drop in a file, see how loud it actually is, and export it at the loudness your platform expects — free, with no sign-up, and the file never leaves your browser. There is no upload step because the whole job runs on your own device.",
   "ctas": [
     {
-      "label": "Normalize a file",
-      "href": "/",
+      "label": "Choose a file to start",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "How your files stay private",
-      "href": "/privacy/",
-      "primary": false
     }
   ],
   "sections": [
@@ -140,7 +135,7 @@
     {
       "id": "closing",
       "title": "Normalize a file now",
-      "body": "The tool is right here on this page, and it never asks for an account. The rules for using the site are in the [terms of use](/terms/)."
+      "body": "The tool is at the top of this page: drop in a file, pick a target loudness, and export MP3 or WAV — nothing is uploaded at any step."
     }
   ],
   "faq": [
