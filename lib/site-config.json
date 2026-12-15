@@ -722,5 +722,11 @@
       ]
     }
   ],
-  "footerNote": "Audio Normalizer Online is an independent, ad-supported free tool. Your audio is processed in your browser and never uploaded. Not affiliated with any platform or software mentioned on this site."
+  "footerNote": "Audio Normalizer Online is an independent, ad-supported free tool. Your audio is processed in your browser and never uploaded. Not affiliated with any platform or software mentioned on this site.",
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "loudnorm.com"
+    }
+  }
 }
