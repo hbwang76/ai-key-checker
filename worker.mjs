@@ -156,6 +156,65 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Canonical-host hygiene for static public pages (production only). The
+// owner's domain serves both the apex and www; NEXT_PUBLIC_SITE_URL names
+// the canonical one, and the other twin is moved to it with a permanent
+// redirect so search engines keep one host. Everything uncertain is skipped,
+// never guessed:
+//  - preview and non-production never redirect,
+//  - only GET/HEAD (a form POST or webhook is passed through untouched),
+//  - the configured site URL must be an https origin at its root with a
+//    public, non-platform hostname (no workers.dev / pages.dev / localhost),
+//  - only the other twin of the canonical host is moved; an unrelated host,
+//    a non-https scheme or an explicit port is served as it arrived,
+//  - only static public page paths (plain path segments, robots.txt,
+//    sitemap.xml) move — /api/, auth, payment, billing, account and admin
+//    paths never do, and neither does any URL carrying code/token/state/
+//    session_id (OAuth and checkout return trips).
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Retained stylesheet: hashed public CSS is immutable, but a deploy that
+// loses a build's files answers 404 and a cached page keeps requesting the
+// old hash. Production retains each 200 text/css answer for those hashed
+// paths in the edge cache (through ctx.waitUntil, so delivery never waits
+// for the write) and, on a production 404, restores the exact retained copy.
+// Cache availability never blocks asset delivery; preview is untouched.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // ---------------------------------------------------------------------------
 // The site's own /api routes (owner-accounts.md). The pages call:
 //   POST /api/_site/events   — the in-page record lib/shipsite-events.ts sends
@@ -290,7 +349,7 @@ async function handleApi(request, env, pathname) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own /api routes answer from the Worker before the asset
@@ -298,7 +357,20 @@ export default {
     // still answers 404 (never a page, never a redirect).
     const { pathname } = new URL(request.url);
     if (pathname.startsWith("/api/")) return handleApi(request, env, pathname);
-    const response = await env.ASSETS.fetch(request);
+    // Static public pages only, production only, after the custom /api
+    // routes: the canonical host is never reached here, so only the www
+    // twin (or, were the canonical www, the apex) is redirected. API,
+    // payment, auth and query-string-bearing requests never come this far
+    // or are refused by the helper itself.
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) return new Response(null, { status: 301, headers: { Location: hostRedirect, "Cache-Control": "public, max-age=3600" } });
+    let response = await env.ASSETS.fetch(request);
+    // A hashed stylesheet the asset layer has lost is answered from the
+    // retained copy in cache; a fresh one is retained there through the
+    // execution context. Awaited here, before the headers below are
+    // applied, so whatever retainedStyle restores gets the same security
+    // and cache headers a freshly served asset gets.
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
