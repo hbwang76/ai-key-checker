@@ -23,7 +23,6 @@ export const recipeStyles: string = `
   --radius: 16px;
   --radius-sm: 10px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-glow: 0 10px 30px rgba(113, 80, 244, 0.35);
   --font-heading: 'Familjen Grotesk', system-ui, sans-serif;
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
@@ -37,10 +36,7 @@ body {
   font-size: var(--step-0);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(60rem 42rem at 85% -12%, rgba(113, 80, 244, 0.13), transparent 60%),
-    radial-gradient(48rem 34rem at -8% 18%, rgba(196, 115, 255, 0.08), transparent 60%),
-    var(--background);
+  background: var(--background);
   background-attachment: fixed;
 }
 
@@ -190,9 +186,14 @@ body {
 .ss-tool {
   position: relative;
   text-align: left;
-  background: linear-gradient(180deg, rgba(113, 80, 244, 0.11), rgba(18, 25, 38, 0) 36%), var(--surface);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
+/* The kit stylesheet centres the drop zone's and the buttons' labels; this
+   component keeps one alignment (left) per the post-launch alignment finding. */
+.ss-tool .ss-drop,
+.ss-tool .ss-primary,
+.ss-tool .ss-secondary { text-align: left; }
 .ss-drop {
   display: flex;
   flex-direction: column;
@@ -204,7 +205,6 @@ body {
   border: 2px dashed var(--accent);
   border-radius: 14px;
   background: var(--accent-soft);
-  text-align: center;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
@@ -212,7 +212,6 @@ body {
 .ss-drop.is-dragover {
   border-style: solid;
   background: rgba(113, 80, 244, 0.28);
-  box-shadow: var(--shadow-glow);
 }
 .drop-input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
 .ss-drop:has(.drop-input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -279,7 +278,7 @@ body {
   padding-inline: var(--space-l);
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  background: var(--accent);
   color: var(--on-accent);
   font-family: var(--font-heading);
   font-size: var(--step-0);
@@ -402,7 +401,7 @@ main :where(.ss-faq-item, details:not([class], .ss-tool details)) { border-block
   display: grid;
   gap: var(--space-s-m);
   padding: var(--space-2xl) var(--space-l-xl);
-  background: linear-gradient(135deg, rgba(113, 80, 244, 0.15), rgba(196, 115, 255, 0.07));
+  background: var(--surface-raise);
   border: 1px solid var(--line-strong);
   border-radius: 24px;
   box-shadow: var(--shadow-card);
