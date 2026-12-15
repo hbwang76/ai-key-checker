@@ -199,7 +199,6 @@
     "sectionSequence": [
       "tool",
       "how-it-works",
-      "why-browser",
       "loudness-targets",
       "compare",
       "closing"
@@ -737,7 +736,6 @@
     "font": "'Public Sans',system-ui,sans-serif",
     "headingFont": "'Familjen Grotesk',system-ui,sans-serif"
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2M280QH93F",
     "plausible": {

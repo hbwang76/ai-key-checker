@@ -31,17 +31,6 @@
       ]
     },
     {
-      "id": "why-browser",
-      "title": "Why in-browser matters",
-      "body": "Most normalization sites ask you to upload your recording first. That means a wait, a size limit, and a copy of your audio sitting on someone else's server.",
-      "items": [
-        {
-          "title": "Free, with no sign-up",
-          "body": "The tool is free to use as often as you like. There is no account, no daily cap and no watermark on the output."
-        }
-      ]
-    },
-    {
       "id": "loudness-targets",
       "title": "What loudness should I target?",
       "body": "Streaming platforms and podcast apps level the audio they serve, so the question is not how loud you can make a file but how close it sits to the platform's reference. Aim near the target and your episode or video will not be quietly turned down next to someone else's louder upload.",
@@ -141,7 +130,7 @@
   "faq": [
     {
       "question": "Is this audio normalization really free?",
-      "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost and no usage limit. No account is needed and no sign-up appears at any point."
+      "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost, no usage limit and no watermark on the output. No account is needed and no sign-up appears at any point."
     },
     {
       "question": "What is the difference between peak and loudness normalization?",
@@ -191,7 +180,7 @@
           {
             "@type": "Question",
             "name": "Is this audio normalization really free?",
-            "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost and no usage limit. No account is needed and no sign-up appears at any point."
+            "answer": "Yes. Every step runs in your browser on your own device, so there is no per-use cost, no usage limit and no watermark on the output. No account is needed and no sign-up appears at any point."
           },
           {
             "@type": "Question",

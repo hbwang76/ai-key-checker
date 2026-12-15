@@ -186,6 +186,7 @@ body {
 /* ── Tool card ────────────────────────────────────────────────────────── */
 .ss-tool {
   position: relative;
+  text-align: left;
   background: linear-gradient(180deg, rgba(113, 80, 244, 0.11), rgba(18, 25, 38, 0) 36%), var(--surface);
   box-shadow: var(--shadow-card);
 }
@@ -197,7 +198,7 @@ body {
   gap: var(--space-xs-s);
   min-block-size: 13rem;
   padding: var(--space-l-xl);
-  border: 2px dashed rgba(113, 80, 244, 0.45);
+  border: 2px dashed var(--accent);
   border-radius: 14px;
   background: var(--accent-soft);
   text-align: center;
@@ -217,11 +218,23 @@ body {
   block-size: 3.25rem;
   padding: 0.85rem;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 4px 14px rgba(113, 80, 244, 0.35);
 }
-.choose { font-family: var(--font-heading); font-size: var(--step-1); font-weight: 600; color: var(--text); }
+.choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding-inline: var(--space-l);
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-heading);
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 .drop-file { font-size: var(--step--1); font-weight: 500; color: var(--text-dim); }
 .drop-hint { font-size: var(--step--1); color: var(--text-dim); max-inline-size: 34rem; }
 
@@ -271,10 +284,9 @@ body {
   letter-spacing: 0.01em;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(113, 80, 244, 0.3);
-  transition: box-shadow 0.2s, filter 0.2s;
+  transition: filter 0.2s;
 }
-.ss-primary:hover { box-shadow: var(--shadow-glow); filter: brightness(1.08); }
+.ss-primary:hover { filter: brightness(1.08); }
 .ss-primary[aria-disabled="true"] { opacity: 1; cursor: not-allowed; box-shadow: none; filter: none; }
 .ss-secondary, .quiet-link {
   display: inline-flex;
@@ -293,7 +305,7 @@ body {
   transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 .ss-secondary:hover, .quiet-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); }
-.tool-hint { color: var(--text-dim); font-size: var(--step--1); text-align: center; }
+.tool-hint { color: var(--text-dim); font-size: var(--step--1); }
 
 /* ── Result, progress, error ──────────────────────────────────────────── */
 .result-part {
