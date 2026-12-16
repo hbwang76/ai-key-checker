@@ -31,6 +31,17 @@
       ]
     },
     {
+      "id": "why-browser",
+      "title": "Why in-browser matters",
+      "body": "Most normalization sites ask you to upload your recording first. That means a wait, a size limit, and a copy of your audio sitting on someone else's server.",
+      "items": [
+        {
+          "title": "Free, with no sign-up",
+          "body": "The tool is free to use as often as you like. There is no account, no daily cap and no watermark on the output."
+        }
+      ]
+    },
+    {
       "id": "loudness-targets",
       "title": "What loudness should I target?",
       "body": "Streaming platforms and podcast apps level the audio they serve; aim near the target below and your file will not be quietly turned down next to a louder upload. The [FAQ](#faq) covers peak versus loudness normalization.",
