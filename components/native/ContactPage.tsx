@@ -48,12 +48,23 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               ) : null}
             </section>
           ))}
-          <p className="legal-tool-link">
-            <a className="quiet-link" href="/">
-              {ui.backToTool}
-            </a>
-          </p>
         </div>
+        {/* The page ends on the site's own job, not the form: one line and the
+            next real route — the normalizer. A direct child of main so it reads
+            as the page's last section, reusing the home closing band classes. */}
+        <section className="closing">
+          <div className="closing-inner">
+            <p>
+              Whatever brought you here, the way back is the tool itself: free, with no
+              sign-up, and your audio never leaves your browser.
+            </p>
+            <div className="closing-ctas">
+              <a className="ss-primary closing-btn" href="/">
+                {ui.backToTool}
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
