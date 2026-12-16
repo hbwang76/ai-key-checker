@@ -8,6 +8,7 @@ import { encodeWav16 } from "@/lib/audio/wav";
 import { encodeMp3 } from "@/lib/audio/mp3";
 import { ToolError } from "@/lib/audio/types";
 import { fmt, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 // The loudness normalizer: one file in, a BS.1770-4 measurement, the gain to
 // the chosen target with a look-ahead limiter where peaks would clip, and the
@@ -483,7 +484,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
                 )}
                 {result.silent !== false && <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />}
                 <p className="download-row">
-                  <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind}>
+                  <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind} onClick={() => track("export", { format: result.kind })}>
                     {result.kind === "wav" ? ui.downloadWav : ui.downloadMp3}
                   </a>
                 </p>

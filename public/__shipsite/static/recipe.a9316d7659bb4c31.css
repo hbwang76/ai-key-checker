@@ -122,8 +122,6 @@ body {
 .chrome-nav a:hover { color: var(--text); background: var(--accent-soft); }
 /* ── Reading measure: one column for headings across every native page ── */
 :where(.site-main) :where(h1, h2, h3, h4) { max-inline-size: var(--ss-measure, 68ch); }
-.hero h1 { margin-inline: auto; }
-
 /* ── Scannable step cards: badge + title on one line ──────────────────── */
 .step-top { display: flex; align-items: center; gap: var(--space-xs-s); margin-block: 0 var(--space-2xs); }
 .step-top h3 { margin-block: 0; }
@@ -175,7 +173,7 @@ body {
 .lufs-scale { max-inline-size: 34rem; margin-inline: auto; }
 .lufs-track {
   position: relative;
-  margin-block-start: 4.25rem;
+  margin-block-start: 6rem;
   block-size: 0.75rem;
   border-radius: 999px;
   background: var(--surface-raise);
@@ -198,6 +196,11 @@ body {
   border-radius: 1px;
   background: var(--accent-hover);
 }
+/* Alternate marks sit one step higher so neighbouring values ("-14", "-16")
+   never cover each other; the longer tick keeps each label anchored to the
+   track it belongs to. */
+.lufs-mark:nth-child(2n) { transform: translateX(-50%) translateY(-1.5rem); }
+.lufs-mark:nth-child(2n)::after { block-size: 2.5rem; }
 .lufs-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lufs-name { color: var(--text-dim); font-size: var(--step--1); }
 .lufs-ends { display: flex; justify-content: space-between; margin-block-start: var(--space-2xs); }
@@ -224,7 +227,7 @@ body {
 .block { padding-block: var(--ss-section); }
 .hero { display: flex; flex-direction: column; gap: var(--space-m-l); padding-block: var(--space-xl-2xl) var(--ss-section); }
 .hero h1 { text-align: center; text-wrap: balance; }
-.hero-intro { margin-inline: auto; text-align: center; color: var(--text-dim); }
+.hero-intro { text-align: center; color: var(--text-dim); }
 .block-lede { color: var(--text-dim); }
 .page-updated { margin-block: 0; color: var(--text-dim); font-size: var(--step--1); }
 .page-updated time { color: var(--text); font-variant-numeric: tabular-nums; }
