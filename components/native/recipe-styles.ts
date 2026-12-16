@@ -202,8 +202,8 @@ body {
 /* Alternate marks sit one step higher so neighbouring values ("-14", "-16")
    never cover each other; the longer tick keeps each label anchored to the
    track it belongs to. */
-.lufs-mark:nth-child(2n) { transform: translateX(-50%) translateY(-1.5rem); }
-.lufs-mark:nth-child(2n)::after { block-size: 2.5rem; }
+.lufs-mark:nth-child(even) { transform: translateX(-50%) translateY(-1.5rem); }
+.lufs-mark:nth-child(even)::after { block-size: 2.5rem; }
 .lufs-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lufs-name { color: var(--text-dim); font-size: var(--step--1); }
 .lufs-ends { display: flex; justify-content: space-between; margin-block-start: var(--space-2xs); }
