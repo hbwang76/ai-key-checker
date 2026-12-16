@@ -165,12 +165,27 @@
       "navLabel": "About",
       "lastModified": "2026-12-14",
       "canonical": "/about/"
+    },
+    {
+      "path": "/loudness-normalization/",
+      "contentKey": "loudness-normalization",
+      "role": "landing_variant",
+      "title": "Loudness Normalization Online — No Upload, -14/-16/-23 LUFS",
+      "description": "Hit platform loudness targets (-14/-16/-23 LUFS) without uploading. Your browser measures LUFS, applies the gain and exports MP3/WAV — files never leave your device.",
+      "index": true,
+      "navLabel": "Loudness Normalization",
+      "lastModified": "2026-12-16",
+      "canonical": "/loudness-normalization/"
     }
   ],
   "nav": [
     {
       "label": "Normalizer",
       "href": "/"
+    },
+    {
+      "label": "Loudness Normalization",
+      "href": "/loudness-normalization/"
     },
     {
       "label": "About",

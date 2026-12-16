@@ -14,7 +14,7 @@
     {
       "id": "what-it-is",
       "title": "What this is",
-      "body": "Audio Normalizer Online is a free online loudness tool. You give it a file, it measures how loud the audio actually is, normalizes it to the loudness target you pick, and hands you back the finished file. The whole job happens in one page in your browser — there is nothing to install and no pipeline behind it."
+      "body": "Audio Normalizer Online is a free online loudness tool. You give it a file, it measures how loud the audio actually is, normalizes it to the loudness target you pick, and hands you back the finished file. The whole job happens in one page in your browser — there is nothing to install and no pipeline behind it. For the specific loudness targets platforms expect, the [loudness normalization guide](/loudness-normalization/) walks through -14 streaming, -16 podcast and -23 broadcast and how to hit each one."
     },
     {
       "id": "who-it-is-for",
