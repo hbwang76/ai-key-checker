@@ -736,8 +736,10 @@
     "font": "'Public Sans',system-ui,sans-serif",
     "headingFont": "'Familjen Grotesk',system-ui,sans-serif"
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2M280QH93F",
+    "cloudflare": "acdf060de2584ccbae53aa11479c0ae1",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "loudnorm.com"
