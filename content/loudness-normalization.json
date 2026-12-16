@@ -99,7 +99,7 @@
     },
     {
       "question": "Does my file get uploaded?",
-      "answer": "No. Measurement, gain and export all run in your browser, and no upload request is ever made. Your file stays on your device from start to finish."
+      "answer": "No. And the flip side of that: nothing is kept, either. While the page is open you can switch the target and re-export as many times as you like without picking the file again, but a refresh starts over from an empty tool — so export your result before you leave."
     },
     {
       "question": "Does loudness normalization change audio quality?",
