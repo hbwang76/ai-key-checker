@@ -25,6 +25,23 @@ export function renderInlineLinks(text: string): ReactNode {
   return parts.length === 1 ? parts[0] : parts;
 }
 
+// A body paragraph split across `body` + `bodyMore[]` renders as one
+// scannable run of paragraphs; every string is sanitized separately by
+// lib/content.ts, so the split survives.
+export function renderParagraphs(
+  text: string,
+  more?: string[],
+  className?: string,
+): ReactNode {
+  return [text, ...(more ?? [])]
+    .filter(Boolean)
+    .map((para, index) => (
+      <p className={className} key={index}>
+        {renderInlineLinks(para)}
+      </p>
+    ));
+}
+
 export function FaqBlock({
   items,
   title = "Frequently asked questions",

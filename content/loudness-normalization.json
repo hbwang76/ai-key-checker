@@ -3,12 +3,24 @@
   "description": "Hit platform loudness targets (-14/-16/-23 LUFS) without uploading. Your browser measures LUFS, applies the gain and exports MP3/WAV — files never leave your device.",
   "h1": "Loudness Normalization Online: Hit -14, -16 or -23 LUFS Without Uploading",
   "heroText": "The normalizer is on this page, preset for loudness work. Drop in a file, read its measured LUFS, pick or type a target (-14 streaming, -16 podcast, -23 broadcast, or any custom value), apply the gain and export MP3 or WAV. Every step — measurement, gain, export — runs in your browser. No upload at any step.",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Choose a file to start",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "why-no-upload",
       "title": "Why this normalizer is different",
-      "body": "Most online loudness tools follow the same recipe: you upload your file to their servers, wait for processing, then download the result. That means waiting on someone else's queue and handing your audio to a machine you don't control. Here the LUFS measurement, the gain calculation and the export all happen inside your browser, on your device. Nothing is sent anywhere, so there is no upload wait — you drag the file in and the tool starts working immediately. If you want to see how the tool manages this without a server, the [about page](/about/) walks through how the site works."
+      "body": "Most online loudness tools follow the same recipe: you upload your file to their servers, wait for processing, then download the result. That means waiting on someone else's queue and handing your audio to a machine you don't control.",
+      "bodyMore": [
+        "Here the LUFS measurement, the gain calculation and the export all happen inside your browser, on your device. Nothing is sent anywhere, so there is no upload wait — you drag the file in and the tool starts working immediately.",
+        "If you want to see how the tool manages this without a server, the [about page](/about/) walks through how the site works."
+      ],
+      "flow": ["Drop the file in", "Measure LUFS in your browser", "Calculate the gain", "Export MP3 or WAV"],
+      "flowNote": "No upload request is ever made."
     },
     {
       "id": "loudness-vs-peak",
@@ -29,6 +41,11 @@
       "id": "platform-targets",
       "title": "Platform loudness targets",
       "body": "Three targets cover most publishing situations. Pick the one that matches where the file is going, or type a custom value if you have a spec sheet that says otherwise. Each target is also available as a one-click preset in the tool above.",
+      "scale": [
+        { "lufs": -14, "label": "Streaming" },
+        { "lufs": -16, "label": "Podcast" },
+        { "lufs": -23, "label": "Broadcast" }
+      ],
       "items": [
         {
           "title": "-14 LUFS — streaming",
@@ -47,23 +64,38 @@
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Say you export a podcast episode mixed around -22 LUFS. The podcast target is -16 LUFS, so the file needs roughly +6 dB of gain to get there. Here is what the tool shows as you work: first the measured value (-22 LUFS, read from your file the moment you drop it in), then the gain it will apply (+6 dB, calculated from your chosen target), then the result you can expect after the gain is applied (-16 LUFS). You export, and the number you saw is the number in the file. The same flow works for any target — swap in -14 or -23 and the tool recalculates the gain."
+      "body": "Say you export a podcast episode mixed around -22 LUFS. The podcast target is -16 LUFS, so the file needs roughly +6 dB of gain to get there.",
+      "chips": [
+        { "label": "Measured", "value": "-22 LUFS" },
+        { "label": "Gain applied", "value": "+6 dB" },
+        { "label": "Result", "value": "-16 LUFS" }
+      ],
+      "chipsNote": "What the tool shows as you work.",
+      "bodyMore": [
+        "Here is what the tool shows as you work: first the measured value, read from your file the moment you drop it in, then the gain it will apply, calculated from your chosen target, then the result you can expect after the gain is applied. You export, and the number you saw is the number in the file.",
+        "The same flow works for any target — swap in -14 or -23 and the tool recalculates the gain."
+      ]
     },
     {
       "id": "limits",
       "title": "What to expect, honestly",
-      "body": "The whole tool is free and unlimited — there is no sign-up and no paid tier, so there is nothing behind a gate. The honest trade-off of doing everything in your browser is that processing speed depends on your device and the length of your file: longer files take longer, and the page keeps you informed with progress while it works rather than pretending it is instant. What you never wait on is an upload, because there isn't one."
+      "body": "The whole tool is free — there is no sign-up, no paid tier and nothing behind a gate. The honest trade-off of doing everything in your browser is that processing speed depends on your device and the length of your file: longer files take longer, and the page keeps you informed with progress while it works rather than pretending it is instant. What you never wait on is an upload, because there isn't one."
     },
     {
       "id": "verify-after-export",
       "title": "Verify after you publish",
       "body": "One caveat worth knowing: some platforms re-measure loudness on ingest and may apply their own adjustment on top of yours, so their readout can differ slightly from your file's measured value. After you upload, check the file against the platform's own loudness readout. If it lands a little off target, bring the file back here and re-run it with a small offset to close the gap."
+    },
+    {
+      "id": "closing",
+      "title": "Normalize a file now",
+      "body": "Drop in a file, read its measured LUFS, pick your target and export — nothing is uploaded at any step."
     }
   ],
   "faq": [
     {
-      "question": "Is loudness normalization free and unlimited?",
-      "answer": "Yes. The tool is free with no sign-up and no cap on how many files you normalize. There is no paid tier — ads on the site cover the costs."
+      "question": "Is loudness normalization free?",
+      "answer": "Yes. The tool is free, with no sign-up and no paid tier — ads on the site cover the costs."
     },
     {
       "question": "Does my file get uploaded?",

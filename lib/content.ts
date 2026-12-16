@@ -63,6 +63,15 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  // Code-drawn visuals (Diagrams.tsx): a pipeline strip, a LUFS target scale
+  // and a measured→gain→result chip row, plus split body paragraphs so a
+  // long block-lede can be set scannable without losing a fact.
+  flow?: string[];
+  flowNote?: string;
+  scale?: { lufs: number; label: string }[];
+  chips?: { label: string; value: string }[];
+  chipsNote?: string;
+  bodyMore?: string[];
 };
 
 export type PageContent = {
@@ -187,6 +196,12 @@ export function sanitizePageContent(page: PageContent): PageContent {
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
+      flow: section.flow?.map((node) => sanitizeProse(node)),
+      flowNote: section.flowNote ? sanitizeProse(section.flowNote) : section.flowNote,
+      scale: section.scale,
+      chips: section.chips?.map((chip) => ({ label: sanitizeProse(chip.label), value: sanitizeProse(chip.value) })),
+      chipsNote: section.chipsNote ? sanitizeProse(section.chipsNote) : section.chipsNote,
+      bodyMore: section.bodyMore?.map((text) => sanitizeProse(text)),
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };

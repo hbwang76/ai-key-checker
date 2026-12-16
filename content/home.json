@@ -15,6 +15,8 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "Three steps, and none of them sends your audio anywhere — the measuring, the gain adjustment and the export all happen in your browser.",
+      "flow": ["Choose the file", "Measure LUFS", "Apply the gain", "Export MP3 or WAV"],
+      "flowNote": "Each step runs on your device — no upload at any point.",
       "steps": [
         {
           "title": "Choose your file",
@@ -130,7 +132,9 @@
           }
         ],
         "lastCheckedAt": "2026-12-14"
-      }
+      },
+      "flow": ["Your file stays local", "LUFS measured in your browser", "Gain applied locally", "Export MP3 or WAV"],
+      "flowNote": "The row this page belongs to: no step of the tool sends your audio to a server."
     },
     {
       "id": "closing",

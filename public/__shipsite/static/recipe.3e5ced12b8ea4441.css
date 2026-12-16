@@ -120,7 +120,87 @@ body {
   transition: color 0.2s, background 0.2s;
 }
 .chrome-nav a:hover { color: var(--text); background: var(--accent-soft); }
-.chrome-nav a[aria-current="page"] { color: var(--text); background: var(--accent-soft); }
+/* ── Reading measure: one column for headings across every native page ── */
+:where(.site-main) :where(h1, h2, h3, h4) { max-inline-size: var(--ss-measure, 68ch); }
+.hero h1 { margin-inline: auto; }
+
+/* ── Scannable step cards: badge + title on one line ──────────────────── */
+.step-top { display: flex; align-items: center; gap: var(--space-xs-s); margin-block: 0 var(--space-2xs); }
+.step-top h3 { margin-block: 0; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Code-drawn visuals (flow strip, LUFS scale, gain chips): flat fills ─ */
+.flow-visual { margin: var(--space-m-l) 0; }
+.flow-strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-2xs); }
+.flow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs-s);
+  border-radius: var(--radius);
+  background: var(--surface-raise);
+  color: var(--text);
+  font-size: var(--step--1);
+}
+.flow-node.chip-result { background: var(--accent-soft); }
+.flow-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.flow-label { font-weight: 500; }
+.chip-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.flow-note { margin-block: var(--space-2xs) 0; color: var(--text-dim); font-size: var(--step--1); }
+
+.lufs-scale { max-inline-size: 34rem; margin-inline: auto; }
+.lufs-track {
+  position: relative;
+  margin-block-start: 4.25rem;
+  block-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-raise);
+}
+.lufs-mark {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: var(--pos, 50%);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xs);
+  text-align: center;
+}
+.lufs-mark::after {
+  content: "";
+  inline-size: 2px;
+  block-size: 1rem;
+  border-radius: 1px;
+  background: var(--accent-hover);
+}
+.lufs-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lufs-name { color: var(--text-dim); font-size: var(--step--1); }
+.lufs-ends { display: flex; justify-content: space-between; margin-block-start: var(--space-2xs); }
 
 .skip-link {
   position: absolute;

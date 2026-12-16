@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { FaqBlock, renderInlineLinks } from "@/components/site/Faq";
+import { FlowDiagram, LufsScale } from "@/components/native/Diagrams";
 import { NormalizerTool } from "@/components/native/NormalizerTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -14,10 +15,16 @@ function StepsSection({ section }: { section: PageSection }) {
     <section className="block" id={section.id}>
       <h2>{section.title}</h2>
       {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
+      <FlowDiagram nodes={section.flow} note={section.flowNote} />
       <ol className="steps">
         {(section.steps ?? []).map((step, index) => (
           <li className="step" key={step.title}>
-            <h3>{`${index + 1}. ${step.title}`}</h3>
+            <div className="step-top">
+              <span className="step-num" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{step.title}</h3>
+            </div>
             <p>{renderInlineLinks(step.body)}</p>
           </li>
         ))}
@@ -92,6 +99,7 @@ function CompareSection({ section }: { section: PageSection }) {
           )}
         </>
       )}
+      <FlowDiagram nodes={section.flow} note={section.flowNote} />
     </section>
   );
 }
