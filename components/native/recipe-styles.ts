@@ -23,6 +23,8 @@ export const recipeStyles: string = `
   --radius: 16px;
   --radius-sm: 10px;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --field-line: rgba(158, 170, 197, 0.6);
+  --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
   --font-heading: 'Familjen Grotesk', system-ui, sans-serif;
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
@@ -34,7 +36,7 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--step-0);
-  line-height: 1.7;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   background: var(--background);
   background-attachment: fixed;
@@ -44,6 +46,22 @@ body {
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
+.eyebrow {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ── Type ─────────────────────────────────────────────────────────────── */
 :where(main, .site-header, .site-footer) :where(h1, h2, h3, h4) {
   font-family: var(--font-heading);
@@ -52,7 +70,8 @@ body {
 :where(main) h1 { font-size: var(--step-4); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
 :where(main) h2 { font-size: var(--step-3); line-height: 1.18; letter-spacing: -0.015em; font-weight: 700; }
 :where(main) h3 { font-size: var(--step-1); line-height: 1.3; font-weight: 600; }
-:where(main) :where(p, li) { max-inline-size: 80ch; }
+:where(main) :where(p, li) { max-inline-size: 68ch; text-wrap: pretty; }
+:where(main) :where(h1, h2, h3, h4) { text-wrap: balance; }
 @media (min-width: 900px) { :where(main) h1 { font-size: var(--step-5); } }
 
 :where(main) a:not([class]) { color: var(--accent-2); text-underline-offset: 3px; }
@@ -130,6 +149,8 @@ body {
 .hero h1 { text-align: center; text-wrap: balance; }
 .hero-intro { margin-inline: auto; text-align: center; color: var(--text-dim); }
 .block-lede { color: var(--text-dim); }
+.page-updated { margin-block: 0; color: var(--text-dim); font-size: var(--step--1); }
+.page-updated time { color: var(--text); font-variant-numeric: tabular-nums; }
 
 .steps {
   list-style: none;
@@ -144,7 +165,7 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--space-m-l);
-  box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .step h3 { margin-block: 0 var(--space-2xs); color: var(--accent-hover); }
 .step p { margin-block: 0; color: var(--text-dim); }
@@ -155,10 +176,11 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--space-m-l);
-  box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .target-card h3, .panel h3 { margin-block: 0 var(--space-2xs); color: var(--accent-hover); }
 .target-card p, .panel p { margin-block: 0; color: var(--text-dim); }
+.step:hover, .target-card:hover, .panel:hover { transform: translateY(-2px); border-color: var(--line-strong); }
 .panel-list { display: grid; gap: var(--space-s-m); }
 
 /* ── Comparison table ─────────────────────────────────────────────────── */
@@ -166,7 +188,6 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 .compare-table { min-inline-size: 34rem; }
 .compare-table th {
@@ -186,8 +207,17 @@ body {
 .ss-tool {
   position: relative;
   text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+}
+.ss-tool::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, rgba(156, 130, 255, 0.5), transparent);
 }
 /* The kit stylesheet centres the drop zone's and the buttons' labels; this
    component keeps one alignment (left) per the post-launch alignment finding. */
@@ -202,13 +232,13 @@ body {
   gap: var(--space-xs-s);
   min-block-size: 13rem;
   padding: var(--space-l-xl);
-  border: 2px dashed var(--accent);
+  border: 2px dashed rgba(156, 130, 255, 0.6);
   border-radius: 14px;
-  background: var(--accent-soft);
+  background: rgba(113, 80, 244, 0.08);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.ss-drop:hover { border-color: var(--accent); background: rgba(113, 80, 244, 0.22); }
+.ss-drop:hover { border-color: var(--accent-hover); background: rgba(113, 80, 244, 0.16); }
 .ss-drop.is-dragover {
   border-style: solid;
   background: rgba(113, 80, 244, 0.28);
@@ -230,7 +260,7 @@ body {
   min-block-size: 48px;
   padding-inline: var(--space-l);
   border-radius: 12px;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: var(--on-accent);
   font-family: var(--font-heading);
   font-size: var(--step-0);
@@ -252,7 +282,7 @@ body {
 .custom-field { max-inline-size: 16rem; }
 .ss-tool :where(select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])) {
   background: var(--surface-deep);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-sm);
   color: var(--text);
   padding-inline: var(--space-xs);
@@ -278,7 +308,7 @@ body {
   padding-inline: var(--space-l);
   border: 0;
   border-radius: 12px;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: var(--on-accent);
   font-family: var(--font-heading);
   font-size: var(--step-0);
@@ -286,9 +316,10 @@ body {
   letter-spacing: 0.01em;
   cursor: pointer;
   text-decoration: none;
-  transition: filter 0.2s;
+  transition: filter 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 .ss-primary:hover { filter: brightness(1.08); }
+.ss-primary:active { transform: translateY(1px); }
 .ss-primary[aria-disabled="true"] { opacity: 1; cursor: not-allowed; box-shadow: none; filter: none; }
 .ss-secondary, .quiet-link {
   display: inline-flex;
@@ -304,9 +335,30 @@ body {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
 }
+:where(main) :where([id]) { scroll-margin-block-start: 84px; }
+
 .ss-secondary:hover, .quiet-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); }
+.ss-secondary:active, .quiet-link:active { transform: translateY(1px); }
+/* The way back from a legal or contact page is a quiet text link on the page's
+   own left edge (post-launch alignment finding: a padded button's label sat 36px
+   inside the column every other block starts at). */
+.legal-tool-link { margin-block: 0; }
+.legal-tool-link .quiet-link {
+  justify-content: flex-start;
+  padding-inline: 0;
+  border: 0;
+  min-block-size: 44px;
+  color: var(--accent-2);
+}
+.legal-tool-link .quiet-link:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .tool-hint { color: var(--text-dim); font-size: var(--step--1); }
 
 /* ── Result, progress, error ──────────────────────────────────────────── */
@@ -446,7 +498,7 @@ main :where(.ss-faq-item, details:not([class], .ss-tool details)) { border-block
 /* ── Forms outside the tool (contact) ─────────────────────────────────── */
 :where(main) :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
   background: var(--surface-deep);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-sm);
   color: var(--text);
   padding: var(--space-2xs) var(--space-xs);
