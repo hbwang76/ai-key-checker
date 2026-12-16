@@ -8,6 +8,12 @@ import type { NativeRouteProps } from "@/components/native/registry";
 // card — followed by the two approved sections and the way back to the tool.
 // The form posts to the site's own Worker (/api/_site/contact).
 
+function formatUpdated(value: string, locale: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(locale === "zh" ? "zh-CN" : locale, { year: "numeric", month: "long", day: "numeric" });
+}
+
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language ?? "en");
   return (
@@ -18,6 +24,12 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <header className="page-head">
             <h1>{content.h1}</h1>
             <p className="block-lede">{renderInlineLinks(content.heroText)}</p>
+            {content.lastUpdated ? (
+              <p className="page-updated">
+                Last updated{" "}
+                <time dateTime={content.lastUpdated}>{formatUpdated(content.lastUpdated, config.language ?? "en")}</time>
+              </p>
+            ) : null}
           </header>
           <ContactForm ui={ui} path={route?.path ?? "/contact/"} />
           {content.sections.map((section) => (
