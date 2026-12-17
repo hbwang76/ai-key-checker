@@ -435,8 +435,8 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
   return (
     <section
       className="ss-tool"
-      data-capability="loudness-normalizer"
-      data-operation="tool-spec"
+      data-capability={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
+      data-operation={mode === "invert" ? "tool" : "tool-spec"}
       data-state={state}
       data-error={state === "error" && errorCode ? errorCode : undefined}
       aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
@@ -546,7 +546,12 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           <p className="tool-hint">{mode === "invert" ? ui.invertToolHint : ui.toolHint}</p>
         </div>
         {state !== "empty" && (
-          <div className="result-part" id="result" data-tool-output="loudness-normalizer" data-state={state}>
+          <div
+            className="result-part"
+            id="result"
+            data-tool-output={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
+            data-state={state}
+          >
             {state === "working" && (
               <div className="progress">
                 <p className="stage">{progress.stage}</p>
