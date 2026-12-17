@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { decodeAudioFile } from "@/lib/audio/decode";
-import { measureLoudness } from "@/lib/audio/lufs";
+import { measureLoudness, estimateTruePeakDb } from "@/lib/audio/lufs";
 import { applyGainWithLimiter } from "@/lib/audio/limiter";
 import { encodeWav16 } from "@/lib/audio/wav";
 import { encodeMp3 } from "@/lib/audio/mp3";
@@ -30,6 +30,7 @@ type RunResult = {
   fileName: string;
   href: string;
   peaks: number[];
+  truePeakDb: number | null;
   inverted?: boolean;
 };
 
@@ -134,6 +135,16 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
   const originalChannelsRef = useRef<Float32Array[] | null>(null);
   const flippedChannelsRef = useRef<Float32Array[] | null>(null);
   const sampleRateRef = useRef<number>(44100);
+  // Listen + A/B compare for the normalize result: one <audio> element whose
+  // source swaps between the original file and the normalized export, the
+  // play position and state carried across the swap.
+  const [side, setSide] = useState<"normalized" | "original">("normalized");
+  const [playState, setPlayState] = useState<"paused" | "playing">("paused");
+  const [time, setTime] = useState(0);
+  const [dur, setDur] = useState(0);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const origUrlRef = useRef<string | null>(null);
+  const swapRef = useRef<{ time: number; resume: boolean } | null>(null);
 
   // The recipe sheet styles the empty/working/done phases on <html>; mirror
   // the tool state there while the source of truth stays on the tool root.
@@ -145,6 +156,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
   useEffect(
     () => () => {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      if (origUrlRef.current) URL.revokeObjectURL(origUrlRef.current);
       for (const src of sourcesRef.current) {
         try {
           src.stop();
@@ -213,6 +225,55 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     setResult(null);
     setErrorCode(null);
     setState("empty");
+    setSide("normalized");
+    setPlayState("paused");
+    setTime(0);
+    setDur(0);
+    if (origUrlRef.current) URL.revokeObjectURL(origUrlRef.current);
+    origUrlRef.current = URL.createObjectURL(picked);
+  }, []);
+
+  // The A/B player: play/pause, seek, and the swap that keeps the position.
+  const togglePlay = useCallback(() => {
+    const audio = audioElRef.current;
+    if (!audio) return;
+    if (audio.paused) void audio.play().catch(() => setPlayState("paused"));
+    else audio.pause();
+  }, []);
+
+  const toggleSide = useCallback(() => {
+    const audio = audioElRef.current;
+    if (!audio) return;
+    const next = side === "normalized" ? "original" : "normalized";
+    swapRef.current = { time: audio.currentTime, resume: !audio.paused };
+    setSide(next);
+    track("ab_compare", { side: next });
+  }, [side]);
+
+  const onLoadedMetadata = useCallback(() => {
+    const audio = audioElRef.current;
+    if (!audio) return;
+    if (Number.isFinite(audio.duration)) setDur(audio.duration);
+    const swap = swapRef.current;
+    if (swap) {
+      swapRef.current = null;
+      try {
+        audio.currentTime = Math.min(swap.time, audio.duration || swap.time);
+      } catch {}
+      if (swap.resume) void audio.play().catch(() => setPlayState("paused"));
+    }
+  }, []);
+
+  const onTimeUpdate = useCallback(() => {
+    const audio = audioElRef.current;
+    if (audio) setTime(audio.currentTime);
+  }, []);
+
+  const onSeek = useCallback((value: number) => {
+    const audio = audioElRef.current;
+    if (!audio) return;
+    audio.currentTime = value;
+    setTime(value);
   }, []);
 
   const resolveTarget = useCallback((): number | null => {
@@ -245,14 +306,25 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
         ? String(built.targetUsed)
         : built.targetUsed.toFixed(1);
       const base = (fileMeta?.name ?? "audio").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 60) || "audio";
+      const truePeakDb = built.inverted
+        ? null
+        : (() => {
+            const v = estimateTruePeakDb(channels);
+            return Number.isFinite(v) ? v : null;
+          })();
       setResult({
         ...built,
         kind,
         fileName: built.inverted ? `${base}-inverted.${kind}` : `${base}-normalized-${targetLabel}LUFS.${kind}`,
         href,
         peaks: computePeaks(channels),
+        truePeakDb,
       });
       setProgress({ pct: 100, stage: "" });
+      setSide("normalized");
+      setPlayState("paused");
+      setTime(0);
+      setDur(0);
       setState("done");
     },
     [],
@@ -611,11 +683,25 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                       <small> {ui.lufsUnit}</small>
                     </b>
                   </div>
+                  <div className="num">
+                    <span>{ui.targetNumLabel}</span>
+                    <b>
+                      {formatDb(result.targetUsed)}
+                      <small> {ui.lufsUnit}</small>
+                    </b>
+                  </div>
                   <div className="num after">
                     <span>{ui.afterLabel}</span>
                     <b>
                       {result.afterDb === null ? "—" : formatDb(result.afterDb)}
                       <small> {ui.lufsUnit}</small>
+                    </b>
+                  </div>
+                  <div className="num">
+                    <span>{ui.truePeakLabel}</span>
+                    <b>
+                      {formatDb(result.truePeakDb)}
+                      <small> {ui.truePeakUnit}</small>
                     </b>
                   </div>
                 </div>
@@ -629,6 +715,55 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                   <>
                     <p className="gain-line">{fmt(ui.targetLine, { target: formatDb(result.targetUsed) })}</p>
                     <p className="gain-line">{fmt(ui.gainLine, { gain: formatDb(result.gainDb) })}</p>
+                    <div className="listen" role="group" aria-label={ui.listenAria}>
+                      <audio
+                        ref={audioElRef}
+                        src={side === "original" ? (origUrlRef.current ?? result.href) : result.href}
+                        preload="metadata"
+                        onLoadedMetadata={onLoadedMetadata}
+                        onTimeUpdate={onTimeUpdate}
+                        onPlay={() => setPlayState("playing")}
+                        onPause={() => setPlayState("paused")}
+                        onEnded={() => {
+                          setPlayState("paused");
+                          setTime(0);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="preview-btn"
+                        data-playing={playState === "playing" ? "true" : undefined}
+                        onClick={togglePlay}
+                      >
+                        {playState === "playing" ? ui.pauseLabel : ui.playLabel}
+                      </button>
+                      <input
+                        className="seek"
+                        type="range"
+                        min={0}
+                        max={dur > 0 ? dur : 1}
+                        step={0.01}
+                        value={Math.min(time, dur > 0 ? dur : 0)}
+                        onChange={(e) => onSeek(Number(e.target.value))}
+                        aria-label={ui.seekAria}
+                      />
+                      <span className="time">
+                        {formatSeconds(time)} / {formatSeconds(dur)}
+                      </span>
+                      <button
+                        type="button"
+                        className="preview-btn ab"
+                        data-side={side}
+                        onClick={toggleSide}
+                        aria-label={fmt(ui.abToggleAria, {
+                          side: side === "original" ? ui.abOriginal : ui.abNormalized,
+                        })}
+                      >
+                        <span className="ab-tag">{ui.abLabel}</span>
+                        {side === "original" ? ui.abNormalized : ui.abOriginal}
+                      </button>
+                      <p className="fine">{ui.abHint}</p>
+                    </div>
                     <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />
                     <p className="ok">{result.limited ? ui.limiterNote : ui.onTarget}</p>
                   </>

@@ -490,6 +490,41 @@ body {
 .wave { inline-size: 100%; block-size: auto; }
 .wave-bar { fill: var(--accent); }
 .wave-target { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 4 4; }
+.preview-controls { margin-block: 0; display: flex; flex-wrap: wrap; gap: var(--space-s-m); }
+.preview-btn {
+  min-block-size: 44px;
+  padding-inline: var(--space-s);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.preview-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.preview-btn[data-playing="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hover); }
+.listen { margin-block: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s-m); }
+.listen .seek {
+  flex: 1 1 12rem;
+  min-block-size: 44px;
+  accent-color: var(--accent);
+}
+.listen .time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+.listen > .fine { flex-basis: 100%; }
+.preview-btn.ab[data-side] { border-color: var(--accent); color: var(--accent-hover); }
+.ab-tag {
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin-inline-end: 0.4em;
+}
 .download-row { margin-block: 0; display: flex; }
 .fine { margin-block: 0; color: var(--text-dim); font-size: var(--step--1); }
 .err {
