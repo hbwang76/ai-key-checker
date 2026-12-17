@@ -71,7 +71,7 @@ body {
 :where(main) :where(h1, h2, h3, h4) { text-wrap: balance; }
 @media (min-width: 900px) { :where(main) h1 { font-size: var(--step-5); } }
 
-:where(main) a:not([class]) { color: var(--accent-2); text-underline-offset: 3px; }
+:where(main) a:not([class]) { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
 :where(main) a:not([class]):hover { color: var(--accent-hover); text-decoration: underline; }
 
 /* ── Header ───────────────────────────────────────────────────────────── */
@@ -199,8 +199,8 @@ body {
 /* Alternate marks sit one step higher so neighbouring values ("-14", "-16")
    never cover each other; the longer tick keeps each label anchored to the
    track it belongs to. */
-.lufs-mark:nth-child(2n) { transform: translateX(-50%) translateY(-1.5rem); }
-.lufs-mark:nth-child(2n)::after { block-size: 2.5rem; }
+.lufs-mark:nth-child(even) { transform: translateX(-50%) translateY(-1.5rem); }
+.lufs-mark:nth-child(even)::after { block-size: 2.5rem; }
 .lufs-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lufs-name { color: var(--text-dim); font-size: var(--step--1); }
 .lufs-ends { display: flex; justify-content: space-between; margin-block-start: var(--space-2xs); }
@@ -350,6 +350,14 @@ body {
 .drop-file { font-size: var(--step--1); font-weight: 500; color: var(--text-dim); }
 .drop-hint { font-size: var(--step--1); color: var(--text-dim); max-inline-size: 34rem; }
 
+/* The tool's stacked controls (drop zone, fields, custom target, action, hint)
+   keep a visible gap so their rounded edges never touch, including after file
+   selection and when the custom-target field appears. */
+.tool-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s-m);
+}
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-s-m); }
 .field { display: flex; flex-direction: column; gap: var(--space-3xs); }
 .field-label {

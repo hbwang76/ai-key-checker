@@ -176,6 +176,17 @@
       "navLabel": "Loudness Normalization",
       "lastModified": "2026-12-16",
       "canonical": "/loudness-normalization/"
+    },
+    {
+      "path": "/audio-invert/",
+      "contentKey": "audio-invert",
+      "role": "tool_variant",
+      "title": "Audio Invert Online — Flip Polarity, Free, No Upload",
+      "description": "Invert audio polarity online free: flip MP3, WAV and more in your browser, no upload or sign-up. Preview before and after, then export the flipped file locally.",
+      "index": true,
+      "navLabel": "Audio Invert",
+      "lastModified": "2026-12-17",
+      "canonical": "/audio-invert/"
     }
   ],
   "nav": [
@@ -186,6 +197,10 @@
     {
       "label": "Loudness Normalization",
       "href": "/loudness-normalization/"
+    },
+    {
+      "label": "Audio Invert",
+      "href": "/audio-invert/"
     },
     {
       "label": "About",

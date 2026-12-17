@@ -17,7 +17,8 @@
       "body": "Most online loudness tools follow the same recipe: you upload your file to their servers, wait for processing, then download the result. That means waiting on someone else's queue and handing your audio to a machine you don't control.",
       "bodyMore": [
         "Here the LUFS measurement, the gain calculation and the export all happen inside your browser, on your device. Nothing is sent anywhere, so there is no upload wait — you drag the file in and the tool starts working immediately.",
-        "If you want to see how the tool manages this without a server, the [about page](/about/) walks through how the site works."
+        "If you want to see how the tool manages this without a server, the [about page](/about/) walks through how the site works.",
+        "Loudness work is not the only thing this site does in the browser: flipping a waveform's polarity without touching its level is a different job, and the [audio invert tool](/audio-invert/) is built for exactly that one operation."
       ],
       "flow": ["Drop the file in", "Measure LUFS in your browser", "Calculate the gain", "Export MP3 or WAV"],
       "flowNote": "No upload request is ever made."
