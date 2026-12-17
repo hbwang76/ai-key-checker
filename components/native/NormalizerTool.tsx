@@ -30,6 +30,7 @@ type RunResult = {
   fileName: string;
   href: string;
   peaks: number[];
+  inverted?: boolean;
 };
 
 const PRESETS: { value: TargetValue; label: string }[] = [
@@ -115,7 +116,7 @@ function Waveform({ peaks, ariaLabel }: { peaks: number[]; ariaLabel: string }) 
   );
 }
 
-export function NormalizerTool({ ui }: { ui: UiStrings }) {
+export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode?: "normalize" | "invert" }) {
   const [file, setFile] = useState<File | null>(null);
   const [target, setTarget] = useState<TargetValue>("-14");
   const [customLufs, setCustomLufs] = useState("-18");
@@ -127,6 +128,12 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
+  const [playing, setPlaying] = useState<null | "original" | "flipped" | "both">(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
+  const originalChannelsRef = useRef<Float32Array[] | null>(null);
+  const flippedChannelsRef = useRef<Float32Array[] | null>(null);
+  const sampleRateRef = useRef<number>(44100);
 
   // The recipe sheet styles the empty/working/done phases on <html>; mirror
   // the tool state there while the source of truth stays on the tool root.
@@ -138,8 +145,66 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
   useEffect(
     () => () => {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      for (const src of sourcesRef.current) {
+        try {
+          src.stop();
+          src.disconnect();
+        } catch {}
+      }
     },
     [],
+  );
+
+  const stopPlayback = useCallback(() => {
+    for (const src of sourcesRef.current) {
+      try {
+        src.stop();
+        src.disconnect();
+      } catch {}
+    }
+    sourcesRef.current = [];
+    setPlaying(null);
+  }, []);
+
+  // Preview playback for the invert preset: the original, the flipped file,
+  // or both at once (the cancellation test the page's copy describes). Each
+  // control toggles to Stop and stops from where it was started.
+  const togglePreview = useCallback(
+    (what: "original" | "flipped" | "both") => {
+      if (playing === what) {
+        stopPlayback();
+        return;
+      }
+      stopPlayback();
+      const starts: Float32Array[][] = [];
+      if (what !== "flipped" && originalChannelsRef.current) starts.push(originalChannelsRef.current);
+      if (what !== "original" && flippedChannelsRef.current) starts.push(flippedChannelsRef.current);
+      if (!starts.length) return;
+      const ctx = (ctxRef.current ??= new AudioContext());
+      if (ctx.state === "suspended") void ctx.resume();
+      const nodes = starts.map((channels) => {
+        const buffer = ctx.createBuffer(
+          channels.length,
+          Math.max(1, channels[0]?.length ?? 1),
+          sampleRateRef.current || 44100,
+        );
+        channels.forEach((channel, index) =>
+          buffer.copyToChannel(new Float32Array(channel), index),
+        );
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ctx.destination);
+        src.onended = () => {
+          sourcesRef.current = sourcesRef.current.filter((s) => s !== src);
+          if (sourcesRef.current.length === 0) setPlaying(null);
+        };
+        return src;
+      });
+      sourcesRef.current = nodes;
+      nodes.forEach((src) => src.start());
+      setPlaying(what);
+    },
+    [playing, stopPlayback],
   );
 
   const pickFile = useCallback((picked: File | null | undefined) => {
@@ -166,6 +231,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
         limited: boolean;
         silent: RunResult["silent"];
         targetUsed: number;
+        inverted?: boolean;
       },
       blob: Blob,
       kind: FormatValue,
@@ -182,7 +248,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
       setResult({
         ...built,
         kind,
-        fileName: `${base}-normalized-${targetLabel}LUFS.${kind}`,
+        fileName: built.inverted ? `${base}-inverted.${kind}` : `${base}-normalized-${targetLabel}LUFS.${kind}`,
         href,
         peaks: computePeaks(channels),
       });
@@ -199,6 +265,48 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
       inputRef.current?.click();
       return;
     }
+    if (mode === "invert") {
+      setErrorCode(null);
+      setResult(null);
+      setState("working");
+      stopPlayback();
+      setProgress({ pct: 3, stage: ui.stageReading });
+      try {
+        const decoded = await decodeAudioFile(file);
+        setProgress({ pct: 52, stage: ui.stageFlipping });
+        const flipped = decoded.channels.map((channel) => {
+          const out = new Float32Array(channel.length);
+          for (let i = 0; i < channel.length; i++) out[i] = -channel[i];
+          return out;
+        });
+        setProgress({ pct: 74, stage: format === "wav" ? ui.stageEncodingWav : ui.stageEncodingMp3 });
+        const blob =
+          format === "wav"
+            ? encodeWav16(flipped, decoded.sampleRate)
+            : await encodeMp3(
+                { channels: flipped, sampleRate: decoded.sampleRate, duration: decoded.duration },
+                {
+                  kbps: 192,
+                  onProgress: (f) =>
+                    setProgress({ pct: 74 + Math.round(f * 24), stage: ui.stageEncodingMp3 }),
+                },
+              );
+        originalChannelsRef.current = decoded.channels;
+        flippedChannelsRef.current = flipped;
+        sampleRateRef.current = decoded.sampleRate;
+        finish(
+          { beforeDb: null, afterDb: null, gainDb: 0, limited: false, silent: false, targetUsed: 0, inverted: true },
+          blob,
+          format,
+          flipped,
+          file,
+        );
+      } catch (error) {
+        setErrorCode(error instanceof ToolError ? error.code : "generic");
+        setState("error");
+      }
+      return;
+    }
     const targetUsed = resolveTarget();
     if (targetUsed === null) {
       setErrorCode("custom_range");
@@ -208,6 +316,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
     setErrorCode(null);
     setResult(null);
     setState("working");
+    stopPlayback();
     setProgress({ pct: 3, stage: ui.stageReading });
     try {
       const decoded = await decodeAudioFile(file);
@@ -301,7 +410,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
       setErrorCode(error instanceof ToolError ? error.code : "generic");
       setState("error");
     }
-  }, [file, format, resolveTarget, finish, state, ui]);
+  }, [file, format, resolveTarget, finish, state, ui, mode, stopPlayback]);
 
   const primaryLabel = !file ? ui.primaryNotReady : state === "working" ? ui.primaryWorking : ui.primaryReady;
   const notReady = !file || state === "working";
@@ -330,7 +439,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
       data-operation="tool-spec"
       data-state={state}
       data-error={state === "error" && errorCode ? errorCode : undefined}
-      aria-label={ui.dropAria}
+      aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
     >
       <div className="ss-tool-body">
         <div className="tool-part">
@@ -344,7 +453,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
               data-tool-input="source"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
               onChange={(e) => pickFile(e.target.files?.[0])}
-              aria-label={ui.dropAria}
+              aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
             />
             <svg className="drop-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -370,25 +479,27 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
             )}
           </label>
           <div className="fields">
-            <div className="field">
-              <span className="field-label" id="target-label">
-                {ui.targetLabel}
-              </span>
-              <select
-                id="target"
-                name="target"
-                data-tool-input="target"
-                value={target}
-                onChange={(e) => setTarget(e.target.value as TargetValue)}
-                aria-labelledby="target-label"
-              >
-                {PRESETS.map((preset) => (
-                  <option key={preset.value} value={preset.value}>
-                    {preset.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {mode !== "invert" && (
+              <div className="field">
+                <span className="field-label" id="target-label">
+                  {ui.targetLabel}
+                </span>
+                <select
+                  id="target"
+                  name="target"
+                  data-tool-input="target"
+                  value={target}
+                  onChange={(e) => setTarget(e.target.value as TargetValue)}
+                  aria-labelledby="target-label"
+                >
+                  {PRESETS.map((preset) => (
+                    <option key={preset.value} value={preset.value}>
+                      {preset.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="field">
               <label className="field-label" htmlFor="format">
                 {ui.formatLabel}
@@ -399,28 +510,30 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
               </select>
             </div>
           </div>
-          <div className="field custom-field">
-            <label className="field-label" htmlFor="custom-lufs">
-              {ui.customLabel}
-            </label>
-            <input
-              id="custom-lufs"
-              name="custom-lufs"
-              data-tool-input="custom-lufs"
-              type="number"
-              inputMode="decimal"
-              min={-40}
-              max={0}
-              step="0.1"
-              value={customLufs}
-              placeholder={ui.customPlaceholder}
-              aria-disabled={target !== "custom" ? "true" : undefined}
-              onChange={(e) => {
-                setCustomLufs(e.target.value);
-                setTarget("custom");
-              }}
-            />
-          </div>
+          {mode !== "invert" && (
+            <div className="field custom-field">
+              <label className="field-label" htmlFor="custom-lufs">
+                {ui.customLabel}
+              </label>
+              <input
+                id="custom-lufs"
+                name="custom-lufs"
+                data-tool-input="custom-lufs"
+                type="number"
+                inputMode="decimal"
+                min={-40}
+                max={0}
+                step="0.1"
+                value={customLufs}
+                placeholder={ui.customPlaceholder}
+                aria-disabled={target !== "custom" ? "true" : undefined}
+                onChange={(e) => {
+                  setCustomLufs(e.target.value);
+                  setTarget("custom");
+                }}
+              />
+            </div>
+          )}
           <button
             type="button"
             className="ss-primary"
@@ -428,9 +541,9 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
             aria-disabled={notReady ? "true" : undefined}
             onClick={run}
           >
-            {primaryLabel}
+            {mode === "invert" && file && state !== "working" ? ui.invertPrimaryReady : primaryLabel}
           </button>
-          <p className="tool-hint">{ui.toolHint}</p>
+          <p className="tool-hint">{mode === "invert" ? ui.invertToolHint : ui.toolHint}</p>
         </div>
         {state !== "empty" && (
           <div className="result-part" id="result" data-tool-output="loudness-normalizer" data-state={state}>
@@ -443,7 +556,7 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={progress.pct}
-                  aria-label={ui.progressLabel}
+                  aria-label={mode === "invert" ? ui.invertProgressLabel : ui.progressLabel}
                 >
                   <i style={{ width: `${progress.pct}%` }} />
                 </div>
@@ -452,6 +565,39 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
             )}
             {state === "done" && result && (
               <div className="readout">
+                {result.inverted ? (
+                  <>
+                    <p className="gain-line">{ui.invertDoneNote}</p>
+                    <Waveform peaks={result.peaks} ariaLabel={ui.invertWaveformAria} />
+                    <div className="preview-controls" role="group" aria-label={ui.invertPreviewAria}>
+                      <button
+                        type="button"
+                        className="preview-btn"
+                        data-playing={playing === "original" ? "true" : undefined}
+                        onClick={() => togglePreview("original")}
+                      >
+                        {playing === "original" ? ui.stopPlayback : ui.playOriginal}
+                      </button>
+                      <button
+                        type="button"
+                        className="preview-btn"
+                        data-playing={playing === "flipped" ? "true" : undefined}
+                        onClick={() => togglePreview("flipped")}
+                      >
+                        {playing === "flipped" ? ui.stopPlayback : ui.playFlipped}
+                      </button>
+                      <button
+                        type="button"
+                        className="preview-btn"
+                        data-playing={playing === "both" ? "true" : undefined}
+                        onClick={() => togglePreview("both")}
+                      >
+                        {playing === "both" ? ui.stopPlayback : ui.playBoth}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
                 <div className="nums">
                   <div className="num">
                     <span>{ui.beforeLabel}</span>
@@ -483,15 +629,19 @@ export function NormalizerTool({ ui }: { ui: UiStrings }) {
                   </>
                 )}
                 {result.silent !== false && <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />}
+                  </>
+                )}
                 <p className="download-row">
                   <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind} onClick={() => track("export", { format: result.kind })}>
                     {result.kind === "wav" ? ui.downloadWav : ui.downloadMp3}
                   </a>
                 </p>
-                <p className="fine">
-                  {ui.measuredNote}
-                  {result.silent === false ? ` · ${formatSeconds(0)}` : ""}
-                </p>
+                {!result.inverted && (
+                  <p className="fine">
+                    {ui.measuredNote}
+                    {result.silent === false ? ` · ${formatSeconds(0)}` : ""}
+                  </p>
+                )}
               </div>
             )}
             {state === "error" && (

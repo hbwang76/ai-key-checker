@@ -1,0 +1,83 @@
+{
+  "title": "Audio Invert Online — Flip Polarity, Free, No Upload",
+  "description": "Invert audio polarity online free: flip MP3, WAV and more in your browser, no upload or sign-up. Preview before and after, then export the flipped file locally.",
+  "h1": "Audio Invert Online — Flip Your Audio's Polarity in the Browser",
+  "heroText": "Audio inversion (also called a polarity flip or phase inversion) turns every sample of your waveform upside down around zero. This page runs that flip right here in your browser — drop a file, invert it, export it — with no upload, no sign-up, and nothing leaving your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-audio-inversion",
+      "title": "What Audio Inversion Does",
+      "body": "Every digital audio file is a long list of sample values: positive numbers when the waveform is above the zero line, negative numbers below it. Inverting audio negates every one of those values, so the waveform mirrors around zero. Played on its own, the flipped file sounds identical — the flip only matters when the inverted audio is combined with another copy of the same signal. The tool on this page performs exactly that flip. It is the same drop-a-file, process, export flow as the site's loudness normalizer, with the polarity-flip step in place of the gain step — free, with no upload, no sign-up, and nothing sent anywhere."
+    },
+    {
+      "id": "when-to-invert",
+      "title": "When to Invert Audio",
+      "body": "A polarity flip is a fixing tool. Two situations call for it most often:",
+      "items": [
+        {
+          "title": "Phase cancellation from misaligned mics",
+          "body": "When two microphones capture the same source and one channel's waveform sits below zero while the other sits above it, summing them thins out the sound. Flipping the polarity of one channel lines the waveforms back up, and the combined recording regains its body."
+        },
+        {
+          "title": "Isolating a vocal or an instrumental with mid/side",
+          "body": "In a stereo mix, lead vocals and centered instruments live equally in both channels. Invert one channel, then sum to mono: everything panned center cancels out, leaving the sides — often a usable acapella or, the other way around, an instrumental."
+        }
+      ]
+    },
+    {
+      "id": "supported-formats",
+      "title": "Supported Formats",
+      "body": "Drop in MP3, WAV, FLAC, OGG, M4A or AAC. The tool decodes whichever format you hand it, flips the polarity, and lets you export in the format you choose."
+    },
+    {
+      "id": "what-inversion-is-not",
+      "title": "What Inversion Is Not",
+      "body": "Polarity inversion gets confused with two other operations. It is neither of them:",
+      "items": [
+        {
+          "title": "Not a channel swap",
+          "body": "Swapping channels exchanges left and right. Inverting changes nothing about which channel is which — it negates the sample values within each channel."
+        },
+        {
+          "title": "Not a volume change",
+          "body": "The level stays exactly the same: the waveform flips around zero rather than growing or shrinking. Loudness normalization is the operation that does touch level — it adjusts gain toward a loudness target instead of flipping anything. If your goal is a louder or platform-compliant file rather than a phase fix, use our [loudness normalization tool](/loudness-normalization/) instead."
+        }
+      ]
+    },
+    {
+      "id": "how-to-invert-audio",
+      "title": "How to Invert an MP3 or WAV Online",
+      "body": "Three steps, no server round-trip at any point:",
+      "items": [
+        {
+          "title": "Drop the file in",
+          "body": "Drag your audio onto the tool, or pick it with the file chooser."
+        },
+        {
+          "title": "The tool decodes it in the browser",
+          "body": "Your browser unpacks the audio into raw samples right on this page — the file never travels to a server."
+        },
+        {
+          "title": "Every sample is flipped",
+          "body": "The tool negates the polarity of every sample and hands you the flipped audio ready to export."
+        }
+      ]
+    },
+    {
+      "id": "preview-and-export",
+      "title": "Preview, Then Export",
+      "body": "Listen before you commit. Play the original, play the flipped version, and play them together to hear what the flip actually did — that combined playback is the real test. On dual-mic material that suffered cancellation, the flipped-against-original mix should sound full again, with the waveforms phase-aligned. On a stereo mix, inverting one channel and summing to mono should pull the centered material out. A sample of what to expect: flip a track, play it against the untouched original, and the two cancel toward near-silence — audible proof that every sample was negated. When it sounds right, export the flipped file to your device in the format you picked. Scroll back up to the tool and invert your audio."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does flipping polarity degrade audio quality?",
+      "answer": "No. Negating sample values is a lossless operation — the flipped audio contains exactly the same information, mirrored around zero. Any quality change comes only from the decode and encode steps when you export in a compressed format."
+    },
+    {
+      "question": "Can I invert audio on my phone?",
+      "answer": "Yes. All the processing runs inside the browser on whatever device you are using, so the flip works the same on a phone as on a desktop."
+    }
+  ]
+}
