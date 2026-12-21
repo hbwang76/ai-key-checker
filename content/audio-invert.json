@@ -43,7 +43,7 @@
     {
       "id": "what-stays-the-same",
       "title": "What the flip does not change",
-      "body": "The tool applies exactly one operation: it multiplies every sample by −1. Integrated loudness in LUFS, true peak level, duration and spectral content are all mathematically unchanged — the inverted file measures the same numbers as the original. If you need the loudness changed, that is a different job for the site's audio normalizer."
+      "body": "The tool applies exactly one operation: it multiplies every sample by −1. Integrated loudness in LUFS, true peak level, duration and spectral content are all mathematically unchanged — the inverted file measures the same numbers as the original. If you need the loudness changed, that is a different job for the site's audio normalizer — for MP3 files, the [MP3 normalizer](/mp3-normalizer/) brings the file to a target preset in the browser, no upload."
     },
     {
       "id": "how-to-check",

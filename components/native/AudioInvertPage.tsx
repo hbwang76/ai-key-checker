@@ -27,7 +27,7 @@ export default function AudioInvertPage({ route, content, config }: NativeRouteP
             sections={content.sections}
             faq={content.faq}
             verbLabel={ui.invertPrimaryReady}
-            ctas={content.ctas}
+            ctas={[...(content.ctas ?? []), { label: ui.relatedMp3Normalizer, href: "/mp3-normalizer/" }]}
             selfPath={route.path}
           />
         </div>

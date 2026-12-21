@@ -23,7 +23,13 @@ export default function LoudnessPage({ route, content, config }: NativeRouteProp
             <NormalizerTool ui={ui} />
             <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>
           </section>
-          <RenderSections sections={content.sections} faq={content.faq} verbLabel={ui.primaryReady} />
+          <RenderSections
+            sections={content.sections}
+            faq={content.faq}
+            verbLabel={ui.primaryReady}
+            ctas={[...(content.ctas ?? []), { label: ui.relatedMp3Normalizer, href: "/mp3-normalizer/" }]}
+            selfPath={route.path}
+          />
         </div>
       </main>
       <SiteFooter config={config} />

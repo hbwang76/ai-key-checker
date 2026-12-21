@@ -108,7 +108,7 @@
     {
       "id": "choosing-a-target",
       "title": "Choosing a target",
-      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs.",
+      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs. If the file is an MP3 that only needs bringing to one of these targets, the [MP3 normalizer](/mp3-normalizer/) applies the preset in the browser with no upload.",
       "steps": [
         {
           "title": "Start with the destination",
