@@ -10,6 +10,14 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // in the frozen order (how it works, method, limits), then the FAQ, then one
 // action back to the tool.
 
+function formatUpdated(value: string, locale: string): string {
+  return new Date(value).toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language ?? "en");
   return (
@@ -22,6 +30,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <p className="hero-display">{ui.homeDisplayLine}</p>
             <NormalizerTool ui={ui} />
             <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>
+            {content.lastUpdated ? (
+              <p className="page-updated">
+                Last updated{" "}
+                <time dateTime={content.lastUpdated}>
+                  {formatUpdated(content.lastUpdated, config.language ?? "en")}
+                </time>
+              </p>
+            ) : null}
           </section>
           <RenderSections sections={content.sections} faq={content.faq} verbLabel={ui.primaryReady} />
         </div>

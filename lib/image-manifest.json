@@ -1,1 +1,38 @@
-{}
+{
+  "/images/loudness-signal-field.png": {
+    "width": 1920,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/images/derived/loudness-signal-field.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loudness-signal-field.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loudness-signal-field.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/loudness-signal-field.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/loudness-signal-field.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/loudness-signal-field.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  }
+}

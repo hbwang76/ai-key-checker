@@ -2,6 +2,7 @@
   "title": "Audio Normalization Online — Free, No Upload, No Sign-Up",
   "description": "Normalize audio online in your browser: free, no upload, no account, no watermark. The tool measures LUFS, applies the gain and shows before/after values.",
   "h1": "Audio normalization online, free and no upload",
+  "lastUpdated": "2026-12-21",
   "heroText": "Drop in one file and get it back at the loudness you want. This tool runs entirely in your browser, so nothing is uploaded and no sign-up is needed. It measures the integrated loudness of your recording, applies only the gain needed to reach the target loudness you pick, and shows the before and after numbers so you can see exactly what changed. Below you can read [how the measurement works](/loudness-normalization/), or [join two or more files](/join-audio/) and [flip polarity](/audio-invert/) with the same privacy.",
   "ctas": [
     {
@@ -25,6 +26,8 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "Three steps, one screen. No account, no queue, no upload: the whole job happens on your device.",
+      "flow": ["Decode locally", "Measure LUFS", "Compare with target", "Apply gain", "Encode MP3 or WAV", "Download"],
+      "flowNote": "The whole pipeline runs on your device — no server ever touches the file.",
       "steps": [
         {
           "title": "Add one file",
@@ -43,6 +46,13 @@
     {
       "id": "real-example",
       "title": "What a real run looks like",
+      "chips": [
+        { "label": "BEFORE", "value": "−33.6 LUFS" },
+        { "label": "TARGET", "value": "−14.0 LUFS" },
+        { "label": "AFTER", "value": "−14.0 LUFS" },
+        { "label": "TRUE PEAK", "value": "−5.1 dBTP" }
+      ],
+      "chipsNote": "The gain applied: 19.6 dB — the same four tiles the result panel shows.",
       "body": "Feed the tool a quiet meeting recording and the result panel answers in four numbers: BEFORE is the integrated loudness your file measures as it arrives, TARGET is the level you picked, AFTER is the same measurement taken from the exported copy, and TRUE PEAK shows how much headroom the gain left before clipping. Between them sits the gain line — the exact number of decibels applied. On a far-mic room recording the BEFORE reading lands far below the target and the gain is large; on a close-mic'd take the two numbers sit close together. The player under the numbers lets you hear the corrected file and switch back to the original, so the before/after pair is something you can listen to, not just read."
     },
     {
@@ -101,7 +111,7 @@
     },
     {
       "question": "What target loudness should I use?",
-      "answer": "−14 LUFS is the loudness Spotify normalizes music to, and −16 LUFS is the level most podcasts aim at. For broadcast delivery, EBU R128 specifies −23 LUFS. Pick the target that matches where the file will be played."
+      "answer": "−14 LUFS is the loudness [Spotify normalizes music to](https://support.spotify.com/us/artists/article/loudness-normalization/), and −16 LUFS is the level most podcasts aim at. For broadcast delivery, EBU R128 specifies −23 LUFS. Pick the target that matches where the file will be played."
     },
     {
       "question": "Why does my quiet audio still sound quiet after normalizing?",
@@ -115,6 +125,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "dateModified": "2026-12-21",
     "name": "Audio Normalization Online",
     "url": "https://loudnorm.com/",
     "applicationCategory": "MultimediaApplication",

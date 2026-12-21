@@ -19,6 +19,11 @@
     {
       "id": "what-is",
       "title": "What loudness normalization is",
+      "image": {
+        "src": "/images/loudness-signal-field.png",
+        "alt": "Amber arcs of rising height across a dark graphite field",
+        "caption": "Integrated loudness as a level field: measured arcs rising to the −14 LUFS target"
+      },
       "body": "Volume normalization in the everyday sense means raising or lowering a track until it sounds right. Loudness normalization is stricter: it measures how loud a human ear perceives the material and moves the whole file to a stated value.",
       "items": [
         {

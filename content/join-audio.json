@@ -31,7 +31,7 @@
         },
         {
           "title": "Choose a crossfade",
-          "body": "Leave it at zero for a hard cut, or set up to 5 seconds so neighbouring tracks overlap smoothly instead of colliding."
+          "body": "Leave it at zero for a hard cut, or set a short overlap so neighbouring tracks fade smoothly instead of colliding."
         },
         {
           "title": "Download the result",
@@ -42,7 +42,7 @@
     {
       "id": "crossfade",
       "title": "When a crossfade helps",
-      "body": "A crossfade fades one file out while the next fades in, over the length you set. It decides how the joins sound.",
+      "body": "A [crossfade](https://en.wikipedia.org/wiki/Crossfading) fades one file out while the next fades in, over the length you set. It decides how the joins sound.",
       "items": [
         {
           "title": "Spoken word and podcasts",
@@ -50,7 +50,7 @@
         },
         {
           "title": "DJ-style track joins",
-          "body": "Two to five seconds lets an intro run into an outro. It suits music where a hard cut sounds abrupt."
+          "body": "A couple of seconds lets an intro run into an outro. It suits music where a hard cut sounds abrupt."
         },
         {
           "title": "Interview segments or chapters",
@@ -97,7 +97,7 @@
     {
       "id": "limits",
       "title": "What this page does not do",
-      "body": "The tool joins files as they are. It does not trim or edit the individual files, match their loudness, or extract audio from video containers.",
+      "body": "The tool joins files as they are. It does not trim or edit the individual files, match their loudness to a broadcast target such as [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128), or extract audio from video containers.",
       "items": [
         {
           "title": "No per-file editing",

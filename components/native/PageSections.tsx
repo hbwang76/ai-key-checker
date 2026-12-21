@@ -1,6 +1,6 @@
 import { FaqBlock, renderInlineLinks, renderParagraphs } from "@/components/site/Faq";
 import { FlowDiagram, GainChips, LufsScale } from "@/components/native/Diagrams";
-import type { PageCta, PageSection, PageTable } from "@/lib/content";
+import type { PageCta, PageImage, PageSection, PageTable } from "@/lib/content";
 
 // Shared section renderers for the tool and guide pages. Sections render in
 // content order (the owner reorders them from the Studio without code); the
@@ -8,6 +8,20 @@ import type { PageCta, PageSection, PageTable } from "@/lib/content";
 // cards for items, the scroll table, plain prose. The closing band renders
 // from the page's own call to action, anchored to the page's tool (#tool),
 // so every tool page ends on the tool's own verb.
+
+// A section's own figure (asset-plan media): a quiet full-width image under
+// the lede, before the section's cards or prose. Shared across all section
+// layouts so a page can bind media without a per-page override.
+function SectionImage({ image }: { image?: PageImage }) {
+  if (!image) return null;
+  return (
+    <figure className="block-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption ? <figcaption className="table-note">{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 export function StepsSection({ section }: { section: PageSection }) {
   return (
@@ -37,6 +51,7 @@ export function ItemsSection({ section, wide }: { section: PageSection; wide?: b
     <section className="block" id={section.id}>
       <h2>{section.title}</h2>
       {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
+      <SectionImage image={section.image} />
       {section.scale ? <LufsScale marks={section.scale} /> : null}
       <div className={wide ? "panel-list" : "cards"}>
         {(section.items ?? []).map((item) => (
@@ -111,6 +126,7 @@ export function ProseSection({ section }: { section: PageSection }) {
     <section className="block" id={section.id}>
       <h2>{section.title}</h2>
       {section.body ? renderParagraphs(section.body, section.bodyMore, "block-lede") : null}
+      <SectionImage image={section.image} />
       <FlowDiagram nodes={section.flow} note={section.flowNote} />
       {section.chips ? <GainChips chips={section.chips} note={section.chipsNote} /> : null}
     </section>

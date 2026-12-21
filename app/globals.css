@@ -470,10 +470,21 @@ textarea:focus-visible {
   line-height: 1.55;
 }
 
+/* One reading measure: paragraphs inside steps, cards and panels sit on the
+   same 68ch column as the section ledes, so their right edges line up with
+   the rest of the page's text instead of jumping card to card. */
+.step p,
+.target-card p,
+.panel p {
+  max-width: 68ch;
+}
+
 @media (min-width: 900px) {
   .steps,
   .cards {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Full-width rows: three 355px columns set a ~36-character line, too
+       narrow to read; stacked, each card's paragraph meets the page measure. */
+    grid-template-columns: 1fr;
   }
 }
 
@@ -656,6 +667,19 @@ textarea:focus-visible {
   gap: 8px;
 }
 
+/* section media figures (asset-plan artwork) */
+
+.block-figure {
+  margin: 24px 0 0;
+}
+
+.block-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
 /* FAQ */
 
 .faq-list {
@@ -707,6 +731,7 @@ textarea:focus-visible {
 .ss-faq-item p {
   margin: 0;
   padding: 0 20px 16px;
+  max-width: 68ch;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -851,7 +876,7 @@ textarea:focus-visible {
 }
 
 .closing-inner {
-  max-width: 64ch;
+  max-width: 68ch;
 }
 
 .closing h2 {
