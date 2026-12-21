@@ -1,6 +1,6 @@
 {
-  "title": "Privacy — Your Files Never Leave Your Device | Ai Key Checker",
-  "description": "Ai Key Checker processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
+  "title": "Privacy — Your Files Never Leave Your Device | Audio Normalization Online",
+  "description": "Audio Normalization Online processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
   "h1": "Privacy: your files never leave your device",
   "heroText": "",
   "ctas": [],
@@ -32,7 +32,7 @@
     "name": "Privacy — Your Files Never Leave Your Device",
     "publisher": {
       "@type": "Organization",
-      "name": "Ai Key Checker",
+      "name": "Audio Normalization Online",
       "url": "https://loudnorm.com/"
     }
   }

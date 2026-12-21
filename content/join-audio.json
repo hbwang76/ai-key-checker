@@ -1,5 +1,5 @@
 {
-  "title": "Join Audio Files Online Free — MP3 & WAV, No Upload | Ai Key Checker",
+  "title": "Join Audio Files Online Free — MP3 & WAV, No Upload | Audio Normalization Online",
   "description": "Merge two or more audio files into one MP3 or WAV right in your browser. Choose the order, add a crossfade, download the joined track. Nothing is uploaded.",
   "h1": "Join audio files online, free and no upload",
   "heroText": "This page joins two or more audio files into one continuous track, in your browser, with no upload. Drop in your files, drag them into the order you want, optionally set a crossfade between neighbours from 0 to 5 seconds, and download the joined result as an MP3 or WAV.",
@@ -138,7 +138,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Ai Key Checker audio joiner",
+        "name": "Audio Normalization Online audio joiner",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser",
         "offers": {

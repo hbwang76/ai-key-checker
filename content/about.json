@@ -1,14 +1,14 @@
 {
-  "title": "About Ai Key Checker",
-  "description": "Ai Key Checker is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
-  "h1": "About Ai Key Checker",
+  "title": "About Audio Normalization Online",
+  "description": "Audio Normalization Online is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
+  "h1": "About Audio Normalization Online",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "what-this-is",
       "title": "What this site is",
-      "body": "Ai Key Checker is a small set of free audio tools that run in your browser: an audio normalizer for volume normalization (integrated loudness, measured in LUFS), a polarity inverter, and a tool that joins several audio files into one. It is for people who need one of those jobs done now, without installing software, creating an account, or sending their audio anywhere."
+      "body": "Audio Normalization Online is a small set of free audio tools that run in your browser: an audio normalizer for volume normalization (integrated loudness, measured in LUFS), a polarity inverter, and a tool that joins several audio files into one. It is for people who need one of those jobs done now, without installing software, creating an account, or sending their audio anywhere."
     },
     {
       "id": "how-results-are-made",
@@ -23,16 +23,16 @@
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Ai Key Checker is an independent site run by its owner, with no company name behind it and no affiliation with any audio software maker. If a result looks wrong, a tool is missing a format you need, or you want your data removed, write through the message form on the contact page — messages reach the owner directly."
+      "body": "Audio Normalization Online is an independent site run by its owner, with no company name behind it and no affiliation with any audio software maker. If a result looks wrong, a tool is missing a format you need, or you want your data removed, write through the message form on the contact page — messages reach the owner directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About Ai Key Checker",
+    "name": "About Audio Normalization Online",
     "publisher": {
       "@type": "Organization",
-      "name": "Ai Key Checker",
+      "name": "Audio Normalization Online",
       "url": "https://loudnorm.com/"
     }
   }

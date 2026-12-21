@@ -1,6 +1,6 @@
 {
-  "name": "Ai Key Checker",
-  "short_name": "Ai Key Checker",
+  "name": "Audio Normalization Online",
+  "short_name": "Audio Normalization Online",
   "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
   "start_url": "/",
   "display": "browser",

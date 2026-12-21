@@ -1,7 +1,7 @@
 {
   "title": "Audio Normalization Online — Free, No Upload, No Sign-Up",
   "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
-  "brandName": "Ai Key Checker",
+  "brandName": "Audio Normalization Online",
   "domain": "loudnorm.com",
   "language": "en",
   "locales": [],
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Audio Normalization Online — Free, No Upload | Ai Key Checker",
+      "title": "Audio Normalization Online — Free, No Upload",
       "description": "Normalize audio online, free and with no upload: your file stays on your device while the tool measures its loudness and exports a corrected MP3 or WAV.",
       "index": true,
       "canonical": "/",
@@ -47,7 +47,7 @@
     {
       "path": "/join-audio/",
       "contentKey": "join-audio",
-      "title": "Join Audio Files Online Free — MP3 & WAV, No Upload | Ai Key Checker",
+      "title": "Join Audio Files Online Free — MP3 & WAV, No Upload | Audio Normalization Online",
       "description": "Merge two or more audio files into one MP3 or WAV right in your browser. Choose the order, add a crossfade, download the joined track. Nothing is uploaded.",
       "index": true,
       "canonical": "/join-audio/",
@@ -103,7 +103,7 @@
     {
       "path": "/audio-invert/",
       "contentKey": "audio-invert",
-      "title": "Audio Invert Online — Flip Polarity, No Upload | Ai Key Checker",
+      "title": "Audio Invert Online — Flip Polarity, No Upload | Audio Normalization Online",
       "description": "Flip the polarity of an audio file in your browser, free, with no upload. Loudness and duration stay identical; export the inverted WAV or MP3.",
       "index": true,
       "canonical": "/audio-invert/",
@@ -131,8 +131,8 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Ai Key Checker",
-      "description": "Ai Key Checker is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
+      "title": "About Audio Normalization Online",
+      "description": "Audio Normalization Online is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
       "index": true,
       "canonical": "/about/",
       "navLabel": "About",
@@ -159,8 +159,8 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact Ai Key Checker",
-      "description": "Reach the owner of Ai Key Checker through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
+      "title": "Contact Audio Normalization Online",
+      "description": "Reach the owner of Audio Normalization Online through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -187,8 +187,8 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy — Your Files Never Leave Your Device | Ai Key Checker",
-      "description": "Ai Key Checker processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
+      "title": "Privacy — Your Files Never Leave Your Device | Audio Normalization Online",
+      "description": "Audio Normalization Online processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -215,8 +215,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use | Ai Key Checker",
-      "description": "The terms that apply when you use Ai Key Checker's free in-browser audio tools: no warranty, your content stays yours, and the site's independence.",
+      "title": "Terms of Use | Audio Normalization Online",
+      "description": "The terms that apply when you use Audio Normalization Online's free in-browser audio tools: no warranty, your content stays yours, and the site's independence.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -243,8 +243,8 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookies | Ai Key Checker",
-      "description": "What Ai Key Checker sets and reads in your browser: no advertising or tracking scripts, no accounts, and cookies only where the site genuinely needs them.",
+      "title": "Cookies | Audio Normalization Online",
+      "description": "What Audio Normalization Online sets and reads in your browser: no advertising or tracking scripts, no accounts, and cookies only where the site genuinely needs them.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies",
@@ -272,7 +272,7 @@
       "path": "/mp3-normalizer/",
       "contentKey": "mp3-normalizer",
       "role": "tool_variant",
-      "title": "MP3 Normalizer Online — Free, No Upload | Ai Key Checker",
+      "title": "MP3 Normalizer Online — Free, No Upload",
       "description": "Normalize MP3 files online, free and with no upload. Your file stays on your device while the tool measures LUFS and exports a corrected MP3 with values you can check.",
       "index": true,
       "navLabel": "MP3 Normalizer",
@@ -1295,7 +1295,7 @@
       ]
     }
   ],
-  "footerNote": "Ai Key Checker is an independent site run by its owner and is not affiliated with any streaming platform or audio software maker. Results are provided as is.",
+  "footerNote": "Audio Normalization Online is an independent site run by its owner and is not affiliated with any streaming platform or audio software maker. Results are provided as is.",
   "analyticsTags": {
     "ga4": "G-2M280QH93F",
     "clarity": "ztx71v8jdb",
