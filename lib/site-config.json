@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Audio Normalization Online — Free, No Upload",
-      "description": "Normalize audio online, free and with no upload: your file stays on your device while the tool measures its loudness and exports a corrected MP3 or WAV.",
+      "title": "Audio Normalization Online — Free, No Upload, No Sign-Up",
+      "description": "Normalize audio online in your browser: free, no upload, no account, no watermark. The tool measures LUFS, applies the gain and shows before/after values.",
       "index": true,
       "canonical": "/",
       "navLabel": "Normalize Audio",
