@@ -72,6 +72,11 @@
           "body": "Noise reduction, fades and trimming are out of scope. See the [loudness guide](/loudness-normalization/) for why gain alone usually solves the quiet-audio problem."
         }
       ]
+    },
+    {
+      "id": "closing",
+      "title": "Normalize a file now",
+      "body": "The tool is at the top of this page. Drop your file, pick the target loudness, and export the corrected MP3 or WAV."
     }
   ],
   "faq": [
