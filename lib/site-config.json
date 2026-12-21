@@ -278,6 +278,17 @@
       "navLabel": "MP3 Normalizer",
       "lastModified": "2026-12-21",
       "canonical": "/mp3-normalizer/"
+    },
+    {
+      "path": "/voice-normalizer/",
+      "contentKey": "voice-normalizer",
+      "role": "tool_variant",
+      "title": "Voice Normalizer Online — Normalize Voice to −16 LUFS",
+      "description": "Normalize voice recordings online to −16 LUFS in your browser: podcasts, voiceover and meeting audio, no upload, gain only, with before/after LUFS you can check.",
+      "index": true,
+      "navLabel": "Voice normalizer",
+      "lastModified": "2026-12-21",
+      "canonical": "/voice-normalizer/"
     }
   ],
   "nav": [
@@ -305,6 +316,10 @@
         {
           "label": "MP3 Normalizer",
           "href": "/mp3-normalizer/"
+        },
+        {
+          "label": "Voice normalizer",
+          "href": "/voice-normalizer/"
         }
       ]
     }
@@ -1252,6 +1267,10 @@
         {
           "label": "MP3 Normalizer",
           "href": "/mp3-normalizer/"
+        },
+        {
+          "label": "Voice normalizer",
+          "href": "/voice-normalizer/"
         }
       ]
     },

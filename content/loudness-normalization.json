@@ -108,7 +108,7 @@
     {
       "id": "choosing-a-target",
       "title": "Choosing a target",
-      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs. If the file is an MP3 that only needs bringing to one of these targets, the [MP3 normalizer](/mp3-normalizer/) applies the preset in the browser with no upload.",
+      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs. If the file is an MP3 that only needs bringing to one of these targets, the [MP3 normalizer](/mp3-normalizer/) applies the preset in the browser with no upload. For spoken-word recordings headed for podcast platforms, the [voice normalizer](/voice-normalizer/) opens with the −16 LUFS podcast preset already selected.",
       "steps": [
         {
           "title": "Start with the destination",

@@ -1,0 +1,77 @@
+{
+  "title": "Voice Normalizer Online — Normalize Voice to −16 LUFS",
+  "description": "Normalize voice recordings online to −16 LUFS in your browser: podcasts, voiceover and meeting audio, no upload, gain only, with before/after LUFS you can check.",
+  "h1": "Voice Normalizer Online: Normalize Voice Recordings to −16 LUFS",
+  "heroText": "Drop a podcast episode, voiceover take or meeting recording into the normalizer below — the voice preset is already applied, everything runs in your browser, and nothing uploads.",
+  "ctas": [
+    {
+      "label": "Change the target loudness",
+      "href": "/loudness-normalization/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "normalize-now",
+      "title": "Normalize voice now",
+      "body": "The tool at the top of this page is the site's normalizer, exactly as it works on the homepage — with the target pre-set for voice. You do not choose a number: the voice preset is loaded, you add your file, and the correction happens locally. It is aimed at the recordings people actually publish: podcast episodes, voiceover takes and meeting recordings. Music files and video tracks are a different job with different targets, handled by the full normalizer instead."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Three steps, start to finish. All of the processing happens on your device; the file never leaves it at any point.",
+      "items": [
+        {
+          "title": "Add the voice file",
+          "body": "Drag your recording into the tool, or click to pick it. WAV and MP3 both work — a raw export straight from your recorder or meeting app is fine."
+        },
+        {
+          "title": "Confirm the voice preset",
+          "body": "The voice target is already selected when the page opens. Glance at it, and if it matches what you want, you are done — no settings to tune."
+        },
+        {
+          "title": "Download the corrected file",
+          "body": "The tool measures your recording, applies the gain locally, and hands you the corrected MP3 or WAV, with the before and after loudness readings shown beside it."
+        }
+      ]
+    },
+    {
+      "id": "why-16-lufs",
+      "title": "Why voice uses −16 LUFS",
+      "body": "Spoken word has its own loudness conventions, separate from music. Podcast platforms sit around −16 LUFS for their feeds, so an episode that measures near that level arrives at the listener as intended, without the platform having to turn it up or pull it down on playback. Voiceover and meeting material published alongside podcasts sounds most consistent when it meets the same target, which is why this page fixes it rather than asking you to pick. The full list of targets — music, video, platform by platform — lives on the [loudness normalization](/loudness-normalization/) page instead of being repeated here."
+    },
+    {
+      "id": "real-example",
+      "title": "A real example: the before/after pair",
+      "body": "The result panel reports two measured numbers for whatever you load: the integrated LUFS of your file before the gain, and the same measurement after. That pair is the example that matters. On a meeting recording — the quietest kind of voice material, usually captured on a far mic in a live room — the before reading lands well below the target and the applied gain is large; on a close-mic'd voiceover take the two numbers sit much closer together. The after figure comes from the same metering the correction itself uses, so when it reads at the target, the file is at the target. Run your own recording and read the pair for yours."
+    },
+    {
+      "id": "gain-only",
+      "title": "Gain only — your voice is not altered",
+      "body": "Normalization applies one gain figure to every sample equally. That is the entire operation. There is no compression, no EQ, no de-essing, no pitch or timing work — your voice keeps its tone and its dynamics, and the recording is simply louder overall (or quieter, if it measured above the target to begin with). If you can hear a difference beyond level, something else touched the file, because this tool cannot cause one."
+    },
+    {
+      "id": "noise-floor-warning",
+      "title": "What happens to the noise floor",
+      "body": "The same gain that lifts your voice lifts everything else in the recording by exactly the same amount, including the noise floor. Room tone that was barely audible under a quiet passage, or steady mic hiss behind a soft-spoken take, comes up with the voice. Cleaning that out is noise reduction — a different job that this tool deliberately does not do. If the noise floor is loud enough to bother you after normalizing, record with the mic closer in a quieter room next time, and run a dedicated cleanup tool before you normalize. What this page will not do is pretend the gain can raise the voice without raising the room."
+    },
+    {
+      "id": "closing",
+      "title": "Normalize your voice recording now",
+      "body": "The normalizer with the voice preset applied is at the top of this page. Drop your file in, confirm the preset, download the corrected audio — and check the before/after pair before you publish."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is −16 LUFS right for podcasts?",
+      "answer": "If your podcast platform publishes its own loudness spec, use that number — the preset here is the safe default where none is given. Platforms also smooth loudness during playback, so a file a little off target still plays consistently; normalizing simply means it arrives as intended, with no correction applied on the listener's end."
+    },
+    {
+      "question": "Does normalizing change my voice?",
+      "answer": "The gain is one number computed from your file's measured loudness and applied to every sample equally, so pitch, pacing and timbre are untouched. If a file already measures at the target, the applied gain is essentially zero and the audio passes through unchanged."
+    },
+    {
+      "question": "Can I normalize audio from an online meeting?",
+      "answer": "Export the recording as an audio file first — Zoom, Meet and Teams all offer audio-only downloads for cloud recordings — then drop the MP3 or WAV into the tool. It reads audio files, not video containers."
+    }
+  ]
+}

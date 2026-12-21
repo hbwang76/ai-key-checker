@@ -114,9 +114,17 @@ export function Waveform({ peaks, ariaLabel }: { peaks: number[]; ariaLabel: str
   );
 }
 
-export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode?: "normalize" | "invert" }) {
+export function NormalizerTool({
+  ui,
+  mode = "normalize",
+  defaultTarget = "-14",
+}: {
+  ui: UiStrings;
+  mode?: "normalize" | "invert";
+  defaultTarget?: TargetValue;
+}) {
   const [file, setFile] = useState<File | null>(null);
-  const [target, setTarget] = useState<TargetValue>("-14");
+  const [target, setTarget] = useState<TargetValue>(defaultTarget);
   const [customLufs, setCustomLufs] = useState("-18");
   const [format, setFormat] = useState<FormatValue>("wav");
   const [state, setState] = useState<ToolState>("empty");

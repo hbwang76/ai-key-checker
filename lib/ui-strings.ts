@@ -23,6 +23,7 @@ const primary = {
   homeDisplayLine: "Audio Normalization Online — free, no upload",
   // tool-variant cross links: a quiet related-page link in the closing band
   relatedMp3Normalizer: "Normalize an MP3 instead",
+  relatedVoiceNormalizer: "Normalize voice to −16 LUFS instead",
   // legal pages
   backToTool: "Back to the normalizer",
   onPageTitle: "On this page",

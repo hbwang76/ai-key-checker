@@ -27,7 +27,11 @@ export default function LoudnessPage({ route, content, config }: NativeRouteProp
             sections={content.sections}
             faq={content.faq}
             verbLabel={ui.primaryReady}
-            ctas={[...(content.ctas ?? []), { label: ui.relatedMp3Normalizer, href: "/mp3-normalizer/" }]}
+            ctas={[
+              ...(content.ctas ?? []),
+              { label: ui.relatedMp3Normalizer, href: "/mp3-normalizer/" },
+              { label: ui.relatedVoiceNormalizer, href: "/voice-normalizer/" },
+            ]}
             selfPath={route.path}
           />
         </div>
