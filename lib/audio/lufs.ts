@@ -13,22 +13,26 @@ export type LoudnessReport = {
   integrated: number | null;
   /** Highest sample, dBFS. */
   samplePeakDb: number;
+  /** Highest sample of the 4x oversampled signal, dBTP — the BS.1770-4
+   * "true peak" estimate. Computed only when asked; NEGATIVE_INFINITY
+   * otherwise. */
+  truePeakDb: number;
   gatedBlocks: number;
   totalBlocks: number;
 };
 
-const ABSOLUTE_GATE_LUFS = -70;
-const RELATIVE_GATE_LU = -10;
+export const ABSOLUTE_GATE_LUFS = -70;
+export const RELATIVE_GATE_LU = -10;
 const BLOCK_SECONDS = 0.4;
 const HOP_SECONDS = 0.1;
 
-type Coeffs = { b0: number; b1: number; b2: number; a1: number; a2: number };
+export type Coeffs = { b0: number; b1: number; b2: number; a1: number; a2: number };
 
 // BS.1770 pre-filter corner data (libebur128 constants).
 const SHELF = { f0: 1681.9744509555319, G: 3.999843853973347, Q: 0.7071752369554196 };
 const RLB = { f0: 38.13547087602444, Q: 0.5003270373238773 };
 
-function shelfCoeffs(sampleRate: number): Coeffs {
+export function shelfCoeffs(sampleRate: number): Coeffs {
   const k = Math.tan((Math.PI * SHELF.f0) / sampleRate);
   const vh = Math.pow(10, SHELF.G / 20);
   const vb = Math.pow(vh, 0.4996667741545416);
@@ -42,7 +46,7 @@ function shelfCoeffs(sampleRate: number): Coeffs {
   };
 }
 
-function rlbCoeffs(sampleRate: number): Coeffs {
+export function rlbCoeffs(sampleRate: number): Coeffs {
   const k = Math.tan((Math.PI * RLB.f0) / sampleRate);
   const a0 = 1 + k * RLB.Q + k * k;
   return {
@@ -71,12 +75,12 @@ function biquad(input: Float32Array, c: Coeffs, out: Float32Array): void {
 }
 
 /** BS.1770-4 channel weights: front and centre count 1.0, surrounds 1.41. */
-function weightsFor(count: number): number[] {
+export function weightsFor(count: number): number[] {
   if (count <= 3) return new Array(count).fill(1);
   return Array.from({ length: count }, (_, i) => (i >= 3 ? 1.41 : 1));
 }
 
-function lufsOf(power: number): number {
+export function lufsOf(power: number): number {
   return -0.691 + 10 * Math.log10(power);
 }
 
@@ -86,11 +90,64 @@ function meanOf(values: number[]): number {
   return sum / values.length;
 }
 
+// --- 4x oversampled true peak (the BS.1770-4 interpolator) -------------------
+// The true peak is the highest sample of the signal after 4x oversampling, so
+// inter-sample peaks count. The spec interpolates with a dedicated FIR; this
+// measures the same grid with a Hann-windowed sinc polyphase kernel (16 taps
+// per phase), within a fraction of a dB of the reference filters.
+
+export const TP_TAPS = 16;
+
+function tpKernel(phase: number): Float64Array {
+  const k = new Float64Array(TP_TAPS);
+  const centre = (TP_TAPS - 1) / 2;
+  let dc = 0;
+  for (let i = 0; i < TP_TAPS; i++) {
+    const t = i - centre - phase / 4;
+    const sinc = t === 0 ? 1 : Math.sin(Math.PI * t) / (Math.PI * t);
+    const w = 0.5 * (1 + Math.cos((Math.PI * (i - centre)) / (centre + 1)));
+    k[i] = sinc * w;
+    dc += k[i];
+  }
+  for (let i = 0; i < TP_TAPS; i++) k[i] /= dc;
+  return k;
+}
+
+export const TP_KERNELS = [tpKernel(0), tpKernel(1), tpKernel(2), tpKernel(3)];
+
+/** True-peak estimate of one channel: the largest |sample| on the 4x
+ * oversampled grid, streamed through the polyphase kernels. */
+function truePeakOfChannel(x: Float32Array): number {
+  const ring = new Float64Array(TP_TAPS);
+  let pos = 0;
+  let max = 0;
+  const lookahead = (TP_TAPS - 1) / 2;
+  for (let m = 0; m < x.length + lookahead; m++) {
+    if (m < x.length) {
+      ring[pos] = x[m];
+      pos = (pos + 1) % TP_TAPS;
+    }
+    const i = m - lookahead; // the input sample this grid point is centred on
+    if (i < 0 || i >= x.length) continue;
+    for (let p = 0; p < 4; p++) {
+      const h = TP_KERNELS[p];
+      let acc = 0;
+      for (let t = 0; t < TP_TAPS; t++) {
+        acc += h[t] * ring[(pos - 1 - t + 2 * TP_TAPS) % TP_TAPS];
+      }
+      const a = acc < 0 ? -acc : acc;
+      if (a > max) max = a;
+    }
+  }
+  return max;
+}
+
 /** Measure one decoded file. Yields to the UI between channels and reports
  * filtering progress through onProgress (0..1). */
 export async function measureLoudness(
   data: AudioData,
   onProgress?: (fraction: number) => void,
+  opts?: { truePeak?: boolean },
 ): Promise<LoudnessReport> {
   const channels = data.channels;
   const sampleRate = data.sampleRate > 0 ? data.sampleRate : 48000;
@@ -100,9 +157,11 @@ export async function measureLoudness(
   const weights = weightsFor(channels.length);
   const subPowers: Float64Array[] = [];
   let peak = 0;
+  const tpPeaks = opts?.truePeak ? new Float64Array(channels.length) : null;
 
   for (let c = 0; c < channels.length; c++) {
     const x = channels[c];
+    if (tpPeaks) tpPeaks[c] = truePeakOfChannel(x);
     for (let i = 0; i < x.length; i++) {
       const a = x[i] < 0 ? -x[i] : x[i];
       if (a > peak) peak = a;
@@ -143,6 +202,12 @@ export async function measureLoudness(
   }
 
   const samplePeakDb = peak > 0 ? 20 * Math.log10(peak) : Number.NEGATIVE_INFINITY;
+  let tpPeak = 0;
+  if (tpPeaks) {
+    for (let c = 0; c < tpPeaks.length; c++) {
+      if (tpPeaks[c] > tpPeak) tpPeak = tpPeaks[c];
+    }
+  }
   let integrated: number | null = null;
   let gatedBlocks = 0;
   if (energies.length) {
@@ -155,5 +220,11 @@ export async function measureLoudness(
     }
   }
   onProgress?.(1);
-  return { integrated, samplePeakDb, gatedBlocks, totalBlocks };
+  return {
+    integrated,
+    samplePeakDb,
+    truePeakDb: tpPeak > 0 ? 20 * Math.log10(tpPeak) : Number.NEGATIVE_INFINITY,
+    gatedBlocks,
+    totalBlocks,
+  };
 }

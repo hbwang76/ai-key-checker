@@ -1,11 +1,11 @@
 {
   "name": "Ai Key Checker",
   "short_name": "Ai Key Checker",
-  "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
+  "description": "Normalize audio loudness in your browser: no upload, no sign-up, no limits. See the before/after LUFS numbers and download the finished file free.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eff1f0",
-  "theme_color": "#eff1f0",
+  "background_color": "#f0f3f2",
+  "theme_color": "#f0f3f2",
   "icons": [
     {
       "src": "/favicon.svg",

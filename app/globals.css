@@ -359,21 +359,70 @@ textarea:focus-visible {
 
 .hero h1 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--muted);
-  max-width: 60ch;
-}
-
-.hero-display {
-  margin: 2px 0 0;
   font-family: "Familjen Grotesk", system-ui, sans-serif;
-  font-size: clamp(30px, 4.5vw, 44px);
+  font-size: clamp(30px, 3.6vw, 42px);
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.12;
   max-width: 30ch;
   text-wrap: balance;
+}
+
+/* The tool is the first screen's protagonist: the h1, the instrument card
+   and the lede share one centred column, the card 860px as the comp draws it. */
+.hero-tool {
+  align-items: center;
+}
+
+.hero-tool .ss-tool {
+  width: 100%;
+  max-width: 860px;
+}
+
+.hero-tool .hero-intro {
+  text-align: center;
+}
+
+/* normalizer result: the metrics row, the loudness ladder and the A/B row */
+.ladder-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ladder-legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  color: var(--panel-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.readout-hint {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--panel-dim);
+}
+
+.result-row .ss-secondary {
+  flex: none;
+}
+
+@media (max-width: 480px) {
+  .result-row {
+    flex-wrap: wrap;
+  }
 }
 
 .closing-quiet {
@@ -598,6 +647,10 @@ textarea:focus-visible {
 }
 
 /* comparison tables */
+
+.flow-scale {
+  max-width: 560px;
+}
 
 .table-figure {
   margin: 28px 0 0;

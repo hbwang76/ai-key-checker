@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { decodeAudioFile } from "@/lib/audio/decode";
 import { measureLoudness } from "@/lib/audio/lufs";
 import { applyGainWithLimiter } from "@/lib/audio/limiter";
@@ -14,7 +15,7 @@ import { fmt, type UiStrings } from "@/lib/ui-strings";
 // never uploaded.
 
 type ToolState = "empty" | "working" | "success" | "error";
-type TargetValue = "-14" | "-16" | "-23" | "custom";
+type TargetValue = "-14" | "-16" | "-23" | "-24" | "custom";
 type FormatValue = "wav" | "mp3";
 
 type RunResult = {
@@ -24,6 +25,7 @@ type RunResult = {
   limited: boolean;
   silent: "repaired" | "unchanged" | false;
   targetUsed: number;
+  truePeakDb?: number;
   kind: FormatValue;
   fileName: string;
   href: string;
@@ -31,12 +33,8 @@ type RunResult = {
   inverted?: boolean;
 };
 
-const PRESETS: { value: TargetValue; label: string }[] = [
-  { value: "-14", label: "-14 LUFS (streaming)" },
-  { value: "-16", label: "-16 LUFS (podcast)" },
-  { value: "-23", label: "-23 LUFS (broadcast)" },
-  { value: "custom", label: "Custom LUFS…" },
-];
+// The target options (values and their labels) come from the ui strings in
+// the component below, so each language renders the spec's own labels.
 
 export function formatDb(value: number | null): string {
   if (value === null || !Number.isFinite(value)) return "−∞";
@@ -55,6 +53,12 @@ export function formatSeconds(seconds: number): string {
   const m = Math.floor(total / 60);
   const s = total % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+// Where a LUFS value sits on the result's ladder: the scale runs −40…−5 LUFS.
+export function ladderPos(lufs: number): number {
+  if (!Number.isFinite(lufs)) return 2;
+  return Math.max(2, Math.min(98, ((lufs + 40) / 35) * 100));
 }
 
 export function computePeaks(channels: Float32Array[], bars = 48): number[] {
@@ -126,7 +130,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
-  const [playing, setPlaying] = useState<null | "original" | "flipped" | "both">(null);
+  const [playing, setPlaying] = useState<null | "original" | "flipped" | "both" | "ab">(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const sourcesRef = useRef<AudioBufferSourceNode[]>([]);
   const originalChannelsRef = useRef<Float32Array[] | null>(null);
@@ -164,31 +168,62 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     setPlaying(null);
   }, []);
 
-  // Preview playback for the invert preset: the original, the flipped file,
-  // or both at once (the cancellation test the page's copy describes). Each
+  // Preview playback: the original, the processed file, both at once (the
+  // cancellation test the invert page's copy describes), or the A/B run the
+  // normalizer shows — the original first, then the normalized take. Each
   // control toggles to Stop and stops from where it was started.
+  const bufferOf = useCallback((channels: Float32Array[], ctx: AudioContext) => {
+    const buffer = ctx.createBuffer(
+      channels.length,
+      Math.max(1, channels[0]?.length ?? 1),
+      sampleRateRef.current || 44100,
+    );
+    channels.forEach((channel, index) =>
+      buffer.copyToChannel(new Float32Array(channel), index),
+    );
+    return buffer;
+  }, []);
+
   const togglePreview = useCallback(
-    (what: "original" | "flipped" | "both") => {
+    (what: "original" | "flipped" | "both" | "ab") => {
       if (playing === what) {
         stopPlayback();
         return;
       }
       stopPlayback();
+      const ctx = (ctxRef.current ??= new AudioContext());
+      if (ctx.state === "suspended") void ctx.resume();
+      if (what === "ab") {
+        const original = originalChannelsRef.current;
+        const processed = flippedChannelsRef.current;
+        if (!original || !processed) return;
+        const srcA = ctx.createBufferSource();
+        const bufA = bufferOf(original, ctx);
+        srcA.buffer = bufA;
+        const srcB = ctx.createBufferSource();
+        srcB.buffer = bufferOf(processed, ctx);
+        srcA.connect(ctx.destination);
+        srcB.connect(ctx.destination);
+        const at = ctx.currentTime + 0.02;
+        srcA.start(at);
+        srcB.start(at + bufA.duration + 0.25);
+        srcA.onended = () => {
+          sourcesRef.current = sourcesRef.current.filter((s) => s !== srcA);
+        };
+        srcB.onended = () => {
+          sourcesRef.current = sourcesRef.current.filter((s) => s !== srcB);
+          if (sourcesRef.current.length === 0) setPlaying(null);
+        };
+        sourcesRef.current = [srcA, srcB];
+        setPlaying("ab");
+        return;
+      }
       const starts: Float32Array[][] = [];
       if (what !== "flipped" && originalChannelsRef.current) starts.push(originalChannelsRef.current);
       if (what !== "original" && flippedChannelsRef.current) starts.push(flippedChannelsRef.current);
       if (!starts.length) return;
-      const ctx = (ctxRef.current ??= new AudioContext());
-      if (ctx.state === "suspended") void ctx.resume();
       const nodes = starts.map((channels) => {
-        const buffer = ctx.createBuffer(
-          channels.length,
-          Math.max(1, channels[0]?.length ?? 1),
-          sampleRateRef.current || 44100,
-        );
-        channels.forEach((channel, index) =>
-          buffer.copyToChannel(new Float32Array(channel), index),
-        );
+        const buffer = bufferOf(channels, ctx);
         const src = ctx.createBufferSource();
         src.buffer = buffer;
         src.connect(ctx.destination);
@@ -202,7 +237,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
       nodes.forEach((src) => src.start());
       setPlaying(what);
     },
-    [playing, stopPlayback],
+    [playing, stopPlayback, bufferOf],
   );
 
   const pickFile = useCallback((picked: File | null | undefined) => {
@@ -229,6 +264,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
         limited: boolean;
         silent: RunResult["silent"];
         targetUsed: number;
+        truePeakDb?: number;
         inverted?: boolean;
       },
       blob: Blob,
@@ -332,6 +368,9 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                 onProgress: (f) =>
                   setProgress({ pct: 55 + Math.round(f * 40), stage: ui.stageEncodingMp3 }),
               });
+        originalChannelsRef.current = out;
+        flippedChannelsRef.current = out;
+        sampleRateRef.current = rate;
         finish(
           { beforeDb: null, afterDb: targetUsed, gainDb: 0, limited: false, silent: "repaired", targetUsed },
           blob,
@@ -359,6 +398,9 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                     setProgress({ pct: 84 + Math.round(f * 14), stage: ui.stageEncodingMp3 }),
                 },
               );
+        originalChannelsRef.current = decoded.channels;
+        flippedChannelsRef.current = decoded.channels;
+        sampleRateRef.current = decoded.sampleRate;
         finish(
           { beforeDb: null, afterDb: null, gainDb: 0, limited: false, silent: "unchanged", targetUsed },
           blob,
@@ -373,10 +415,14 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
       const applied = await applyGainWithLimiter(decoded, gainDb, (f) =>
         setProgress({ pct: 52 + Math.round(f * 18), stage: ui.stageApplying }),
       );
+      originalChannelsRef.current = decoded.channels;
+      flippedChannelsRef.current = applied.channels;
+      sampleRateRef.current = decoded.sampleRate;
       setProgress({ pct: 72, stage: ui.stageRemeasure });
       const after = await measureLoudness(
         { channels: applied.channels, sampleRate: decoded.sampleRate, duration: decoded.duration },
         (f) => setProgress({ pct: 72 + Math.round(f * 10), stage: ui.stageRemeasure }),
+        { truePeak: true },
       );
       setProgress({ pct: 84, stage: format === "wav" ? ui.stageEncodingWav : ui.stageEncodingMp3 });
       const blob =
@@ -398,6 +444,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           limited: applied.report.limited,
           silent: false,
           targetUsed,
+          truePeakDb: after.truePeakDb,
         },
         blob,
         format,
@@ -430,11 +477,19 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     }
   })();
 
+  const targetOptions: { value: TargetValue; label: string }[] = [
+    { value: "-14", label: ui.preset14 },
+    { value: "-16", label: ui.preset16 },
+    { value: "-23", label: ui.preset23 },
+    { value: "-24", label: ui.preset24 },
+    { value: "custom", label: ui.presetCustom },
+  ];
+
   return (
     <section
       className="ss-tool"
-      data-capability={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
-      data-operation={mode === "invert" ? "tool" : "tool-spec"}
+      data-capability={mode === "invert" ? "audio-invert" : "audio-normalize"}
+      data-operation="tool-spec"
       data-state={state}
       data-error={state === "error" && errorCode ? errorCode : undefined}
       aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
@@ -496,7 +551,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                   onChange={(e) => setTarget(e.target.value as TargetValue)}
                   aria-labelledby="target-label"
                 >
-                  {PRESETS.map((preset) => (
+                  {targetOptions.map((preset) => (
                     <option key={preset.value} value={preset.value}>
                       {preset.label}
                     </option>
@@ -514,7 +569,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
               </select>
             </div>
           </div>
-          {mode !== "invert" && (
+          {mode !== "invert" && target === "custom" && (
             <div className="field custom-field">
               <label className="field-label" htmlFor="custom-lufs">
                 {ui.customLabel}
@@ -530,7 +585,6 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                 step="0.1"
                 value={customLufs}
                 placeholder={ui.customPlaceholder}
-                aria-disabled={target !== "custom" ? "true" : undefined}
                 onChange={(e) => {
                   setCustomLufs(e.target.value);
                   setTarget("custom");
@@ -545,7 +599,11 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
             aria-disabled={notReady ? "true" : undefined}
             onClick={run}
           >
-            {mode === "invert" && file && state !== "working" ? ui.invertPrimaryReady : primaryLabel}
+            {mode === "invert"
+              ? file && state !== "working"
+                ? ui.invertPrimaryReady
+                : ui.invertPrimaryNotReady
+              : primaryLabel}
           </button>
           <p className="tool-hint">{mode === "invert" ? ui.invertToolHint : ui.toolHint}</p>
         </div>
@@ -553,7 +611,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           <div
             className="result-part"
             id="result"
-            data-tool-output={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
+            data-tool-output={mode === "invert" ? "audio-invert" : "audio-normalize"}
             data-state={state}
           >
             {state === "working" && (
@@ -615,11 +673,27 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                       <small> {ui.lufsUnit}</small>
                     </b>
                   </div>
+                  <div className="num">
+                    <span>{ui.targetTile}</span>
+                    <b>
+                      {formatDb(result.targetUsed)}
+                      <small> {ui.lufsUnit}</small>
+                    </b>
+                  </div>
                   <div className="num after">
                     <span>{ui.afterLabel}</span>
                     <b>
                       {result.afterDb === null ? "—" : formatDb(result.afterDb)}
                       <small> {ui.lufsUnit}</small>
+                    </b>
+                  </div>
+                  <div className="num">
+                    <span>{ui.peakTile}</span>
+                    <b>
+                      {result.truePeakDb !== undefined && Number.isFinite(result.truePeakDb)
+                        ? formatDb(result.truePeakDb)
+                        : "—"}
+                      <small> {ui.dbtpUnit}</small>
                     </b>
                   </div>
                 </div>
@@ -631,26 +705,64 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                 )}
                 {result.silent === false && (
                   <>
-                    <p className="gain-line">{fmt(ui.targetLine, { target: formatDb(result.targetUsed) })}</p>
                     <p className="gain-line">{fmt(ui.gainLine, { gain: formatDb(result.gainDb) })}</p>
+                    <div className="ladder-wrap">
+                      <div
+                        className="lufs-scale"
+                        role="img"
+                        aria-label={fmt(ui.ladderAria, {
+                          before: formatDb(result.beforeDb),
+                          target: formatDb(result.targetUsed),
+                        })}
+                      >
+                        <span
+                          className="target-notch"
+                          style={{ "--pos": `${ladderPos(result.targetUsed)}%` } as CSSProperties}
+                        />
+                        <span
+                          className="marker"
+                          style={{ "--pos": `${ladderPos(result.beforeDb ?? -40)}%` } as CSSProperties}
+                        />
+                        <span
+                          className="marker after"
+                          style={{ "--pos": `${ladderPos(result.afterDb ?? -14)}%` } as CSSProperties}
+                        />
+                      </div>
+                      <p className="ladder-legend">
+                        <span>{fmt(ui.legendBefore, { before: formatDb(result.beforeDb) })}</span>
+                        <span>{fmt(ui.legendAfter, { after: formatDb(result.afterDb) })}</span>
+                        <span>{fmt(ui.legendTarget, { target: formatDb(result.targetUsed) })}</span>
+                      </p>
+                    </div>
                     <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />
                     <p className="ok">{result.limited ? ui.limiterNote : ui.onTarget}</p>
                   </>
                 )}
                 {result.silent !== false && <Waveform peaks={result.peaks} ariaLabel={ui.waveformAria} />}
-                  </>
-                )}
-                <p className="download-row">
+                <div className="result-row">
+                  <button
+                    type="button"
+                    className="play"
+                    aria-label={playing === "ab" ? ui.abStopAria : ui.abPlayAria}
+                    onClick={() => togglePreview("ab")}
+                  >
+                    {playing === "ab" ? "⏸" : "▶"}
+                  </button>
+                  <span className="readout-hint">{playing === "ab" ? ui.abPlaying : ui.abHint}</span>
                   <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind}>
                     {result.kind === "wav" ? ui.downloadWav : ui.downloadMp3}
                   </a>
-                </p>
-                {!result.inverted && (
-                  <p className="fine">
-                    {ui.measuredNote}
-                    {result.silent === false ? ` · ${formatSeconds(0)}` : ""}
+                </div>
+                  </>
+                )}
+                {result.inverted && (
+                  <p className="download-row">
+                    <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind}>
+                      {result.kind === "wav" ? ui.downloadWav : ui.downloadMp3}
+                    </a>
                   </p>
                 )}
+                {!result.inverted && <p className="fine">{ui.measuredNote}</p>}
               </div>
             )}
             {state === "error" && (

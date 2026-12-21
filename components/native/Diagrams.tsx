@@ -32,7 +32,7 @@ export function LufsScale({ marks }: { marks?: { lufs: number; label: string }[]
   const posFor = (lufs: number) => Math.round(((lufs - low) / (high - low)) * 100);
   return (
     <figure
-      className="flow-visual lufs-scale"
+      className="flow-visual flow-scale"
       role="img"
       aria-label={`Loudness scale from ${low} to ${high} LUFS with targets at ${marks
         .map((mark) => `${mark.lufs} (${mark.label})`)

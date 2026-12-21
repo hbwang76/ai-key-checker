@@ -1,43 +1,43 @@
 {
   "title": "Contact Ai Key Checker",
-  "description": "Reach the owner of Ai Key Checker through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
+  "description": "Write to the owner of Ai Key Checker about a wrong result, a missing feature or a privacy request. Every message is read.",
   "h1": "Contact Ai Key Checker",
-  "heroText": "",
+  "heroText": "The form below goes straight to the owner. Say what you were doing, what you expected, and what happened instead, and you will get an answer.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What visitors write about",
-      "body": "The form below reaches the site's owner directly. Three kinds of message come in most often.",
+      "body": "Most messages fall into one of these kinds. Include the details listed and the answer can be useful on the first reply.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the input you gave the tool and the result you expected. A file that measures oddly, a join with a click at the seam, an export that will not play — the input and the expected result are what make it fixable."
+          "body": "Say the file type, the target loudness you chose, the measured values the tool reported, and the result you expected. That is enough to reproduce the job."
         },
         {
-          "title": "A missing format or feature",
-          "body": "Say which file type or job you needed. Requests shape what gets built next; several of the current tools started as visitor requests."
+          "title": "A missing feature",
+          "body": "Name the format, target or setting you needed. Requests decide what gets built next."
         },
         {
-          "title": "Privacy and your data",
-          "body": "Audio is never uploaded, so there is usually nothing to delete — but a question about what the site keeps is always answered plainly. See the privacy page for the full picture first."
+          "title": "A privacy or deletion request",
+          "body": "Files are never uploaded, so there is usually nothing stored about you. If you wrote before and want that message deleted, say which one."
+        },
+        {
+          "title": "Something else",
+          "body": "Questions about how the tools work, corrections to a guide, or anything the pages do not answer."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What the site cannot help with",
-      "body": "The owner can fix the tools and answer questions about them, but cannot do your audio work for you, provide mastering or podcast production advice beyond what the guides cover, or process files you send — there is nowhere to send them, because nothing uploads. For legal questions about music you do not own the rights to, ask a specialist; the site's tools are content-neutral."
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read by the owner, usually within a few days. The site cannot help with: recovering a file you did not download (no copy exists anywhere), fixing your source recording, or questions about other companies' tools and platforms. For those, [the loudness guide](/loudness-normalization/) explains the measurement instead."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Ai Key Checker",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Ai Key Checker",
-      "url": "https://loudnorm.com/"
-    }
+    "url": "https://loudnorm.com/contact/"
   }
 }

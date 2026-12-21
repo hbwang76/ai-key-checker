@@ -8,12 +8,17 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and this page will list each one by name, what it stores and how long it lasts, before that code goes live. What the site does keep in your browser is working storage for the tools themselves: a draft of the audio session you loaded, so a refresh does not lose your files, and the audio you produce, which exists only in the tab that made it. That storage stays on your device and goes away when you clear site data. Two measurement services are loaded, and neither is used for advertising: Plausible counts page views without cookies or identifiers, and Microsoft Clarity records how pages are used so problems can be found and fixed, keeping a short session identifier in your browser for that purpose. Nothing stored for measurement is shared with advertising networks, and none of it can be used to build a profile of you across other sites."
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are enabled later, this page will name each one and explain how to refuse it before it is set."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and product names belong to their owners and are named here only to identify the loudness targets and platforms the tools relate to. If a question about cookies, storage or anything else this site keeps is not answered here, the contact form on the contact page reaches the operator and is answered directly."
+      "id": "advertising-cookies",
+      "title": "Advertising cookies",
+      "body": "If advertising is displayed on a page, the ad provider may set its own cookies to measure and limit ad impressions. Those cookies are governed by that provider's policy, not by this site. Blocking them in your browser does not affect the tools."
+    },
+    {
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "Submitting the contact form stores the message you wrote, so the owner can answer it; no cookie is involved. Your browser's own storage may remember tool settings between visits on your device, and clearing site data removes them."
     }
   ],
   "schema": {

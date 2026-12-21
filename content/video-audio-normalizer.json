@@ -1,0 +1,160 @@
+{
+  "title": "Video Audio Normalizer Online — MP4, MOV, WebM | Ai Key Checker",
+  "description": "Normalize a video's audio track online. Pick an MP4, MOV or WebM and download the video with re-levelled audio — the video is never uploaded.",
+  "h1": "Video audio normalizer",
+  "heroText": "Normalize the audio track of a video file without uploading it. Pick an MP4, MOV or WebM, choose your target loudness, and download the video with re-levelled audio — the video stream itself stays untouched and the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Normalize video audio now",
+      "href": "/video-audio-normalizer/",
+      "primary": true
+    },
+    {
+      "label": "Normalize an audio file instead",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-video-processing-works",
+      "title": "How video audio processing works",
+      "body": "The video picture and the sound are handled separately, so picture quality is never re-encoded.",
+      "steps": [
+        {
+          "title": "Read the file locally",
+          "body": "Your browser decodes the MP4, MOV or WebM on your device. Nothing is uploaded."
+        },
+        {
+          "title": "Measure and apply the gain",
+          "body": "The audio track's integrated loudness is measured in LUFS by the same [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770) method used for standalone audio, and the gain needed to reach your chosen target is applied."
+        },
+        {
+          "title": "Re-mux and download",
+          "body": "The video stream is copied unchanged, combined with the normalized audio track, and the finished video is downloaded."
+        }
+      ]
+    },
+    {
+      "id": "supported-formats",
+      "title": "Supported video formats",
+      "body": "The tool reads the three container formats video creators export most. The video stream is copied bit for bit; only the audio track is re-levelled. Working from an audio file without a picture? [Normalize an audio file instead](/).",
+      "table": {
+        "caption": "Input formats and what comes back",
+        "columns": [
+          "Input format",
+          "Typical use",
+          "Video stream"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP4",
+              "Camera, phone and screen-recording exports",
+              "Copied unchanged"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mp4",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "MOV",
+              "Camera and editing-timeline exports",
+              "Copied unchanged"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mov",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "WebM",
+              "Web video and browser recording",
+              "Copied unchanged"
+            ],
+            "status": "working",
+            "recordKey": "fmt-webm",
+            "observedAt": "2026-12-17"
+          }
+        ],
+        "lastCheckedAt": "2026-12-17"
+      }
+    },
+    {
+      "id": "video-vs-audio",
+      "title": "Normalizing video audio vs a standalone file",
+      "body": "A video's audio track cannot be adjusted with a player volume slider — platforms play it as it was exported. That is why video audio needs a different job from normalizing a standalone MP3 or WAV, which the [MP3 volume normalizer](/mp3-normalizer/) handles on its own page.",
+      "items": [
+        {
+          "title": "Same target, harder constraint",
+          "body": "The re-levelled track must land on the target loudness you picked, while the video it belongs to stays frame for frame identical."
+        },
+        {
+          "title": "Podcasters exporting video",
+          "body": "If you export a video version of a podcast episode, this tool brings its loudness in line with the audio-only version so both play at the same level. The [loudness normalization guide](/loudness-normalization/) explains how targets are chosen."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the video quality change?",
+      "answer": "No. The video stream is copied unchanged; only the audio track is replaced with the re-levelled one, so the picture stays exactly as you exported it."
+    },
+    {
+      "question": "How long a video can it handle?",
+      "answer": "Processing runs in your browser, so length is bounded by your device's memory rather than an upload limit. Long videos take proportionally longer, and nothing is uploaded meanwhile."
+    },
+    {
+      "question": "What loudness target do video platforms expect?",
+      "answer": "Pick the target the platform you upload to asks for, or a custom LUFS value. Many creators use around −14 LUFS for streaming platforms; −23 LUFS is the broadcast target set by [EBU R 128](https://en.wikipedia.org/wiki/EBU_R128)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ai Key Checker — Video Audio Normalizer",
+        "url": "https://loudnorm.com/video-audio-normalizer/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the video quality change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The video stream is copied unchanged; only the audio track is replaced with the re-levelled one, so the picture stays exactly as you exported it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long a video can it handle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Processing runs in your browser, so length is bounded by your device's memory rather than an upload limit. Long videos take proportionally longer, and nothing is uploaded meanwhile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What loudness target do video platforms expect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the target the platform you upload to asks for, or a custom LUFS value. Many creators use around −14 LUFS for streaming platforms; −23 LUFS is the broadcast target set by EBU R 128 (https://en.wikipedia.org/wiki/EBU_R128)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

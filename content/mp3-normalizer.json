@@ -1,86 +1,79 @@
 {
-  "title": "MP3 Normalizer Online — Free, No Upload | Ai Key Checker",
-  "description": "Normalize MP3 files online, free and with no upload. Your file stays on your device while the tool measures LUFS and exports a corrected MP3 with values you can check.",
-  "h1": "MP3 Normalizer Online: Free, No Upload",
-  "heroText": "Drop an MP3 on the tool below and it measures the file's loudness, applies the gain needed to hit your chosen target, and hands you back a corrected MP3. Nothing uploads: the processing runs on your device, and the before/after LUFS and the applied gain are shown next to the result so you can check the numbers yourself.",
+  "title": "MP3 Volume Normalizer Online — Free, No Upload | Ai Key Checker",
+  "description": "Level MP3 volume in your browser: measure the file's LUFS, pick a target, and export a normalized MP3 or WAV. Nothing is uploaded, no account needed.",
+  "h1": "MP3 volume normalizer",
+  "heroText": "Drop in an MP3, choose a target loudness, and get a normalized MP3 or WAV back. The file is decoded, measured and re-exported entirely in your browser — nothing is uploaded and there is no account.",
   "ctas": [
     {
-      "label": "How to pick a target",
-      "href": "/loudness-normalization/"
+      "label": "Normalize an MP3",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "Three steps, no account",
-      "body": "The normalizer on this page is preset for MP3 files — drag one in and the flow is:",
-      "items": [
+      "id": "why-mp3-volume-varies",
+      "title": "Why MP3 files vary so much",
+      "body": "MP3s collected from different decades and sources carry very different levels: a rip from the 1990s might sit near −20 LUFS while a modern master runs at −9. Played one after another, you reach for the volume control constantly."
+    },
+    {
+      "id": "how-normalizing-works",
+      "title": "What the tool does",
+      "body": "One file, four steps, no upload at any point.",
+      "steps": [
         {
-          "title": "Add your MP3",
-          "body": "Drag the file onto the tool or browse for it. It decodes in your browser; no upload starts."
+          "title": "Pick your file",
+          "body": "Choose an MP3 from your device. It is decoded locally; no copy ever leaves the browser."
         },
         {
-          "title": "Choose a target loudness",
-          "body": "Pick −16 LUFS for podcast loudness, −14 LUFS for streaming, or type your own value."
+          "title": "See its loudness",
+          "body": "The tool measures the integrated LUFS and peak level and shows both, so you know how far the file sits from your target."
         },
         {
-          "title": "Download the normalized MP3",
-          "body": "The tool applies the gain to every sample equally and exports a corrected MP3, with the measured before/after LUFS and the gain shown beside it."
+          "title": "Choose the target",
+          "body": "Pick a preset target or enter a custom value — the same numbers the guide to [loudness normalization](/loudness-normalization/) explains."
+        },
+        {
+          "title": "Export",
+          "body": "Download the levelled result as MP3 or WAV, then drop the next file in."
         }
       ]
     },
     {
-      "id": "sample-result",
-      "title": "What the result shows",
-      "body": "After processing, the result panel reports the numbers rather than asking you to trust the export. A typical MP3 episode measuring −21.3 LUFS targeted at −16 LUFS comes back with the gain applied listed as +5.3 dB and the exported file measured at the target. If the numbers next to the result do not match what you asked for, you see it immediately — that is the point of showing them."
-    },
-    {
-      "id": "mp3-output",
-      "title": "What the exported MP3 carries",
-      "body": "The export is built from the loudness the tool measured, not from a peak-level guess. Peak guessing is why files normalized that way still play at different volumes: a loud moment can make a quiet-sounding file read as a hot peak. Because this tool hits the measured LUFS target, MP3s made here at the same target play at matching volume. The change is gain alone — applied to every sample equally — with no compression, EQ or other effects folded in."
-    },
-    {
-      "id": "choose-a-target",
-      "title": "Which loudness target fits",
-      "body": "−16 LUFS suits spoken-word and podcast distribution; −14 LUFS is the usual streaming target; a custom value covers anything else. What LUFS measures, why platforms settle on these numbers, and how to choose between them are laid out on the [loudness normalization guide](/loudness-normalization/) — it is the same measurement this tool applies, explained end to end."
-    },
-    {
-      "id": "what-it-does-not-do",
-      "title": "What this page is not for",
-      "body": "The tool does one job, and knowing its edges saves you a wrong download.",
-      "items": [
-        {
-          "title": "One file at a time",
-          "body": "The normalizer takes a single MP3 per pass. To stitch several files into one track first, use the [audio joiner](/join-audio/)."
-        },
-        {
-          "title": "Loudness, not editing",
-          "body": "This is a loudness tool, not an editor. There is no trimming, noise removal or effects chain here — only the gain that moves the file to its target."
-        },
-        {
-          "title": "No polarity fix",
-          "body": "If your problem is phase cancellation rather than level, that is a polarity flip, which the [audio invert tool](/audio-invert/) handles."
-        }
-      ]
-    },
-    {
-      "id": "closing",
-      "title": "Normalize your MP3 now",
-      "body": "The tool is preset for MP3 at the top of this page. Drop your file, pick the target, and check the numbers next to the download."
+      "id": "mp3-or-wav",
+      "title": "Export as MP3 or WAV",
+      "body": "Both exports apply the same gain. A WAV export keeps the decoded audio without a new lossy encode; an MP3 export re-encodes, so for archival work the WAV is the cleaner choice and for listening on devices the MP3 is the lighter one."
     }
   ],
   "faq": [
     {
-      "question": "Is my MP3 uploaded anywhere?",
-      "answer": "No. The file is decoded and processed on your device, and the export downloads straight from your browser — no server round-trip for your audio, no account, nothing stored."
+      "question": "Is my file uploaded anywhere?",
+      "answer": "No. Decoding, measurement, gain and export all run in your browser. The file is never sent to a server, and the tool works offline once the page has loaded."
     },
     {
-      "question": "Does normalization change the sound beyond volume?",
-      "answer": "No. The tool applies one gain value to every sample equally, so the character of the audio is untouched. What moves is the level: no compression, no EQ, no other effects."
+      "question": "Does normalizing change my MP3's quality?",
+      "answer": "The gain itself does not. The only re-encode happens at export, and a WAV export skips even that. Check the true peak reading before applying a large gain so the result cannot clip."
     },
     {
-      "question": "Which target loudness should I pick?",
-      "answer": "−16 LUFS for podcasts, −14 LUFS for streaming platforms, or a custom number if you have a specific requirement. The [loudness normalization guide](/loudness-normalization/) explains what the targets mean and how to choose."
+      "question": "What target should I use for MP3 volume?",
+      "answer": "−14 LUFS matches the level streaming services play at and is the sensible default for music. For voice recordings, around −16 LUFS is the usual choice."
+    },
+    {
+      "question": "Can it normalize a video's audio, or join several files?",
+      "answer": "Not on this page: the [video audio normalizer](/video-audio-normalizer/) levels an MP4, MOV or WebM's audio track, and the [audio joiner](/join-audio/) merges several files into one you can normalize together."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MP3 volume normalizer — Ai Key Checker",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://loudnorm.com/mp3-normalizer/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
 }

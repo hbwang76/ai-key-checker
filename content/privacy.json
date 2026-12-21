@@ -1,39 +1,35 @@
 {
-  "title": "Privacy — Your Files Never Leave Your Device | Ai Key Checker",
-  "description": "Ai Key Checker processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
-  "h1": "Privacy: your files never leave your device",
-  "heroText": "",
+  "title": "Privacy Policy | Ai Key Checker",
+  "description": "How Ai Key Checker handles your data: files are processed in your browser and never uploaded, and no account is required.",
+  "h1": "Privacy Policy",
+  "heroText": "The short version: your files never leave your device, and the site stores nothing about your jobs. This page says exactly what is and is not collected.",
   "ctas": [],
   "sections": [
     {
-      "id": "files-stay-local",
-      "title": "Your audio stays on your machine",
-      "body": "Every tool on this site — the audio normalizer, the polarity inverter and the file joiner — decodes and processes your audio in your browser, on your device's own processor. At no point does a file cross the network: there is no upload step, no server-side processing, and no copy of your audio kept anywhere. When you download the result, it comes straight from your own machine."
+      "id": "files",
+      "title": "Where processing runs",
+      "body": "Every tool on this site decodes and processes your audio or video locally, in your browser. No file, or any part of one, is uploaded to a server. When you close the page, the decoded data is gone; the only copy of a result is the one you download."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as which tool ran and whether it finished), with no filename, no audio content and nothing that identifies you. That summary exists so the owner can see the tools working and fix what breaks; it cannot be linked back to you or to your recordings. When you download a result, your browser writes it straight to your device from memory — the server never holds a copy."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the tool used and whether it finished), so the owner can keep the tools working; the summary carries no file, no filename and nothing that identifies you."
     },
     {
-      "id": "what-we-keep",
-      "title": "What the site keeps",
-      "body": "There are no accounts and no sign-ups, so the site holds no user profiles. The one place information reaches the site's backend is the contact form: a message you write there is kept so the owner can read and answer it. Include only what you are comfortable sharing — for most bug reports the tool's settings and the result you expected are enough, and no audio file can be attached, because the site has no upload."
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "The site keeps no accounts, no sign-in records and no history of your jobs. The one place a message is kept is the contact form: what you write there is stored so the owner can read and answer it, and is not shared or used for anything else. Ask for a message to be deleted and it will be."
     },
     {
-      "id": "cookies-and-third-parties",
-      "title": "Cookies and third parties",
-      "body": "The site does not run advertising or tracking scripts. For the specifics of what the site sets and reads, see the cookies page; for how the service is provided, the terms of use apply to every visit."
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "If advertising is shown, the ad provider may set cookies as described on the cookies page. The site does not sell data and does not build profiles of its visitors. Questions about any of this go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy — Your Files Never Leave Your Device",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Ai Key Checker",
-      "url": "https://loudnorm.com/"
-    }
+    "name": "Privacy Policy",
+    "url": "https://loudnorm.com/privacy/"
   }
 }

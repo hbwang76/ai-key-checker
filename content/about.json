@@ -1,35 +1,85 @@
 {
-  "title": "About Ai Key Checker",
-  "description": "Ai Key Checker is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
+  "title": "About Ai Key Checker — Loudness Tools That Never Upload",
+  "description": "Who runs Ai Key Checker, how its loudness tools work in your browser, what they do not do, and how to reach the owner.",
   "h1": "About Ai Key Checker",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
+  "heroText": "Ai Key Checker is a set of free loudness tools that normalize audio, join tracks, flip polarity and re-level video sound, entirely in your browser, without uploading a file anywhere.",
+  "ctas": [
     {
-      "id": "what-this-is",
-      "title": "What this site is",
-      "body": "Ai Key Checker is a small set of free audio tools that run in your browser: an audio normalizer for volume normalization (integrated loudness, measured in LUFS), a polarity inverter, and a tool that joins several audio files into one. It is for people who need one of those jobs done now, without installing software, creating an account, or sending their audio anywhere."
+      "label": "Normalize audio now",
+      "href": "/",
+      "primary": true
     },
     {
-      "id": "how-results-are-made",
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "The site is built for people who need a file at a target loudness right now: video creators delivering to a streaming platform, podcasters checking podcast loudness before an episode goes out, and anyone whose recording is too quiet or too loud. Each tool does one job and gives back a finished file, in your browser, with no sign-up.",
+      "items": [
+        {
+          "title": "Normalize audio",
+          "body": "Measure integrated loudness in LUFS and apply the gain to reach −14 LUFS or a custom target, then download the normalized file."
+        },
+        {
+          "title": "Fix video sound",
+          "body": "Copy a video's picture unchanged and re-level its audio track to the chosen LUFS target."
+        },
+        {
+          "title": "Two smaller tools",
+          "body": "Join several audio files into one track with an optional crossfade, and invert polarity when two recordings cancel each other out."
+        }
+      ]
+    },
+    {
+      "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "Every tool on the site decodes your file locally in the browser, runs its measurement or operation on the decoded samples, and exports a finished MP3 or WAV straight from your machine. The normalizer measures integrated loudness in LUFS and applies gain to reach your chosen target; the inverter multiplies every sample by −1; the joiner concatenates files in your order with an optional crossfade. Because the work happens on your device, results depend on it: a very large file or an older phone may be slow or fail to decode, and a modern desktop browser such as Chrome, Firefox, Safari or Edge is the reliable path."
+      "body": "Every tool reads the file you pick, decodes it locally, and does all processing on your own device. The file is never uploaded: nothing leaves your computer, which is why the site works on large files and on slow connections alike.",
+      "items": [
+        {
+          "title": "What it measures",
+          "body": "Integrated loudness (LUFS) and true peak, the numbers broadcast and streaming standards specify, using the same measurement approach the EBU R128 standard defines."
+        },
+        {
+          "title": "What it returns",
+          "body": "Normalized MP3 or WAV audio, a joined track, an inverted WAV or MP3, or a video with its audio re-levelled. The measured before and after values are shown so you can verify the change."
+        },
+        {
+          "title": "Where the limits come from",
+          "body": "Because the work happens in your browser, very large files depend on your device's memory, and older browsers may not decode every codec. A current version of Chrome, Firefox, Safari or Edge gives the best results."
+        }
+      ]
     },
     {
       "id": "what-it-does-not-do",
-      "title": "What it deliberately does not do",
-      "body": "The site does not store your audio, keep accounts, or build an editor. There is no trimming, mixing or effects rack: each tool does one job, and does it exactly. That is a choice — the tools are shaped so a visitor lands, runs the job, downloads the result and leaves with nothing behind."
+      "title": "What it does not do",
+      "body": "The site is deliberately narrow. It does not edit waveforms, add effects, compress dynamics or store your files in the cloud. If a job needs more than measuring loudness and applying gain, a full editor such as TwistedWave Online or AudioMass is the better tool; this site stays out of their way.",
+      "items": [
+        {
+          "title": "No accounts or history",
+          "body": "There is nothing to sign in to and no library of past jobs. Once a download is saved, the site holds no copy."
+        },
+        {
+          "title": "No paid plans",
+          "body": "Every tool is free. There is no premium tier, no quota and no watermark."
+        }
+      ]
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "Ai Key Checker is an independent site run by its owner, with no company name behind it and no affiliation with any audio software maker. If a result looks wrong, a tool is missing a format you need, or you want your data removed, write through the message form on the contact page — messages reach the owner directly."
+      "body": "Ai Key Checker is an independent site run by its owner, with no company behind it and no affiliation with the streaming platforms or editors mentioned on these pages. If a result looks wrong, a feature is missing, or you have a privacy request, write through the form on the contact page — messages go straight to the owner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
+    "@type": "WebPage",
     "name": "About Ai Key Checker",
+    "url": "https://loudnorm.com/about/",
     "publisher": {
       "@type": "Organization",
       "name": "Ai Key Checker",

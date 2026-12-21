@@ -1,10 +1,12 @@
 {
   "available": [
-    "/images/entities/join-format-wav.svg",
-    "/images/entities/join-format-mp3.svg",
-    "/images/entities/spotify-music-loudness.svg",
-    "/images/entities/ebu-r128-broadcast.svg",
-    "/images/entities/podcast-16-lufs.svg"
+    "/images/entities/fmt-mp4.svg",
+    "/images/entities/fmt-mov.svg",
+    "/images/entities/fmt-webm.svg",
+    "/images/entities/spotify-playback-target.svg",
+    "/images/entities/spotify-premium-levels.svg",
+    "/images/entities/spotify-mastering-tip.svg",
+    "/images/entities/itu-bs1770-5.svg"
   ],
   "missing": []
 }

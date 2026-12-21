@@ -1,77 +1,51 @@
 {
-  "title": "Audio Invert Online — Flip Polarity, No Upload | Ai Key Checker",
-  "description": "Flip the polarity of an audio file in your browser, free, with no upload. Loudness and duration stay identical; export the inverted WAV or MP3.",
-  "h1": "Audio invert online, free and no upload",
-  "heroText": "This page flips the polarity of an audio file — every sample is inverted so the waveform is mirrored — while loudness and duration stay exactly the same. It runs in your browser with no upload, and the inverted file downloads as a WAV or MP3.",
+  "title": "Audio Inverter Online — Flip Phase in Your Browser | Ai Key Checker",
+  "description": "Flip the phase of an audio file in your browser and download the inverted WAV or MP3. Nothing is uploaded.",
+  "h1": "Invert audio phase",
+  "heroText": "Flip the polarity of an audio file so every sample is mirrored around silence. Loudness and duration are unchanged, the inverted file downloads as WAV or MP3, and nothing is uploaded.",
   "ctas": [
     {
-      "label": "Normalize the inverted file",
-      "href": "/loudness-normalization/",
+      "label": "Invert audio now",
+      "href": "/audio-invert/",
       "primary": true
-    },
-    {
-      "label": "Join audio files instead",
-      "href": "/join-audio/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-inversion-does",
-      "title": "What flipping polarity does",
-      "body": "Inverting audio multiplies every sample by −1. Peaks become troughs and troughs become peaks; the sound is otherwise identical on its own. The change only becomes audible when the inverted file plays together with a non-inverted copy of the same material: the two cancel out. Engineers call this a polarity flip; on mixing desks it is the Ø button."
-    },
-    {
-      "id": "when-to-invert",
-      "title": "When you need a polarity flip",
-      "body": "One flip, two working situations.",
+      "title": "What phase inversion does",
+      "body": "Inversion mirrors every sample of the waveform. Nothing else about the sound changes.",
       "items": [
         {
-          "title": "Fixing phase cancellation",
-          "body": "When a two-mic or two-source recording sounds thin and the low end disappears, one side may be polarity-reversed from a mis-wired cable. Flip one file and sum them again: the cancelled content returns."
+          "title": "Loudness and duration stay the same",
+          "body": "The inverted file is exactly as long and exactly as loud as the original — only the polarity of every sample is flipped."
         },
         {
-          "title": "Mid/side work",
-          "body": "Mid/side decoding uses a polarity-flipped copy of one channel to derive the side signal. This page makes that copy from any file."
-        },
-        {
-          "title": "Matching other equipment",
-          "body": "Some hardware and older recordings sit at reversed polarity. Flip the file so it sums correctly with the rest of the mix."
+          "title": "Why people invert",
+          "body": "Test a cancellation mix, correct a reversed-polarity recording, or compare two takes that were wired differently. Mixing one take and its inverse mutes them; that test tells you the two files are perfectly aligned."
         }
       ]
     },
     {
-      "id": "what-stays-the-same",
-      "title": "What the flip does not change",
-      "body": "The tool applies exactly one operation: it multiplies every sample by −1. Integrated loudness in LUFS, true peak level, duration and spectral content are all mathematically unchanged — the inverted file measures the same numbers as the original. If you need the loudness changed, that is a different job for the site's audio normalizer — for MP3 files, the [MP3 normalizer](/mp3-normalizer/) brings the file to a target preset in the browser, no upload."
-    },
-    {
-      "id": "how-to-check",
-      "title": "Check the result by summing",
-      "body": "To confirm a flip worked, play the inverted file and the original at equal level together. Correctly inverted, the two cancel to near silence — that cancellation is the audible proof. Played on its own, an inverted file sounds no different, which is why the tool reports that the operation completed rather than pretending you can hear it solo."
-    },
-    {
-      "id": "closing",
-      "title": "Flip your file now",
-      "body": "The tool is at the top of this page."
+      "id": "how-to-invert",
+      "title": "How to invert a file",
+      "body": "Two steps and a download, all on your device.",
+      "steps": [
+        {
+          "title": "Pick your file",
+          "body": "Choose an MP3 or WAV. The browser decodes it locally — nothing is uploaded."
+        },
+        {
+          "title": "Download the inverted file",
+          "body": "Every sample is flipped and you download the inverted WAV or MP3."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does inverting audio make it quieter or change the sound?",
-      "answer": "No. On its own, a polarity-flipped file is audibly identical to the original: same loudness in LUFS, same true peak, same duration. The difference only appears when it plays alongside the original or another copy of the material — then the overlapping content cancels."
-    },
-    {
-      "question": "Is polarity the same as phase?",
-      "answer": "Related but not identical. Phase is a shift along the waveform's timeline and can be partial at any angle; polarity is a full mirror — every sample inverted, like swapping the + and − wires. A polarity flip equals a 180-degree phase reversal, which is why the terms get used loosely for each other."
-    },
-    {
-      "question": "Can I invert audio exported from a video?",
-      "answer": "Yes, if it is an audio file. Export the video's audio track as a WAV or MP3 first, then drop it in. The tool processes audio files only; it does not read video containers, so keep video audio out of the video file when you export it."
-    },
-    {
-      "question": "Why is the tool free with no upload?",
-      "answer": "The inversion is simple arithmetic on samples your browser already decoded, so it runs entirely in your browser and costs nothing to serve. No file ever leaves your device — nothing uploads, nothing is stored, and the inverted file downloads straight from your machine."
+      "question": "Will inversion make my file quieter?",
+      "answer": "No. Inverting polarity changes the sign of every sample, which leaves measured loudness and duration exactly as they were. Playback sounds identical on its own; the difference only appears when you mix the file with another signal."
     }
   ],
   "schema": {
@@ -79,27 +53,15 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Ai Key Checker audio invert tool",
+        "name": "Ai Key Checker — Audio Inverter",
+        "url": "https://loudnorm.com/audio-invert/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
+        "operatingSystem": "Any modern browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does inverting audio make it quieter or change the sound?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A polarity-flipped file measures the same loudness and duration as the original. The difference appears only when it plays alongside the original — then the overlapping content cancels."
-            }
-          }
-        ]
       }
     ]
   }
