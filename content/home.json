@@ -20,7 +20,25 @@
     {
       "id": "one-answer",
       "title": "Audio normalization online: the short answer",
-      "body": "Yes — free, no upload, no sign-up. Pick a file on this page, choose a target such as −14 LUFS for streaming or −16 LUFS for podcasts, and the tool measures the loudness in your browser, applies only the gain needed and hands back a corrected MP3 or WAV. The file never leaves your device."
+      "body": "Yes — free, no upload, no sign-up. Pick a file on this page, choose a target such as −14 LUFS for streaming or −16 LUFS for podcasts, and the tool measures the loudness in your browser, applies only the gain needed and hands back a corrected MP3 or WAV. The file never leaves your device.",
+      "table": {
+        "caption": "The target loudness levels this tool ships as presets",
+        "columns": ["Where the file plays", "Target", "Why this level"],
+        "rows": [
+          {
+            "cells": ["Music streaming (Spotify, YouTube)", "−14 LUFS", "The level music platforms normalize playback to"],
+            "sourceUrl": "https://support.spotify.com/us/artists/article/loudness-normalization/"
+          },
+          {
+            "cells": ["Podcasts", "−16 LUFS", "The level most podcast platforms aim at"]
+          },
+          {
+            "cells": ["Broadcast delivery", "−23 LUFS", "The EBU R128 target for television and radio"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/EBU_R_128"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "how-it-works",

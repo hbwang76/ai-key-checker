@@ -98,16 +98,22 @@
       "id": "limits",
       "title": "What this page does not do",
       "body": "The tool joins files as they are. It does not trim or edit the individual files, match their loudness to a broadcast target such as [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128), or extract audio from video containers.",
-      "items": [
-        {
-          "title": "No per-file editing",
-          "body": "If a file needs trimming or level fixing first, do that before joining. The normalizer handles loudness separately."
-        },
-        {
-          "title": "No level matching",
-          "body": "Each file keeps its own recorded level. Loudness-normalize the joined output afterwards if the parts were recorded at different levels."
-        }
-      ]
+      "table": {
+        "caption": "What stays out of scope here, and where to do it instead",
+        "columns": ["What it does not do", "Why", "Where to do it instead"],
+        "rows": [
+          {
+            "cells": ["Per-file editing", "The tool joins files as they are", "Trim or fix a file's level in your editor first, then join"]
+          },
+          {
+            "cells": ["Level matching between parts", "Each file keeps its own recorded level", "Loudness-normalize the joined output afterwards"]
+          },
+          {
+            "cells": ["Extracting audio from video containers", "Only sound files are decoded", "Extract the audio track first, then join the files"]
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "closing",
