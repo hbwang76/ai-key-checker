@@ -17,13 +17,11 @@ const FALLBACK_NAV: { label: string; href: string }[] = [
   { label: "Normalize Audio", href: "/" },
 ];
 
-type NavItem = { label: string; href: string };
-
-function navOf(config: SiteConfig): NavItem[] {
+function navOf(config: SiteConfig): { label: string; href: string }[] {
   return config.nav && config.nav.length > 0 ? config.nav : FALLBACK_NAV;
 }
 
-function guidesOf(config: SiteConfig): NavItem[] {
+function guidesOf(config: SiteConfig): { label: string; href: string }[] {
   return (config.navGroups ?? []).flatMap((group) => group.items ?? []);
 }
 
@@ -36,7 +34,7 @@ function stripSlash(path: string): string {
   return trimmed.length > 1 ? trimmed.replace(/\/+$/, "") : trimmed;
 }
 
-function NavLink({ item, current }: { item: NavItem; current: string }) {
+function NavLink({ item, current }: { item: { label: string; href: string }; current: string }) {
   const here = stripSlash(item.href) === current;
   return (
     <a href={item.href} aria-current={here ? "page" : undefined}>
