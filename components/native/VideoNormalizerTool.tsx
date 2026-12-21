@@ -81,19 +81,31 @@ export function VideoNormalizerTool({ ui }: { ui: UiStrings }) {
         .then((jobInfo) => {
           if (runId !== runIdRef.current) return;
           setInfo(jobInfo);
-          setState("empty");
         })
         .catch((err) => applyError(err, runId));
     },
     [applyError],
   );
 
-  const run = useCallback(() => {
+  const run = useCallback(async () => {
+    if (state === "working") return;
     if (!file) {
       inputRef.current?.focus();
       return;
     }
-    if (!info || state === "working") return;
+    // The button is never disabled: if the visitor presses it before the probe
+    // has finished, finish the probe here and carry on.
+    let jobInfo = info;
+    if (!jobInfo) {
+      try {
+        jobInfo = await probeVideo(file);
+        if (!jobInfo) return;
+        setInfo(jobInfo);
+      } catch (err) {
+        applyError(err, runIdRef.current);
+        return;
+      }
+    }
     cancelRef.current = false;
     const runId = ++runIdRef.current;
     if (urlRef.current) {
@@ -122,7 +134,7 @@ export function VideoNormalizerTool({ ui }: { ui: UiStrings }) {
         est,
       });
     };
-    normalizeVideoAudio({ file, info, targetLufs: Number(target), onStage, isCanceled: () => cancelRef.current })
+    normalizeVideoAudio({ file, info: jobInfo, targetLufs: Number(target), onStage, isCanceled: () => cancelRef.current })
       .then((res) => {
         if (runId !== runIdRef.current) return;
         const url = URL.createObjectURL(res.blob);
@@ -132,7 +144,7 @@ export function VideoNormalizerTool({ ui }: { ui: UiStrings }) {
         setState("success");
       })
       .catch((err) => applyError(err, runId));
-  }, [applyError, file, info, state, target, ui]);
+  }, [applyError, file, state, target, ui]);
 
   const outName = result
     ? `${(info?.name ?? "video").replace(/\.[^.]+$/, "")}-normalized.${result.ext}`
@@ -241,8 +253,8 @@ export function VideoNormalizerTool({ ui }: { ui: UiStrings }) {
             type="button"
             className="ss-primary"
             data-jtbd-action="normalize-export"
-            aria-disabled={state === "working" || !file || !info ? "true" : undefined}
-            onClick={run}
+            aria-disabled={state === "working" ? "true" : undefined}
+            onClick={() => void run()}
           >
             {state === "working" ? ui.videoWorking : file && info ? ui.videoPrimaryReady : ui.videoPrimaryNotReady}
           </button>

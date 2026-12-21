@@ -330,7 +330,7 @@ export function AudioInvertTool({ ui }: { ui: UiStrings }) {
             type="button"
             className="ss-primary"
             data-jtbd-action="invert-export"
-            aria-disabled={notReady ? "true" : undefined}
+            aria-disabled={state === "working" ? "true" : undefined}
             aria-busy={state === "working" ? "true" : undefined}
             onClick={run}
           >

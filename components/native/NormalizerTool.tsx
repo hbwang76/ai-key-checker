@@ -649,7 +649,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
             type="button"
             className="ss-primary"
             data-jtbd-action="normalize-export"
-            aria-disabled={notReady ? "true" : undefined}
+            aria-disabled={state === "working" ? "true" : undefined}
             onClick={() => void run()}
           >
             {mode === "invert"
