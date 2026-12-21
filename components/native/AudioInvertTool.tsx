@@ -22,7 +22,7 @@ import { fmt, type UiStrings } from "@/lib/ui-strings";
 // duration are untouched, the inverted file exported as WAV or MP3. Decode,
 // flip and encode all run in the tab; the file is never uploaded.
 
-type ToolState = "empty" | "working" | "done" | "error";
+type ToolState = "empty" | "working" | "success" | "error";
 type FormatValue = "wav" | "mp3";
 type Preview = "original" | "flipped" | "both";
 const CAUTION_BYTES = 150 * 1024 * 1024;
@@ -220,7 +220,7 @@ export function AudioInvertTool({ ui }: { ui: UiStrings }) {
         peaks: computePeaks(flipped),
       });
       setProgress({ pct: 100, stage: "" });
-      setState("done");
+      setState("success");
     } catch (error) {
       originalRef.current = null;
       flippedRef.current = null;
@@ -356,7 +356,7 @@ export function AudioInvertTool({ ui }: { ui: UiStrings }) {
                 <span className="pct">{progress.pct}%</span>
               </div>
             )}
-            {state === "done" && result && (
+            {state === "success" && result && (
               <div className="readout">
                 <p className="gain-line">{ui.invertDoneNote}</p>
                 <div className="nums">

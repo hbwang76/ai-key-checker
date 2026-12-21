@@ -26,7 +26,7 @@ type JoinResult = {
   crossfade: number;
 };
 
-type JoinState = "idle" | "working" | "done";
+type JoinState = "idle" | "working" | "success";
 
 const DRAFT_DB = "ai-key-checker";
 const DRAFT_STORE = "join-draft";
@@ -326,7 +326,7 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
         totalDuration: formatClock(joined.duration),
         crossfade,
       });
-      setState("done");
+      setState("success");
       requestAnimationFrame(() => {
         resultRef.current?.scrollIntoView({
           block: "nearest",
@@ -336,7 +336,7 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
     } catch (err) {
       const code = err instanceof ToolError ? err.code : "generic";
       setError({ code, message: messageFor(code) });
-      setState(result ? "done" : "idle");
+      setState(result ? "success" : "idle");
     } finally {
       setProgress(null);
     }
@@ -528,8 +528,8 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
             </div>
           </div>
         )}
-        {state === "done" && result && (
-          <div className="result-part" data-state="done" data-tool-output="join-audio" ref={resultRef}>
+        {state === "success" && result && (
+          <div className="result-part" data-state="success" data-tool-output="join-audio" ref={resultRef}>
             <p className="result-title">{ui.joinResultTitle}</p>
             <p className="ok">{files.length === 1 ? ui.joinOneJoined : fmt(ui.joinFilesJoined, { count: String(files.length) })}</p>
             {files.length === 1 && <p className="fine">{ui.joinOneFile}</p>}

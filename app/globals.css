@@ -70,6 +70,12 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* Text-safe amber for text on light grounds (var(--accent) is 4.4:1 on white,
+   under AA for body text; #7A4C00 passes on every light surface the site uses). */
+:root {
+  --accent-ink: #7A4C00;
+}
+
 /* ---- chrome ---- */
 
 .site-header {
@@ -155,7 +161,7 @@ textarea:focus-visible {
 }
 
 .chrome-nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -250,7 +256,7 @@ textarea:focus-visible {
 }
 
 .chrome-menu-sheet a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -444,7 +450,7 @@ textarea:focus-visible {
   height: 28px;
   border-radius: 999px;
   background: #f1e7d2;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 14px;
 }
@@ -999,6 +1005,18 @@ textarea:focus-visible {
   padding: 12px 14px;
   font-size: 14px;
   color: #5f4710;
+}
+
+/* Keep the upload glyph a glyph, not a fill of its picker; let the tool grid's
+   children shrink inside their tracks. */
+.ss-drop .drop-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.ss-tool-body > * {
+  min-width: 0;
 }
 
 /* result tiles, progress, playback and errors (shared by both tools) */

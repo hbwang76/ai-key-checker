@@ -13,7 +13,7 @@ import { fmt, type UiStrings } from "@/lib/ui-strings";
 // exported WAV or MP3. Everything runs on the visitor's machine; the file is
 // never uploaded.
 
-type ToolState = "empty" | "working" | "done" | "error";
+type ToolState = "empty" | "working" | "success" | "error";
 type TargetValue = "-14" | "-16" | "-23" | "custom";
 type FormatValue = "wav" | "mp3";
 
@@ -39,7 +39,7 @@ const PRESETS: { value: TargetValue; label: string }[] = [
 ];
 
 export function formatDb(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) return "—";
+  if (value === null || !Number.isFinite(value)) return "−∞";
   if (Math.abs(value) < 0.05) return "0.0";
   return value.toFixed(1);
 }
@@ -251,7 +251,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
         peaks: computePeaks(channels),
       });
       setProgress({ pct: 100, stage: "" });
-      setState("done");
+      setState("success");
     },
     [],
   );
@@ -572,7 +572,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                 <span className="pct">{progress.pct}%</span>
               </div>
             )}
-            {state === "done" && result && (
+            {state === "success" && result && (
               <div className="readout">
                 {result.inverted ? (
                   <>
