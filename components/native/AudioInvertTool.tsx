@@ -230,7 +230,7 @@ export function AudioInvertTool({ ui }: { ui: UiStrings }) {
   }, [file, format, state, stopPlayback, ui]);
 
   const notReady = !file || state === "working";
-  const primaryLabel = state === "working" ? ui.primaryWorking : file ? ui.invertPrimaryReady : ui.primaryNotReady;
+  const primaryLabel = state === "working" ? ui.primaryWorking : file ? ui.invertPrimaryReady : ui.invertPrimaryNotReady;
 
   const errorText = (() => {
     switch (errorCode) {
@@ -278,7 +278,7 @@ export function AudioInvertTool({ ui }: { ui: UiStrings }) {
               type="file"
               id="file"
               name="file"
-              data-tool-input="file"
+              data-tool-input="source"
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
               onChange={(e) => pickFile(e.target.files?.[0])}
               aria-label={ui.dropAriaInvert}

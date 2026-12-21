@@ -38,6 +38,15 @@ const primary = {
   chooseFile: "Choose audio file",
   fileSelectedLabel: "File chosen",
   dropHint: "Drop an MP3 or WAV here, or pick one from your device",
+  // normalizer: the built-in sample — a real CC-licensed track, credited per licence
+  sampleCta: "Try the sample track",
+  sampleFetching: "Loading the sample…",
+  sampleError: "The sample could not load. Check your connection and try again.",
+  sampleCreditName: "“Carefree” Kevin MacLeod",
+  sampleCreditSourceLabel: "incompetech.com",
+  sampleCreditSourceHref: "https://incompetech.com/music/royalty-free/music.html",
+  sampleCreditLicenceLabel: "CC BY 4.0",
+  sampleCreditLicenceHref: "https://creativecommons.org/licenses/by/4.0/",
   dropAria: "Audio normalizer: drop a file, pick a loudness target and export",
   targetLabel: "Target loudness",
   customLabel: "Custom target (LUFS)",
@@ -47,6 +56,7 @@ const primary = {
   formatMp3: "MP3",
   // normalizer: action
   primaryNotReady: "Choose an audio file to normalize",
+  invertPrimaryNotReady: "Choose an audio file to invert",
   primaryReady: "Normalize audio",
   primaryWorking: "Working…",
   toolHint: "Runs in your browser — the file never leaves your device. Free, no account, no limits.",
@@ -95,7 +105,6 @@ const primary = {
   // invert preset (the same tool, polarity-flip mode)
   dropAriaInvert: "Audio invert: drop a file, flip its polarity and export",
   invertPrimaryReady: "Invert and export",
-  invertPrimaryNotReady: "Choose an audio file to invert",
   invertToolHint: "Nothing uploads. Decoding, the polarity flip and export all run in your browser.",
   invertProgressLabel: "Polarity flip progress",
   stageFlipping: "Flipping the polarity of every sample",

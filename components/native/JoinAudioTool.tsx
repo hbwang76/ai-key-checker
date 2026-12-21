@@ -281,12 +281,40 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
     return String(ui[key]);
   };
 
+  const loadDemoFiles = async (): Promise<PendingFile[]> => {
+    const demoTracks = [
+      { url: "/samples/carefree-clip-1.mp3", name: "carefree-clip-1.mp3" },
+      { url: "/samples/carefree-clip-2.mp3", name: "carefree-clip-2.mp3" },
+    ];
+    const picks: PendingFile[] = [];
+    for (const track of demoTracks) {
+      const res = await fetch(track.url);
+      if (!res.ok) throw new Error("demo_missing");
+      const bytes = await res.arrayBuffer();
+      picks.push({ id: nextId(), name: track.name, size: bytes.byteLength, type: "audio/mpeg", bytes });
+    }
+    return picks;
+  };
+
   const start = async () => {
     if (state === "working") return;
     if (files.length === 0) {
-      setError({ code: "nofiles", message: ui.errorNoFiles });
+      try {
+        const demo = await loadDemoFiles();
+        initialOrderRef.current = demo.map((entry) => entry.id);
+        setMoved(false);
+        setFiles(demo);
+        await runJoin(demo);
+      } catch {
+        setError({ code: "nofiles", message: ui.errorNoFiles });
+      }
       return;
     }
+    await runJoin(files);
+  };
+
+  const runJoin = async (jobFiles: PendingFile[]) => {
+    if (state === "working") return;
     setError(null);
     setState("working");
     setPlaying(false);
@@ -294,12 +322,12 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
     try {
       setProgress({ pct: 2, stage: ui.joinStageReading });
       const parts: AudioData[] = [];
-      for (let i = 0; i < files.length; i++) {
-        const file = new File([files[i].bytes], files[i].name, { type: files[i].type });
+      for (let i = 0; i < jobFiles.length; i++) {
+        const file = new File([jobFiles[i].bytes], jobFiles[i].name, { type: jobFiles[i].type });
         const part = await decodeAudioFile(file);
         durations.push(formatClock(part.duration));
         parts.push(part);
-        setProgress({ pct: Math.round(((i + 1) / files.length) * 70), stage: ui.joinStageReading });
+        setProgress({ pct: Math.round(((i + 1) / jobFiles.length) * 70), stage: ui.joinStageReading });
         await yieldToUi();
       }
       const rate = parts[0].sampleRate;
@@ -322,7 +350,7 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
         fileName: format === "wav" ? "joined.wav" : "joined.mp3",
         kind: format,
         bytes: blob.size,
-        order: files.map((entry, index) => ({ id: entry.id, name: entry.name, duration: durations[index] ?? "0:00" })),
+        order: jobFiles.map((entry, index) => ({ id: entry.id, name: entry.name, duration: durations[index] ?? "0:00" })),
         totalDuration: formatClock(joined.duration),
         crossfade,
       });
@@ -355,7 +383,7 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
   return (
     <section
       className="ss-tool"
-      data-capability="join-audio"
+      data-capability="audio-join"
       data-operation="tool-spec"
       data-state={state}
       data-error={error && !result ? error.code : undefined}
@@ -376,7 +404,7 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
               type="file"
               id="join-files"
               name="join-files"
-              data-tool-input="files"
+              data-tool-input="sources"
               multiple
               accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
               onChange={(event) => {
@@ -494,7 +522,6 @@ export function JoinAudioTool({ ui }: { ui: UiStrings }) {
             type="button"
             className="ss-primary"
             data-jtbd-action="join-export"
-            aria-disabled={files.length === 0 || state === "working" ? "true" : undefined}
             aria-busy={state === "working" ? "true" : undefined}
             onClick={() => void start()}
           >

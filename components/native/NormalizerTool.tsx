@@ -128,6 +128,8 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
   const [progress, setProgress] = useState<{ pct: number; stage: string }>({ pct: 0, stage: "" });
   const [result, setResult] = useState<RunResult | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
+  const [sampleFailed, setSampleFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const [playing, setPlaying] = useState<null | "original" | "flipped" | "both" | "ab">(null);
@@ -292,9 +294,10 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     [],
   );
 
-  const run = useCallback(async () => {
+  const run = useCallback(async (source?: File) => {
     if (state === "working") return;
-    if (!file) {
+    const jobFile = source ?? file;
+    if (!jobFile) {
       // The press still answers: it points at the one missing input.
       inputRef.current?.click();
       return;
@@ -306,7 +309,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
       stopPlayback();
       setProgress({ pct: 3, stage: ui.stageReading });
       try {
-        const decoded = await decodeAudioFile(file);
+        const decoded = await decodeAudioFile(jobFile);
         setProgress({ pct: 52, stage: ui.stageFlipping });
         const flipped = decoded.channels.map((channel) => {
           const out = new Float32Array(channel.length);
@@ -333,7 +336,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           blob,
           format,
           flipped,
-          file,
+          jobFile,
         );
       } catch (error) {
         setErrorCode(error instanceof ToolError ? error.code : "generic");
@@ -353,7 +356,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     stopPlayback();
     setProgress({ pct: 3, stage: ui.stageReading });
     try {
-      const decoded = await decodeAudioFile(file);
+      const decoded = await decodeAudioFile(jobFile);
       if (decoded.duration === 0 && decoded.channels.every((c) => c.length === 0)) {
         // A container with no audio payload at all: repair it into a valid,
         // silent one-second file at the chosen target instead of dead-ending.
@@ -376,7 +379,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           blob,
           format,
           out,
-          file,
+          jobFile,
         );
         return;
       }
@@ -406,7 +409,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
           blob,
           format,
           decoded.channels,
-          file,
+          jobFile,
         );
         return;
       }
@@ -449,13 +452,32 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
         blob,
         format,
         applied.channels,
-        file,
+        jobFile,
       );
     } catch (error) {
       setErrorCode(error instanceof ToolError ? error.code : "generic");
       setState("error");
     }
   }, [file, format, resolveTarget, finish, state, ui, mode, stopPlayback]);
+
+  // The built-in sample: one press fetches the real CC-licensed track and runs
+  // the same job the visitor's own file takes — no second code path.
+  const runSample = useCallback(async () => {
+    if (sampleBusy || state === "working") return;
+    setSampleFailed(false);
+    setSampleBusy(true);
+    try {
+      const res = await fetch("/samples/carefree.mp3");
+      if (!res.ok) throw new Error(`sample ${res.status}`);
+      const sample = new File([await res.blob()], "Carefree (Kevin MacLeod).mp3", { type: "audio/mpeg" });
+      pickFile(sample);
+      await run(sample);
+    } catch {
+      setSampleFailed(true);
+    } finally {
+      setSampleBusy(false);
+    }
+  }, [sampleBusy, state, pickFile, run]);
 
   const primaryLabel = !file ? ui.primaryNotReady : state === "working" ? ui.primaryWorking : ui.primaryReady;
   const notReady = !file || state === "working";
@@ -537,6 +559,37 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
               </>
             )}
           </label>
+          {!file && (
+            <div className="sample-row">
+              <button
+                type="button"
+                className="quiet-link"
+                onClick={(event) => {
+                  event.preventDefault();
+                  void runSample();
+                }}
+                data-tool-sample=""
+              >
+                {sampleBusy ? ui.sampleFetching : ui.sampleCta}
+              </button>
+              <span className="sample-credit">
+                {ui.sampleCreditName}
+                {" · "}
+                <a href={ui.sampleCreditSourceHref} target="_blank" rel="noopener noreferrer">
+                  {ui.sampleCreditSourceLabel}
+                </a>
+                {" · "}
+                <a href={ui.sampleCreditLicenceHref} target="_blank" rel="noopener noreferrer">
+                  {ui.sampleCreditLicenceLabel}
+                </a>
+              </span>
+              {sampleFailed && (
+                <p className="sample-error" role="alert">
+                  {ui.sampleError}
+                </p>
+              )}
+            </div>
+          )}
           <div className="fields">
             {mode !== "invert" && (
               <div className="field">
@@ -597,7 +650,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
             className="ss-primary"
             data-jtbd-action="normalize-export"
             aria-disabled={notReady ? "true" : undefined}
-            onClick={run}
+            onClick={() => void run()}
           >
             {mode === "invert"
               ? file && state !== "working"
@@ -768,7 +821,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
             {state === "error" && (
               <div className="err" role="alert">
                 <p>{errorText}</p>
-                <button type="button" className="retry" onClick={run}>
+                <button type="button" className="retry" onClick={() => void run()}>
                   {ui.retry}
                 </button>
               </div>

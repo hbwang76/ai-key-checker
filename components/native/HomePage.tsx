@@ -7,8 +7,9 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 // Home: the tool is the first screen — the h1 is the display line, the teal
 // instrument card sits under it, the lede below the card — and the sections
-// below answer the visitor's questions in the frozen order (how it works,
-// method, limits), then the FAQ, then one action back to the tool.
+// below answer the visitor's questions in the frozen order (how it works in
+// the main column with the measurement aside beside it, then the limits as a
+// plain list), then the FAQ, then one action back to the tool.
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language ?? "en");
@@ -22,7 +23,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <NormalizerTool ui={ui} />
             <div className="hero-intro">{renderInlineLinks(content.heroText)}</div>
           </section>
-          <RenderSections sections={content.sections} faq={content.faq} verbLabel={ui.primaryReady} />
+          <RenderSections
+            sections={content.sections}
+            faq={content.faq}
+            verbLabel={ui.primaryReady}
+            ctas={content.ctas}
+            selfPath={route.path}
+            stepsAside
+            plainItems
+          />
         </div>
       </main>
       <SiteFooter config={config} />
