@@ -1,7 +1,7 @@
 {
-  "title": "Contact Ai Key Checker",
-  "description": "Reach the owner of Ai Key Checker through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
-  "h1": "Contact Ai Key Checker",
+  "title": "Contact Audio Normalization Online",
+  "description": "Reach the owner of Audio Normalization Online through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
+  "h1": "Contact Audio Normalization Online",
   "heroText": "",
   "ctas": [],
   "sections": [
@@ -33,10 +33,10 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact Ai Key Checker",
+    "name": "Contact Audio Normalization Online",
     "publisher": {
       "@type": "Organization",
-      "name": "Ai Key Checker",
+      "name": "Audio Normalization Online",
       "url": "https://loudnorm.com/"
     }
   }

@@ -26,7 +26,7 @@ function guidesOf(config: SiteConfig): { label: string; href: string }[] {
 }
 
 function brandName(config: SiteConfig): string {
-  return config.brandName || "Ai Key Checker";
+  return config.brandName || "Audio Normalization Online";
 }
 
 function stripSlash(path: string): string {

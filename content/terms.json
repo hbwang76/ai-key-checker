@@ -1,6 +1,6 @@
 {
-  "title": "Terms of Use | Ai Key Checker",
-  "description": "The terms that apply when you use Ai Key Checker's free in-browser audio tools: no warranty, your content stays yours, and the site's independence.",
+  "title": "Terms of Use | Audio Normalization Online",
+  "description": "The terms that apply when you use Audio Normalization Online's free in-browser audio tools: no warranty, your content stays yours, and the site's independence.",
   "h1": "Terms of use",
   "heroText": "",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "using-the-service",
       "title": "Using the service",
-      "body": "Ai Key Checker offers its audio tools free of charge, to be used lawfully and at your own discretion. The tools process files you choose on your own device; you are responsible for the material you work with and for holding the rights you need to it. The site's tools are content-neutral and carry no judgement about your audio."
+      "body": "Audio Normalization Online offers its audio tools free of charge, to be used lawfully and at your own discretion. The tools process files you choose on your own device; you are responsible for the material you work with and for holding the rights you need to it. The site's tools are content-neutral and carry no judgement about your audio."
     },
     {
       "id": "your-content",
@@ -23,7 +23,7 @@
     {
       "id": "independence",
       "title": "Independence",
-      "body": "Ai Key Checker is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any audio software maker named in its guides or comparisons; product names belong to their owners and appear only where they are necessary to describe a tool or a task."
+      "body": "Audio Normalization Online is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any audio software maker named in its guides or comparisons; product names belong to their owners and appear only where they are necessary to describe a tool or a task."
     },
     {
       "id": "changes",
@@ -37,7 +37,7 @@
     "name": "Terms of Use",
     "publisher": {
       "@type": "Organization",
-      "name": "Ai Key Checker",
+      "name": "Audio Normalization Online",
       "url": "https://loudnorm.com/"
     }
   }
