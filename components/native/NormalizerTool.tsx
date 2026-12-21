@@ -8,8 +8,6 @@ import { encodeWav16 } from "@/lib/audio/wav";
 import { encodeMp3 } from "@/lib/audio/mp3";
 import { ToolError } from "@/lib/audio/types";
 import { fmt, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/shipsite-events";
-
 // The loudness normalizer: one file in, a BS.1770-4 measurement, the gain to
 // the chosen target with a look-ahead limiter where peaks would clip, and the
 // exported WAV or MP3. Everything runs on the visitor's machine; the file is
@@ -40,26 +38,26 @@ const PRESETS: { value: TargetValue; label: string }[] = [
   { value: "custom", label: "Custom LUFS…" },
 ];
 
-function formatDb(value: number | null): string {
+export function formatDb(value: number | null): string {
   if (value === null || !Number.isFinite(value)) return "—";
   if (Math.abs(value) < 0.05) return "0.0";
   return value.toFixed(1);
 }
 
-function formatBytes(bytes: number): string {
+export function formatBytes(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${bytes} B`;
 }
 
-function formatSeconds(seconds: number): string {
+export function formatSeconds(seconds: number): string {
   const total = Math.round(seconds);
   const m = Math.floor(total / 60);
   const s = total % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function computePeaks(channels: Float32Array[], bars = 48): number[] {
+export function computePeaks(channels: Float32Array[], bars = 48): number[] {
   const n = channels[0]?.length ?? 0;
   if (n === 0) return Array.from({ length: bars }, () => 0.03);
   const size = Math.max(1, Math.floor(n / bars));
@@ -82,7 +80,7 @@ function computePeaks(channels: Float32Array[], bars = 48): number[] {
   return peaks.map((p) => Math.max(0.03, Math.min(1, p * scale)));
 }
 
-function Waveform({ peaks, ariaLabel }: { peaks: number[]; ariaLabel: string }) {
+export function Waveform({ peaks, ariaLabel }: { peaks: number[]; ariaLabel: string }) {
   const barW = 5;
   const gap = 2;
   const w = peaks.length * (barW + gap);
@@ -443,7 +441,13 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
     >
       <div className="ss-tool-body">
         <div className="tool-part">
-          <label className={dragOver ? "ss-drop is-dragover" : "ss-drop"}>
+          <label
+            className={dragOver ? "ss-drop is-dragover" : "ss-drop"}
+            data-over={dragOver || undefined}
+            onDragOver={(event) => { event.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(event) => { event.preventDefault(); setDragOver(false); pickFile(event.dataTransfer.files?.[0]); }}
+          >
             <input
               ref={inputRef}
               className="drop-input"
@@ -637,7 +641,7 @@ export function NormalizerTool({ ui, mode = "normalize" }: { ui: UiStrings; mode
                   </>
                 )}
                 <p className="download-row">
-                  <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind} onClick={() => track("export", { format: result.kind })}>
+                  <a className="ss-secondary" href={result.href} download={result.fileName} data-tool-download={result.kind}>
                     {result.kind === "wav" ? ui.downloadWav : ui.downloadMp3}
                   </a>
                 </p>

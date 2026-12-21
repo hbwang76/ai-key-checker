@@ -1,34 +1,18 @@
+import { AudioInvertTool } from "@/components/native/AudioInvertTool";
+import { RenderSections } from "@/components/native/PageSections";
+import { renderInlineLinks } from "@/components/site/Faq";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { FaqBlock, renderInlineLinks, renderParagraphs } from "@/components/site/Faq";
-import { NormalizerTool } from "@/components/native/NormalizerTool";
-import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
-import type { PageSection } from "@/lib/content";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-// The "audio invert online" variant: the same normalizer pipeline in its
-// polarity-flip preset, framed by the frozen copy for visitors who arrive
-// with a phase/polarity question rather than a loudness target. Same chrome,
-// palette and section family as /loudness-normalization/ and /cookies/ — a
-// content variant, not a new look.
-
-function InvertSection({ section }: { section: PageSection }) {
-  return (
-    <section className="block" id={section.id}>
-      <h2>{section.title}</h2>
-      {section.body ? renderParagraphs(section.body, section.bodyMore, "block-lede") : null}
-      <div className="cards">
-        {(section.items ?? []).map((item) => (
-          <div className="target-card" key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{renderInlineLinks(item.body)}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+// Audio invert: its own tool component per the tool spec (one file in, the
+// polarity flipped, LUFS measured before and after, WAV or MP3 out) is this
+// page's first screen. The frozen copy frames it below (what flipping does,
+// when it helps, what stays the same, how to check), the FAQ answers what
+// remains, and the page ends on the tool's own verb, back at the tool.
 
 export default function AudioInvertPage({ route, content, config }: NativeRouteProps) {
+  const ui = uiStringsFor(config.language ?? "en");
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -36,13 +20,16 @@ export default function AudioInvertPage({ route, content, config }: NativeRouteP
         <div className="page-blocks">
           <section className="hero" id="tool">
             <h1>{content.h1}</h1>
-            <NormalizerTool ui={uiStringsFor(config.language ?? "en")} mode="invert" />
+            <AudioInvertTool ui={ui} />
             <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>
           </section>
-          {content.sections.map((section) => (
-            <InvertSection key={section.id} section={section} />
-          ))}
-          <FaqBlock items={content.faq} />
+          <RenderSections
+            sections={content.sections}
+            faq={content.faq}
+            verbLabel={ui.invertPrimaryReady}
+            ctas={content.ctas}
+            selfPath={route.path}
+          />
         </div>
       </main>
       <SiteFooter config={config} />

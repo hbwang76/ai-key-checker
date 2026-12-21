@@ -11,8 +11,42 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Chunk-loss recovery. While the tab has had no real interaction (no input,
+// change, paste, drop, press), one silent reload is safe and fetches the new
+// hashes. Once the visitor has acted, a reload would throw away loaded files,
+// edits and results — so the same failures instead raise a fixed banner that
+// keeps the session in place, names what happened and offers a deliberate
+// reload. Both failure paths (asset error events, rejected dynamic imports)
+// go through the same rule.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+try{
+var k="shipsite-chunk-reload:"+location.pathname;
+var acted=false;
+function mark(){acted=true}
+["input","change","paste","drop","pointerdown","keydown"].forEach(function(t){addEventListener(t,mark,{capture:true,passive:true})});
+function isAsset(t){return !!t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")&&String(t.src||t.href||"").indexOf("/_next/static/")>=0}
+function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}
+function banner(msg,offered){
+try{
+if(document.getElementById("ss-chunk-warn"))return;
+var b=document.createElement("div");
+b.id="ss-chunk-warn";b.setAttribute("role","alert");b.setAttribute("data-state","error");
+b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:540px;background:#1C2A2E;color:#EDF1F2;padding:14px 18px;border-radius:10px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 10px 28px rgba(10,15,20,.35)";
+var p=document.createElement("p");p.style.margin="0 0 10px";p.textContent=msg;b.appendChild(p);
+if(offered){var r=document.createElement("button");r.type="button";r.textContent="Reload page";
+r.style.cssText="background:#A96A00;color:#FFFFFF;border:0;border-radius:8px;padding:9px 16px;font:600 14px system-ui,sans-serif;cursor:pointer";
+r.addEventListener("click",function(){location.reload()});b.appendChild(r)}
+document.body.appendChild(b);
+}catch(e){}}
+function fail(){
+if(acted){banner("A page script failed to load. Your files, edits and results are still here — retry the last action, or reload the page.",true)}
+else{once()}}
+addEventListener("error",function(e){var t=e.target;if(!t||!isAsset(t))return;fail()},true);
+addEventListener("unhandledrejection",function(e){
+var r=e.reason;
+if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed|dynamically imported module/.test(String((r&&r.message)||r))))fail();
+});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

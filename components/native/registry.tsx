@@ -5,11 +5,12 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import LoudnessPage from "./LoudnessPage";
-import AudioInvertPage from "./AudioInvertPage";
 import AboutPage from "./AboutPage";
+import AudioInvertPage from "./AudioInvertPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import JoinAudioPage from "./JoinAudioPage";
+import LoudnessPage from "./LoudnessPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -25,11 +26,13 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/loudness-normalization/": LoudnessPage,
-  "/audio-invert/": AudioInvertPage,
   "/about/": AboutPage,
+  "/audio-invert/": AudioInvertPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/join-audio/": JoinAudioPage,
+  "/loudness-normalization/": LoudnessPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };
+

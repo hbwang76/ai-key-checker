@@ -1,30 +1,44 @@
 {
-  "title": "Terms of Use",
-  "description": "Terms of use for Audio Normalizer Online: free browser-based audio normalization, provided as is, with no affiliation to the brands mentioned on the site.",
-  "h1": "Terms of Use",
-  "heroText": "The terms below cover use of this free browser tool. Using the site means accepting them.",
+  "title": "Terms of Use | Ai Key Checker",
+  "description": "The terms that apply when you use Ai Key Checker's free in-browser audio tools: no warranty, your content stays yours, and the site's independence.",
+  "h1": "Terms of use",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Using the site",
-      "body": "Use the tool for audio you have the right to process. Do not use the site to break the law or another service's rules, and do not attempt to interfere with how the site works. The tool is provided free of charge and there is no account to terminate: stop using the site whenever you like."
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "Ai Key Checker offers its audio tools free of charge, to be used lawfully and at your own discretion. The tools process files you choose on your own device; you are responsible for the material you work with and for holding the rights you need to it. The site's tools are content-neutral and carry no judgement about your audio."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content stays yours",
+      "body": "Your audio files are never uploaded or stored by the site, so ownership never changes hands: what you process stays yours, and the exports the tools produce are yours to use. The site claims no licence over your material because it never receives it."
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "The tool is provided as is, without any guarantee of results or fitness for a particular purpose. Loudness measurement is a technical estimate, and normalized output should be listened to before publishing. To the fullest extent the law allows, the site's operator is not liable for losses arising from use of the tool or reliance on its output."
+      "body": "The service is provided as is, without warranty of any kind. Processing runs on your device, and results depend on your browser, your hardware and your input files. Always keep your originals: the tools write new files and never modify the ones you open. The site is not liable for lost work, and you use it at your own risk."
     },
     {
-      "id": "non-affiliation",
-      "title": "Independence and trademarks",
-      "body": "This site is independent and is not affiliated with, endorsed by or sponsored by any platform or brand its pages mention. Names such as platform loudness references are used to describe the task, and they remain the property of their owners. Links to other sites are provided for information, and this site is not responsible for their content."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Ai Key Checker is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any audio software maker named in its guides or comparisons; product names belong to their owners and appear only where they are necessary to describe a tool or a task."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "These terms may be updated as the site's tools change; the version on this page is the one that applies. Questions about the terms go through the message form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ai Key Checker",
+      "url": "https://loudnorm.com/"
+    }
   }
 }

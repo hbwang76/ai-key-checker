@@ -1,0 +1,173 @@
+{
+  "title": "Join Audio Files Online Free — MP3 & WAV, No Upload | Ai Key Checker",
+  "description": "Merge two or more audio files into one MP3 or WAV right in your browser. Choose the order, add a crossfade, download the joined track. Nothing is uploaded.",
+  "h1": "Join audio files online, free and no upload",
+  "heroText": "This page joins two or more audio files into one continuous track, in your browser, with no upload. Drop in your files, drag them into the order you want, optionally set a crossfade between neighbours from 0 to 5 seconds, and download the joined result as an MP3 or WAV.",
+  "ctas": [
+    {
+      "label": "Normalize the joined file",
+      "href": "/loudness-normalization/",
+      "primary": true
+    },
+    {
+      "label": "Flip a file's polarity",
+      "href": "/audio-invert/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-join",
+      "title": "Join tracks in four steps",
+      "body": "The whole job happens on this page. Your files are decoded locally and never leave your device.",
+      "steps": [
+        {
+          "title": "Add your files",
+          "body": "Pick two or more audio files from your device. The tool decodes each one locally, so nothing is sent anywhere."
+        },
+        {
+          "title": "Set the order",
+          "body": "Drag the files into the sequence you want. They are joined exactly in that order, one after another."
+        },
+        {
+          "title": "Choose a crossfade",
+          "body": "Leave it at zero for a hard cut, or set up to 5 seconds so neighbouring tracks overlap smoothly instead of colliding."
+        },
+        {
+          "title": "Download the result",
+          "body": "Export the joined track as a single MP3 or WAV file. The original files are untouched."
+        }
+      ]
+    },
+    {
+      "id": "crossfade",
+      "title": "When a crossfade helps",
+      "body": "A crossfade fades one file out while the next fades in, over the length you set. It decides how the joins sound.",
+      "items": [
+        {
+          "title": "Spoken word and podcasts",
+          "body": "Use 0 to 1 seconds, or none at all. A long fade makes one speaker step on another's words."
+        },
+        {
+          "title": "DJ-style track joins",
+          "body": "Two to five seconds lets an intro run into an outro. It suits music where a hard cut sounds abrupt."
+        },
+        {
+          "title": "Interview segments or chapters",
+          "body": "A short half-second fade hides small clicks at the seam without blurring the transition."
+        }
+      ]
+    },
+    {
+      "id": "output-format",
+      "title": "MP3 or WAV for the joined file",
+      "body": "Pick the export format by what happens to the file next.",
+      "table": {
+        "caption": "Choosing the export format",
+        "columns": [
+          "Format",
+          "Best for",
+          "What to know"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "WAV",
+              "Archiving, further editing, lossless masters",
+              "Largest file; nothing is re-compressed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "join-format-wav",
+            "observedAt": "2026-12-17"
+          },
+          {
+            "cells": [
+              "MP3",
+              "Sharing, podcasts, playback on phones",
+              "Smaller file; the joined audio is encoded once at export"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "join-format-mp3",
+            "observedAt": "2026-12-21"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What this page does not do",
+      "body": "The tool joins files as they are. It does not trim or edit the individual files, match their loudness, or extract audio from video containers.",
+      "items": [
+        {
+          "title": "No per-file editing",
+          "body": "If a file needs trimming or level fixing first, do that before joining. The normalizer handles loudness separately."
+        },
+        {
+          "title": "No level matching",
+          "body": "Each file keeps its own recorded level. Loudness-normalize the joined output afterwards if the parts were recorded at different levels."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Join your audio now",
+      "body": "The tool is at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I join more than two audio files?",
+      "answer": "Yes. Add as many files as your device can decode comfortably — three, five, ten. They are concatenated in the order you arrange them, with the crossfade you set applied at each boundary between neighbouring files. The result is one continuous track."
+    },
+    {
+      "question": "Does joining change the loudness or true peak of my audio?",
+      "answer": "No. The tool concatenates the decoded samples and applies nothing else, so loudness (LUFS) and true peak of each part pass through unchanged. If the parts were recorded at different levels, run the joined file through the loudness normalizer afterwards and pick one target."
+    },
+    {
+      "question": "Can I join files for a podcast episode?",
+      "answer": "That is a common use: an intro, an interview and an outro joined into one MP3. Keep the crossfade short for spoken word so segments do not overlap audibly, and normalize the finished episode to your podcast platform's target before publishing."
+    },
+    {
+      "question": "Why does nothing upload?",
+      "answer": "Decoding, ordering, crossfading and encoding all run in your browser using your device's own processor. The files never cross the network, which is why the page is free, works offline once loaded, and suits audio you would rather not send to a stranger's server."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ai Key Checker audio joiner",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I join more than two audio files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add as many files as your device can decode comfortably. They are concatenated in the order you arrange them, with the crossfade applied at each boundary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does joining change the loudness or true peak of my audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool concatenates the decoded samples and applies nothing else. Normalize the joined file afterwards if the parts sit at different levels."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

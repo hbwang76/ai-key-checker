@@ -1,59 +1,39 @@
 {
-  "title": "About Audio Normalizer Online",
-  "description": "What Audio Normalizer Online is, who it is for, and how it works: free in-browser loudness normalization with no upload, no sign-up and no waiting.",
-  "h1": "About Audio Normalizer Online",
-  "heroText": "A free online tool that measures your audio's loudness, normalizes it to a target and exports the file — all inside your browser.",
-  "ctas": [
-    {
-      "label": "Normalize a file now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "About Ai Key Checker",
+  "description": "Ai Key Checker is an independent, owner-run site for free in-browser audio tools: loudness normalization, polarity inversion and file joining, with no upload.",
+  "h1": "About Ai Key Checker",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-it-is",
-      "title": "What this is",
-      "body": "Audio Normalizer Online is a free online loudness tool. You give it a file, it measures how loud the audio actually is, normalizes it to the loudness target you pick, and hands you back the finished file. The whole job happens in one page in your browser — there is nothing to install and no pipeline behind it. For the specific loudness targets platforms expect, the [loudness normalization guide](/loudness-normalization/) walks through -14 streaming, -16 podcast and -23 broadcast and how to hit each one."
+      "id": "what-this-is",
+      "title": "What this site is",
+      "body": "Ai Key Checker is a small set of free audio tools that run in your browser: an audio normalizer for volume normalization (integrated loudness, measured in LUFS), a polarity inverter, and a tool that joins several audio files into one. It is for people who need one of those jobs done now, without installing software, creating an account, or sending their audio anywhere."
     },
     {
-      "id": "who-it-is-for",
-      "title": "Who it is for",
-      "body": "It is built for independent podcasters and video creators. You have just exported a finished episode or a video, the loudness is not where it should be, and you want it publish-ready without installing audio software — and your file never leaves your device. If you work alone or in a very small team and publish to platforms that care about loudness, this is the moment the tool is made for."
+      "id": "how-results-are-made",
+      "title": "How a result is made",
+      "body": "Every tool on the site decodes your file locally in the browser, runs its measurement or operation on the decoded samples, and exports a finished MP3 or WAV straight from your machine. The normalizer measures integrated loudness in LUFS and applies gain to reach your chosen target; the inverter multiplies every sample by −1; the joiner concatenates files in your order with an optional crossfade. Because the work happens on your device, results depend on it: a very large file or an older phone may be slow or fail to decode, and a modern desktop browser such as Chrome, Firefox, Safari or Edge is the reliable path."
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps, one page:",
-      "items": [
-        {
-          "title": "Drop in your file",
-          "body": "Drag an audio or video file onto the page, or pick it from your device. The page reads it directly from your disk."
-        },
-        {
-          "title": "See the gap to your target",
-          "body": "The page measures your file's loudness and shows how far it sits from the target you choose, so you know exactly what the normalization will do."
-        },
-        {
-          "title": "Export the normalized file",
-          "body": "You export a real, playable file at the target loudness. What comes out is the processed result, not a promise of one."
-        }
-      ]
+      "id": "what-it-does-not-do",
+      "title": "What it deliberately does not do",
+      "body": "The site does not store your audio, keep accounts, or build an editor. There is no trimming, mixing or effects rack: each tool does one job, and does it exactly. That is a choice — the tools are shaped so a visitor lands, runs the job, downloads the result and leaves with nothing behind."
     },
     {
-      "id": "why-no-upload",
-      "title": "Why there is no upload",
-      "body": "All processing runs entirely in your browser, on your own device. There is no upload step because there is no server doing the work — which also means no wait for a transfer to finish and no sign-up to sit through. Your file never leaves your device, and you can verify that yourself: the page makes no upload request while it works. This is the difference the site is built around, and the tool at the start of the page is where you can put it to the test."
-    },
-    {
-      "id": "how-it-is-funded",
-      "title": "How it is funded",
-      "body": "The tool is free to use, with no limit on how many files you normalize and no accounts or paid tiers at present. The site is supported by advertising, which is what pays for it to stay free."
-    },
-    {
-      "id": "reach-us",
-      "title": "Reach us",
-      "body": "Questions, bug reports and feedback are all welcome — send them through the contact page and they reach the people who run this site."
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Ai Key Checker is an independent site run by its owner, with no company name behind it and no affiliation with any audio software maker. If a result looks wrong, a tool is missing a format you need, or you want your data removed, write through the message form on the contact page — messages reach the owner directly."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Ai Key Checker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ai Key Checker",
+      "url": "https://loudnorm.com/"
+    }
+  }
 }

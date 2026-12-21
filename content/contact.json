@@ -1,56 +1,43 @@
 {
-  "title": "Contact Audio Normalizer Online",
-  "description": "Write to Audio Normalizer Online about a result that looks wrong, a missing feature or a privacy request. The message form is the way to reach the site.",
-  "h1": "Contact",
-  "heroText": "This site has no team mailbox or phone line. The message form below reaches the person who runs it, and every message gets a reply.",
-  "lastUpdated": "2026-12-15",
-  "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Contact Ai Key Checker",
+  "description": "Reach the owner of Ai Key Checker through the message form. Report a wrong result, suggest a feature, or ask about privacy and your data.",
+  "h1": "Contact Ai Key Checker",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Most messages here are about the tool itself. Whatever the reason, say what you were doing and what you expected.",
+      "title": "What visitors write about",
+      "body": "The form below reaches the site's owner directly. Three kinds of message come in most often.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the file type, the loudness the tool measured and the target you chose, plus what you expected instead. Without those details a wrong result cannot be reproduced."
+          "body": "Include the input you gave the tool and the result you expected. A file that measures oddly, a join with a click at the seam, an export that will not play — the input and the expected result are what make it fixable."
         },
         {
-          "title": "A missing feature or bug",
-          "body": "Describe the step where it went wrong, your browser and your device. Screenshots of the tool's screen help."
+          "title": "A missing format or feature",
+          "body": "Say which file type or job you needed. Requests shape what gets built next; several of the current tools started as visitor requests."
         },
         {
-          "title": "A privacy or data request",
-          "body": "There is nothing to delete, because files are never uploaded or stored. Write anyway if you need written confirmation of how the tool handles data."
+          "title": "Privacy and your data",
+          "body": "Audio is never uploaded, so there is usually nothing to delete — but a question about what the site keeps is always answered plainly. See the privacy page for the full picture first."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What this site cannot help with",
-      "body": "Some requests fall outside what this tool is, and it is quicker to say so up front.",
-      "items": [
-        {
-          "title": "Recovering files",
-          "body": "The site never receives your audio, so a lost or mis-exported file cannot be recovered here. Keep your original before normalizing."
-        },
-        {
-          "title": "Copyright questions",
-          "body": "This site does not host or distribute audio and cannot advise on rights or licensing of other people's recordings."
-        }
-      ]
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The owner can fix the tools and answer questions about them, but cannot do your audio work for you, provide mastering or podcast production advice beyond what the guides cover, or process files you send — there is nowhere to send them, because nothing uploads. For legal questions about music you do not own the rights to, ask a specialist; the site's tools are content-neutral."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Audio Normalizer Online",
-    "url": "https://site.example/contact/"
+    "@type": "ContactPage",
+    "name": "Contact Ai Key Checker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ai Key Checker",
+      "url": "https://loudnorm.com/"
+    }
   }
 }

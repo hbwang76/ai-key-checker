@@ -1,25 +1,25 @@
 {
-  "title": "Cookie Policy — Audio Normalizer Online",
-  "description": "Cookie Policy for Audio Normalizer Online: data practices, commitments, and how to reach the operator.",
+  "title": "Cookie Policy — Ai Key Checker",
+  "description": "Cookie Policy for Ai Key Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Audio Normalizer Online. Practices change only after this page is updated.",
+  "heroText": "This page states the cookie policy for Ai Key Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and this page will list each one by name, what it stores and how long it lasts, before that code goes live. What the site does keep in your browser is working storage for the tools themselves: a draft of the audio session you loaded, so a refresh does not lose your files, and the audio you produce, which exists only in the tab that made it. That storage stays on your device and goes away when you clear site data. Two measurement services are loaded, and neither is used for advertising: Plausible counts page views without cookies or identifiers, and Microsoft Clarity records how pages are used so problems can be found and fixed, keeping a short session identifier in your browser for that purpose. Nothing stored for measurement is shared with advertising networks, and none of it can be used to build a profile of you across other sites."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and product names belong to their owners and are named here only to identify the loudness targets and platforms the tools relate to. If a question about cookies, storage or anything else this site keeps is not answered here, the contact form on the contact page reaches the operator and is answered directly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-14"
+    "dateModified": "2026-12-21"
   }
 }

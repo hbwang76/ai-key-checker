@@ -1,114 +1,180 @@
 {
-  "title": "Loudness Normalization Online — No Upload, -14/-16/-23 LUFS",
-  "description": "Hit platform loudness targets (-14/-16/-23 LUFS) without uploading. Your browser measures LUFS, applies the gain and exports MP3/WAV — files never leave your device.",
-  "h1": "Loudness Normalization Online: Hit -14, -16 or -23 LUFS Without Uploading",
-  "heroText": "The normalizer is on this page, preset for loudness work. Drop in a file, read its measured LUFS, pick or type a target (-14 streaming, -16 podcast, -23 broadcast, or any custom value), apply the gain and export MP3 or WAV. Every step — measurement, gain, export — runs in your browser. No upload at any step.",
+  "title": "Loudness Normalization Explained — LUFS, Targets, Platforms",
+  "description": "What loudness normalization means, how LUFS is measured, which target each platform uses, and how to pick the right one for your podcast, video or music.",
+  "h1": "Loudness normalization: LUFS, targets and platforms",
+  "heroText": "Loudness normalization brings a recording to a defined loudness level instead of a peak level, so different files play back at a consistent volume. This guide explains how it is measured, which targets streaming services and broadcasters expect, and how to choose one before you [normalize a file with the free tool](/).",
   "ctas": [
     {
-      "label": "Choose a file to start",
-      "href": "#tool",
+      "label": "Normalize a file now",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Join audio files instead",
+      "href": "/join-audio/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "why-no-upload",
-      "title": "Why this normalizer is different",
-      "body": "Most online loudness tools follow the same recipe: you upload your file to their servers, wait for processing, then download the result. That means waiting on someone else's queue and handing your audio to a machine you don't control.",
-      "bodyMore": [
-        "Here the LUFS measurement, the gain calculation and the export all happen inside your browser, on your device. Nothing is sent anywhere, so there is no upload wait — you drag the file in and the tool starts working immediately.",
-        "If you want to see how the tool manages this without a server, the [about page](/about/) walks through how the site works.",
-        "Loudness work is not the only thing this site does in the browser: flipping a waveform's polarity without touching its level is a different job, and the [audio invert tool](/audio-invert/) is built for exactly that one operation."
-      ],
-      "flow": ["Drop the file in", "Measure LUFS in your browser", "Calculate the gain", "Export MP3 or WAV"],
-      "flowNote": "No upload request is ever made."
-    },
-    {
-      "id": "loudness-vs-peak",
-      "title": "Loudness normalization vs peak normalization",
-      "body": "Peak normalization looks at a single moment: the loudest sample in the file. It lifts or lowers the audio so that one sample hits a level you set — and says nothing about how loud the file sounds overall. A file can have a tame peak and still feel quiet, or an aggressive peak and still feel manageable.",
+      "id": "what-is",
+      "title": "What loudness normalization is",
+      "body": "Volume normalization in the everyday sense means raising or lowering a track until it sounds right. Loudness normalization is stricter: it measures how loud a human ear perceives the material and moves the whole file to a stated value.",
       "items": [
         {
-          "title": "Peak normalization",
-          "body": "Adjusts one number: the highest sample. Useful as a safety step to avoid clipping, but it tells you nothing about perceived loudness."
+          "title": "Perceived loudness, not peak level",
+          "body": "Two files can peak identically and still sound very different — one compressed and full, one dynamic with quiet passages. Loudness normalization weighs the perceived energy of the signal, which is why it fixes the classic problem where a quiet audio recording plays far below a louder neighbour even though both hit the same peak."
         },
         {
-          "title": "Loudness normalization (LUFS)",
-          "body": "Matches how loud listeners actually hear your audio, averaged across the file the way human hearing works. This is what streaming services, podcast apps and broadcast pipelines measure when they check your file — which is why it is the right target to aim at before you publish."
+          "title": "Whole-file, not sample-by-sample",
+          "body": "The measurement integrates over the entire file and produces one number. The fix is a single gain value applied to everything, which leaves the dynamics untouched: soft parts stay soft, loud parts stay loud."
+        },
+        {
+          "title": "Why platforms do it",
+          "body": "Streaming services apply loudness normalization at playback so listeners do not grab the volume control between tracks. Files prepared at the platform's target pass through untouched; files above or below it get turned down or up. Podcast loudness follows the same logic, because episodes from different studios play back to back in one player."
+        }
+      ]
+    },
+    {
+      "id": "lufs-vs-rms-vs-peak",
+      "title": "LUFS, RMS and peak, in plain terms",
+      "body": "Three meters, three different answers to the question “how loud is this file”. Only one of them is what streaming platforms measure.",
+      "items": [
+        {
+          "title": "LUFS — the loudness unit",
+          "body": "LUFS (Loudness Units Full Scale) comes from the ITU-R BS.1770 method that [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128) turned into a standard. It weights frequencies roughly the way human hearing does, gates out silence, and integrates over the file to give one number. Target loudness values such as −14 or −16 are LUFS values; closer to zero means louder."
+        },
+        {
+          "title": "Peak and true peak",
+          "body": "Peak level is the highest instantaneous sample value. True peak estimates the level after digital-to-analog conversion, including the overshoot that decoding can add. A loudness target almost always travels with a true-peak ceiling, commonly −1 dBTP, so the file does not clip on playback devices."
+        },
+        {
+          "title": "RMS — the older sibling",
+          "body": "RMS measures average energy without the ear-weighting or gating of LUFS. It was the best available proxy before BS.1770, and older tools and some presets still quote RMS, which is why two files can match on RMS yet differ by whole decibels on LUFS."
         }
       ]
     },
     {
       "id": "platform-targets",
-      "title": "Platform loudness targets",
-      "body": "Three targets cover most publishing situations. Pick the one that matches where the file is going, or type a custom value if you have a spec sheet that says otherwise. Each target is also available as a one-click preset in the tool above.",
-      "scale": [
-        { "lufs": -14, "label": "Streaming" },
-        { "lufs": -16, "label": "Podcast" },
-        { "lufs": -23, "label": "Broadcast" }
-      ],
-      "items": [
+      "title": "Platform targets: what to aim for",
+      "body": "Each platform measures integrated loudness and turns playback up or down toward its own target. Prepare at the target and your file arrives as you made it.",
+      "table": {
+        "caption": "Published loudness targets, checked December 2026",
+        "columns": [
+          "Platform or context",
+          "Target loudness",
+          "True-peak ceiling",
+          "Source"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Spotify (music)",
+              "−14 LUFS",
+              "−1 dBTP",
+              "Spotify artist support"
+            ],
+            "status": "working",
+            "recordKey": "spotify-music-loudness",
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://support.spotify.com/artists/article/loudness-normalization/"
+          },
+          {
+            "cells": [
+              "EBU R128 broadcast",
+              "−23 LUFS (±0.5 LU tolerance)",
+              "−1 dBTP",
+              "EBU R 128"
+            ],
+            "status": "working",
+            "recordKey": "ebu-r128-broadcast",
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://en.wikipedia.org/wiki/EBU_R_128"
+          },
+          {
+            "cells": [
+              "Podcast delivery (common practice)",
+              "−16 LUFS",
+              "no published standard",
+              "practitioner consensus"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "podcast-16-lufs",
+            "observedAt": "2026-12-18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "choosing-a-target",
+      "title": "Choosing a target",
+      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs.",
+      "steps": [
         {
-          "title": "-14 LUFS — streaming",
-          "body": "The common target for music and video streaming platforms."
+          "title": "Start with the destination",
+          "body": "A file headed for a specific service should carry that service's target. If the same file goes everywhere, prepare at the level of the strictest destination or the most common one for your audience."
         },
         {
-          "title": "-16 LUFS — podcast",
-          "body": "The target podcast directories and players expect."
+          "title": "Match the material",
+          "body": "Music for streaming wants the streaming target; a podcast wants a conversational, consistent level across episodes; broadcast work follows EBU R128. Using the same target for every file in a series matters more than which exact number you pick."
         },
         {
-          "title": "-23 LUFS — broadcast",
-          "body": "The standard for broadcast delivery."
+          "title": "Watch the headroom",
+          "body": "Raising a file that was recorded very quietly by many decibels can push peaks over the true-peak ceiling. If the before/after numbers show a large gain, re-record closer to the target or accept that the tool keeps the file within its ceiling."
+        },
+        {
+          "title": "Do it with the free tool",
+          "body": "When the target is chosen, [normalize audio on the home page](/) — it measures, applies the gain and exports an MP3 or WAV without uploading anything. For multi-file work, see [joining files](/join-audio/) and [polarity inversion](/audio-invert/)."
         }
       ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "Say you export a podcast episode mixed around -22 LUFS. The podcast target is -16 LUFS, so the file needs roughly +6 dB of gain to get there.",
-      "chips": [
-        { "label": "Measured", "value": "-22 LUFS" },
-        { "label": "Gain applied", "value": "+6 dB" },
-        { "label": "Result", "value": "-16 LUFS" }
-      ],
-      "chipsNote": "What the tool shows as you work.",
-      "bodyMore": [
-        "Here is what the tool shows as you work: first the measured value, read from your file the moment you drop it in, then the gain it will apply, calculated from your chosen target, then the result you can expect after the gain is applied. You export, and the number you saw is the number in the file.",
-        "The same flow works for any target — swap in -14 or -23 and the tool recalculates the gain."
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What to expect, honestly",
-      "body": "The whole tool is free — there is no sign-up, no paid tier and nothing behind a gate. The honest trade-off of doing everything in your browser is that processing speed depends on your device and the length of your file: longer files take longer, and the page keeps you informed with progress while it works rather than pretending it is instant. What you never wait on is an upload, because there isn't one."
-    },
-    {
-      "id": "verify-after-export",
-      "title": "Verify after you publish",
-      "body": "One caveat worth knowing: some platforms re-measure loudness on ingest and may apply their own adjustment on top of yours, so their readout can differ slightly from your file's measured value. After you upload, check the file against the platform's own loudness readout. If it lands a little off target, bring the file back here and re-run it with a small offset to close the gap."
-    },
-    {
-      "id": "closing",
-      "title": "Normalize a file now",
-      "body": "Drop in a file, read its measured LUFS, pick your target and export — nothing is uploaded at any step."
     }
   ],
   "faq": [
     {
-      "question": "Is loudness normalization free?",
-      "answer": "Yes. The tool is free, with no sign-up and no paid tier — ads on the site cover the costs."
+      "question": "What does LUFS mean in audio?",
+      "answer": "LUFS stands for Loudness Units Full Scale. It is the unit of the perceived-loudness measurement defined by ITU-R BS.1770 and used by EBU R128, Spotify and other platforms. A value like −14 LUFS is an integrated measure of the whole file; numbers closer to zero mean a louder file."
     },
     {
-      "question": "Does my file get uploaded?",
-      "answer": "No. And the flip side of that: nothing is kept, either. While the page is open you can switch the target and re-export as many times as you like without picking the file again, but a refresh starts over from an empty tool — so export your result before you leave."
+      "question": "Why does streaming make my loud track quieter than quieter tracks?",
+      "answer": "Spotify and similar services normalize playback toward their target, so a track above it is turned down at playback. A track at or below the target usually passes through as-is. Preparing your file at the platform target keeps the level you mastered."
     },
     {
-      "question": "Does loudness normalization change audio quality?",
-      "answer": "It applies a gain change across the whole file, which shifts the level without altering the character of the audio. As with any gain, pushing a file far above its original level risks clipping, so aim at the target that matches your platform rather than boosting as loud as possible."
+      "question": "Is loudness normalization the same as compression?",
+      "answer": "No. Normalization applies one gain value to the whole file and preserves every dynamic difference inside it. Compression reduces the difference between loud and quiet passages. The tool here does gain only."
     },
     {
-      "question": "Can I export MP3 or WAV?",
-      "answer": "Both. Export MP3 for podcast and music distribution, or WAV when you need an uncompressed file for further editing or broadcast delivery."
+      "question": "Can loudness normalization fix a recording that is too quiet?",
+      "answer": "It brings the average level up to the target, which solves playback consistency. If the recording sits far below the target, the required gain may run into the true-peak ceiling, so some of the quiet passages stay quiet. The before/after LUFS numbers show how large the correction was."
+    },
+    {
+      "question": "What true-peak ceiling should I use?",
+      "answer": "−1 dBTP is the common companion to loudness targets, used by both Spotify's guidance and EBU R128, because decoding and playback equipment can overshoot the digital peak. Leave a little headroom even when no ceiling is specified."
+    },
+    {
+      "question": "Does normalizing an MP3 degrade its quality?",
+      "answer": "The tool decodes the file, applies the gain and re-encodes once, so there is a single additional MP3 generation. Exporting WAV avoids re-encoding loss if you plan further edits. The gain itself does not change the sound."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Loudness normalization: LUFS, targets and platforms",
+        "url": "https://loudnorm.com/loudness-normalization/",
+        "author": {
+          "@type": "Organization",
+          "name": "Ai Key Checker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Ai Key Checker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": []
+      }
+    ]
+  }
 }

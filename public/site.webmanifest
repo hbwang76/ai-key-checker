@@ -1,11 +1,11 @@
 {
-  "name": "Audio Normalizer Online",
-  "short_name": "Audio Normalizer Online",
+  "name": "Ai Key Checker",
+  "short_name": "Ai Key Checker",
   "description": "Normalize audio loudness to a LUFS target in your browser. MP3 & WAV in, publish-ready audio out — files never leave your device. Free, no sign-up.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#17191b",
-  "theme_color": "#17191b",
+  "background_color": "#eff1f0",
+  "theme_color": "#eff1f0",
   "icons": [
     {
       "src": "/favicon.svg",

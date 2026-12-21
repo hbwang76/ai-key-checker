@@ -1,46 +1,39 @@
 {
-  "title": "Privacy — Your Files Never Leave Your Device",
-  "description": "Audio Normalizer Online privacy: audio files are processed in your browser and never uploaded. No accounts, no tracking cookies, nothing stored about you.",
-  "h1": "Privacy",
-  "lastUpdated": "2026-12-15",
-  "heroText": "Short version: your audio is never uploaded. The tool works entirely in your browser, and this page explains what that means in practice.",
+  "title": "Privacy — Your Files Never Leave Your Device | Ai Key Checker",
+  "description": "Ai Key Checker processes audio entirely in your browser. No file is uploaded, nothing is stored on a server, and there are no accounts. Details here.",
+  "h1": "Privacy: your files never leave your device",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "data-we-handle",
-      "title": "What the tool handles",
-      "body": "The only data the tool touches is the file you choose and the settings you pick.",
-      "items": [
-        {
-          "title": "Your audio file",
-          "body": "It is decoded, measured and normalized inside your browser. It is never transmitted to a server, never stored by this site, and it is gone from memory when you close or reload the page."
-        },
-        {
-          "title": "Your settings",
-          "body": "Your chosen target and export format live only in the page in front of you. Nothing about them is recorded."
-        }
-      ]
-    },
-    {
-      "id": "data-we-do-not-collect",
-      "title": "What is not collected",
-      "body": "There are no accounts here, so there is no sign-up data, no email list and no profile to build. The site sets no advertising or tracking cookies and does not buy or sell audience data. Standard technical records the hosting provider generates when serving the pages, such as request logs, are kept by the host for security and are outside this site's control."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights and how to use them",
-      "body": "Because nothing personal is collected, there is normally nothing to access, correct or delete. If your local law gives you rights you want exercised in writing, or if you have a privacy question this page does not answer, use the contact page's message form and say it is a privacy request."
+      "id": "files-stay-local",
+      "title": "Your audio stays on your machine",
+      "body": "Every tool on this site — the audio normalizer, the polarity inverter and the file joiner — decodes and processes your audio in your browser, on your device's own processor. At no point does a file cross the network: there is no upload step, no server-side processing, and no copy of your audio kept anywhere. When you download the result, it comes straight from your own machine."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as which tool ran and whether it finished), with no filename, no audio content and nothing that identifies you. That summary exists so the owner can see the tools working and fix what breaks; it cannot be linked back to you or to your recordings. When you download a result, your browser writes it straight to your device from memory — the server never holds a copy."
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "There are no accounts and no sign-ups, so the site holds no user profiles. The one place information reaches the site's backend is the contact form: a message you write there is kept so the owner can read and answer it. Include only what you are comfortable sharing — for most bug reports the tool's settings and the result you expected are enough, and no audio file can be attached, because the site has no upload."
+    },
+    {
+      "id": "cookies-and-third-parties",
+      "title": "Cookies and third parties",
+      "body": "The site does not run advertising or tracking scripts. For the specifics of what the site sets and reads, see the cookies page; for how the service is provided, the terms of use apply to every visit."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy",
-    "url": "https://site.example/privacy/"
+    "name": "Privacy — Your Files Never Leave Your Device",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ai Key Checker",
+      "url": "https://loudnorm.com/"
+    }
   }
 }

@@ -20,4 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-21 · Render fixes go into visual_recipe.css and components prose via check_design (contrast border #7E939A, hover/pressed fill answers, :active on choose, fluid lufs-scale max-width 560px, header flex-wrap, no hairline rules, — why: Turn-1 render measured overflow, 2.1:1 control borders, hairline design-tells and missing error state; both check_design passes in turn 2 came from document edits only, renders_left stayed 0. (from run_23c26c9d-f09-design)
+- 2026-12-17 · 本站首页 h1 必须用完整主关键词词序 "Audio Normalizer Online"，不能只写 "Audio Normalizer"。 — why: 渲染器拒绝缺关键词的 h1，理由是丢失主关键词 audio normalization online 的词序覆盖。 (from run_4c382b9b-50c-design)
+- 2026-12-17 · 工具（tool 节点）必须与 hero 节点平级放在 shell children 里，嵌在 hero 的 children 内会被剥离，导致渲染出的页面没有工具。 — why: 2026-12 设计回合：check_design 拒绝 hero children 里的 tool 节点；改为平级后通过。 (from run_4c382b9b-50c-design)
 - 2026-12-14 · 首页修复方式：render_draft 额度只有一次，measured_broken 的修复必须写进契约文档（组件标准/visual_recipe.css），不要试图重画首屏。 — why: 2026-12-14 设计回合：渲染后 measured_broken 共 10 条，全部以文档字段修复并通过 check_design；重画会浪费仅有的渲染额度。 (from run_8a2917b6-648-design)
