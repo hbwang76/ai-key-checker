@@ -90,8 +90,7 @@
             "recordKey": "join-format-mp3",
             "observedAt": "2026-12-21"
           }
-        ],
-        "lastCheckedAt": "2026-12-21"
+        ]
       }
     },
     {
@@ -111,8 +110,7 @@
           {
             "cells": ["Extracting audio from video containers", "Only sound files are decoded", "Extract the audio track first, then join the files"]
           }
-        ],
-        "lastCheckedAt": "2026-12-21"
+        ]
       }
     },
     {

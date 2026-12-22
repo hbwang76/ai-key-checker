@@ -6,7 +6,7 @@ h1,h2,h3{font-family:'Familjen Grotesk',system-ui,sans-serif;font-weight:600;let
 .ss-header-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .ss-nav{display:flex;gap:24px;flex-wrap:wrap;margin-left:auto}
  
-.ss-primary{background:var(--accent-bright);color:#241A05;border:none;border-radius:var(--radius);min-height:50px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;width:100%}
+.ss-primary{background:var(--accent-bright);color:#241A05;border:none;border-radius:var(--radius);min-height:50px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
 .ss-primary:hover{background:#F2B258}
 .ss-primary:active{transform:scale(.98)}
 .ss-primary[aria-disabled=true]{opacity:.4;cursor:not-allowed}
