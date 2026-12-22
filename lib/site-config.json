@@ -103,8 +103,8 @@
     {
       "path": "/audio-invert/",
       "contentKey": "audio-invert",
-      "title": "Audio Invert Online — Flip Polarity, No Upload | Audio Normalization Online",
-      "description": "Flip the polarity of an audio file in your browser, free, with no upload. Loudness and duration stay identical; export the inverted WAV or MP3.",
+      "title": "Audio Invert Online — Flip Polarity, Free, No Upload",
+      "description": "Flip your audio's polarity in the browser, free and with no upload. Loudness and duration stay identical; export the inverted WAV or MP3.",
       "index": true,
       "canonical": "/audio-invert/",
       "navLabel": "Audio Invert",
