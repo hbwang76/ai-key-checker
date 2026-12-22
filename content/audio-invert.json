@@ -19,7 +19,9 @@
     {
       "id": "what-inversion-does",
       "title": "What flipping polarity does",
-      "body": "Inverting audio multiplies every sample by −1. Peaks become troughs and troughs become peaks; the sound is otherwise identical on its own. The change only becomes audible when the inverted file plays together with a non-inverted copy of the same material: the two cancel out. Engineers call this a polarity flip; on mixing desks it is the Ø button."
+      "body": "Inverting audio multiplies every sample by −1. Peaks become troughs and troughs become peaks; the sound is otherwise identical on its own. The change only becomes audible when the inverted file plays together with a non-inverted copy of the same material: the two cancel out. Engineers call this a polarity flip; on mixing desks it is the Ø button.",
+      "flow": ["Original waveform", "× −1 — every sample inverted", "Mirrored waveform"],
+      "flowNote": "Peaks swap with troughs; loudness, true peak level and duration are untouched."
     },
     {
       "id": "when-to-invert",
@@ -43,12 +45,24 @@
     {
       "id": "what-stays-the-same",
       "title": "What the flip does not change",
-      "body": "The tool applies exactly one operation: it multiplies every sample by −1. Integrated loudness in LUFS, true peak level, duration and spectral content are all mathematically unchanged — the inverted file measures the same numbers as the original. If you need the loudness changed, that is a different job for the site's audio normalizer — for MP3 files, the [MP3 normalizer](/mp3-normalizer/) brings the file to a target preset in the browser, no upload."
+      "body": "The flip applies exactly one operation: it multiplies every sample by −1. Integrated loudness in LUFS, true peak level, duration and spectral content are all mathematically unchanged — the inverted file measures the same numbers as the original.",
+      "bodyMore": [
+        "If you need the loudness changed, that is a different job for the site's audio normalizer — for MP3 files, the [MP3 normalizer](/mp3-normalizer/) brings the file to a target preset in the browser, no upload."
+      ],
+      "chips": [
+        { "label": "Integrated loudness", "value": "same LUFS" },
+        { "label": "True peak", "value": "same dBTP" },
+        { "label": "Duration", "value": "identical" },
+        { "label": "Spectral balance", "value": "identical" }
+      ],
+      "chipsNote": "Mirroring a waveform does not reshape it — flipping changes the sign of every sample, not the sound."
     },
     {
       "id": "how-to-check",
       "title": "Check the result by summing",
-      "body": "To confirm a flip worked, play the inverted file and the original at equal level together. Correctly inverted, the two cancel to near silence — that cancellation is the audible proof. Played on its own, an inverted file sounds no different, which is why the tool reports that the operation completed rather than pretending you can hear it solo."
+      "body": "To confirm a flip worked, play the inverted file and the original at equal level together. Correctly inverted, the two cancel to near silence — that cancellation is the audible proof. Played on its own, an inverted file sounds no different, which is why the tool reports that the operation completed rather than pretending you can hear it solo.",
+      "flow": ["Invert once with the tool above", "Play inverted + original at equal level", "They cancel to near silence"],
+      "flowNote": "Near silence is the proof the polarity flipped; a partial dip means only part of the material was inverted."
     },
     {
       "id": "closing",
