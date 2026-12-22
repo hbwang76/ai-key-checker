@@ -41,6 +41,60 @@
       }
     },
     {
+      "id": "what-normalization-means",
+      "title": "What audio normalization means — the direct answer",
+      "body": "Audio normalization is a level adjustment, not an effect. The tool measures how loud your file plays overall — its integrated loudness, expressed in LUFS — and applies one gain value to every sample, so the whole recording lands at the loudness target you chose. Nothing else changes: quiet passages stay quieter than loud ones, the dynamics, duration and spectrum are untouched, and no compression, limiting or EQ is folded in.",
+      "bodyMore": [
+        "That is the whole definition. If the file measures −23.1 LUFS and you target −16 LUFS, normalization adds exactly +7.1 dB everywhere and the export measures −16.0 LUFS. If instead you want the quiet and loud parts pushed closer together, that is compression — a different operation the normalizer deliberately does not perform."
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example you can check: voice memo −23.1 LUFS brought to −16 LUFS with +7.1 dB gain",
+      "body": "Take a voice memo recorded on a phone — the most common file people bring to an audio normalization online tool. It measures −23.1 LUFS as it arrives. You pick the −16 LUFS preset. The tool measures the file, computes the gap, applies +7.1 dB to every sample and exports the corrected copy — which now measures −16.0 LUFS when you check it, either in the AFTER tile or by dropping the export back into the tool.",
+      "chips": [
+        { "label": "BEFORE", "value": "−23.1 LUFS" },
+        { "label": "TARGET", "value": "−16.0 LUFS" },
+        { "label": "GAIN", "value": "+7.1 dB" },
+        { "label": "AFTER", "value": "−16.0 LUFS" }
+      ],
+      "chipsNote": "−23.1 LUFS + 7.1 dB = −16.0 LUFS. Every number here is one the panel shows or the export reproduces."
+    },
+    {
+      "id": "vs-compression-limiting",
+      "title": "Normalization vs compression vs limiting",
+      "body": "Three operations get mixed up because they all touch loudness. Normalization moves the whole file; compression reshapes the distance between quiet and loud; limiting caps the peaks. This tool does the first only.",
+      "table": {
+        "caption": "What each operation does to the same recording",
+        "columns": ["Operation", "What it does", "What stays the same", "When to reach for it"],
+        "rows": [
+          { "cells": ["Normalization", "One gain value applied to every sample equally", "Dynamics, duration, spectrum", "Bringing a whole file to a loudness target"] },
+          { "cells": ["Compression", "Narrows the gap between quiet and loud parts around a threshold", "Overall level until you add make-up gain", "A performance with wide volume swings between phrases"] },
+          { "cells": ["Limiting", "Pushes down anything above a hard ceiling", "Everything below the ceiling", "A final guard against clipping before publishing"] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "wrong-fix",
+      "title": "When gain-only normalization is the wrong fix",
+      "body": "Gain-only normalization is the right tool for one job — moving a whole recording to a target loudness — and the wrong one for these:",
+      "items": [
+        {
+          "title": "A file that already peaks near 0 dBFS",
+          "body": "If the recording is mastered hot, the gain needed to reach the target pushes the true peak over the ceiling and clips. The panel shows the true peak the gain leaves; pick a target with headroom instead of forcing the loudest possible number."
+        },
+        {
+          "title": "Volume that drifts within the recording",
+          "body": "One gain value cannot fix a take where each phrase sits at a different level — that needs compression or editing, done before normalizing. Normalizing afterwards still only moves the whole file."
+        },
+        {
+          "title": "Noise you do not want made louder",
+          "body": "Gain raises the background noise together with the voice. If a far-mic recording gets too hissy at −16 LUFS, record closer to the mic or clean the noise first; the [loudness guide](/loudness-normalization/) explains why."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Three steps, one screen. No account, no queue, no upload: the whole job happens on your device.",
@@ -137,7 +191,7 @@
     },
     {
       "question": "Can I normalize a video's audio track?",
-      "answer": "Yes. The tool decodes the audio from common video containers and exports the corrected sound as MP3 or WAV, which you can put back in your video editor. The video stream itself is not re-exported."
+      "answer": "Yes. The [video audio normalizer page](/video-audio-normalizer/) is built for exactly that: the tool reads the audio track from common video containers, measures its loudness and exports the corrected sound as MP3 or WAV, which you can put back in your video editor. The video stream itself is not re-exported, and nothing uploads."
     }
   ],
   "schema": {

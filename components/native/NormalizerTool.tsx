@@ -118,11 +118,22 @@ export function NormalizerTool({
   ui,
   mode = "normalize",
   defaultTarget = "-14",
+  variant = "audio",
 }: {
   ui: UiStrings;
   mode?: "normalize" | "invert";
   defaultTarget?: TargetValue;
+  // "video" widens the file picker to video containers; decode, gain and
+  // export are unchanged — the tool still works on the extracted sound track.
+  variant?: "audio" | "video";
 }) {
+  const acceptList =
+    variant === "video"
+      ? "video/*,audio/*,.mp4,.mov,.m4v,.webm,.mp3,.wav,.flac,.ogg,.m4a,.aac"
+      : "audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac";
+  const dropAriaText = variant === "video" ? ui.videoDropAria : mode === "invert" ? ui.dropAriaInvert : ui.dropAria;
+  const chooseText = variant === "video" ? ui.chooseVideoFile : ui.chooseFile;
+  const dropHintText = variant === "video" ? ui.videoDropHint : ui.dropHint;
   const [file, setFile] = useState<File | null>(null);
   const [target, setTarget] = useState<TargetValue>(defaultTarget);
   const [customLufs, setCustomLufs] = useState("-18");
@@ -445,7 +456,7 @@ export function NormalizerTool({
       data-operation={mode === "invert" ? "tool" : "tool-spec"}
       data-state={state}
       data-error={state === "error" && errorCode ? errorCode : undefined}
-      aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
+      aria-label={dropAriaText}
     >
       <div className="ss-tool-body">
         <div className="tool-part">
@@ -463,9 +474,9 @@ export function NormalizerTool({
               id="source"
               name="source"
               data-tool-input="source"
-              accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"
+              accept={acceptList}
               onChange={(e) => pickFile(e.target.files?.[0])}
-              aria-label={mode === "invert" ? ui.dropAriaInvert : ui.dropAria}
+              aria-label={dropAriaText}
             />
             <svg className="drop-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -485,8 +496,8 @@ export function NormalizerTool({
               </>
             ) : (
               <>
-                <span className="choose">{ui.chooseFile}</span>
-                <span className="drop-hint">{ui.dropHint}</span>
+                <span className="choose">{chooseText}</span>
+                <span className="drop-hint">{dropHintText}</span>
               </>
             )}
           </label>

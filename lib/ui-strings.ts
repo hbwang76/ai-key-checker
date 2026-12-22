@@ -40,6 +40,12 @@ const primary = {
   fileSelectedLabel: "File chosen",
   dropHint: "MP3, WAV, FLAC, OGG, M4A or AAC — decoded on your device, never uploaded",
   dropAria: "Audio normalizer: drop a file, pick a loudness target and export",
+  // video preset (the same tool, video-container input)
+  chooseVideoFile: "Choose a video file",
+  videoDropHint: "MP4, MOV, WebM or audio files — the sound track is decoded on your device, never uploaded",
+  videoDropAria: "Video audio normalizer: drop a video, pick a loudness target and export",
+  // home hero hint, one line under the h1 pointing at the tool
+  homeToolHint: "Normalize a file right at the top of this page: choose it, pick a −14/−16/−23 LUFS target, process locally and export WAV or MP3 — the before/after LUFS and the applied gain are shown.",
   targetLabel: "Target loudness",
   customLabel: "Custom target (LUFS)",
   customPlaceholder: "e.g. −16",

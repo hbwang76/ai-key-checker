@@ -289,6 +289,17 @@
       "navLabel": "Voice normalizer",
       "lastModified": "2026-12-21",
       "canonical": "/voice-normalizer/"
+    },
+    {
+      "path": "/video-audio-normalizer/",
+      "contentKey": "video-audio-normalizer",
+      "role": "tool_variant",
+      "title": "Video Audio Normalizer Online — No Upload",
+      "description": "Normalize video audio online: the browser normalizer reads a video file's sound track, measures its LUFS, applies the gain to −14, −16 or −23 LUFS and exports WAV or MP3 — nothing uploads.",
+      "index": true,
+      "navLabel": "Video audio normalizer",
+      "lastModified": "2026-12-22",
+      "canonical": "/video-audio-normalizer/"
     }
   ],
   "nav": [
@@ -320,6 +331,10 @@
         {
           "label": "Voice normalizer",
           "href": "/voice-normalizer/"
+        },
+        {
+          "label": "Video audio normalizer",
+          "href": "/video-audio-normalizer/"
         }
       ]
     }
@@ -1271,6 +1286,10 @@
         {
           "label": "Voice normalizer",
           "href": "/voice-normalizer/"
+        },
+        {
+          "label": "Video audio normalizer",
+          "href": "/video-audio-normalizer/"
         }
       ]
     },

@@ -14,6 +14,7 @@ import LoudnessPage from "./LoudnessPage";
 import Mp3NormalizerPage from "./Mp3NormalizerPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import VideoNormalizerPage from "./VideoNormalizerPage";
 import VoiceNormalizerPage from "./VoiceNormalizerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/voice-normalizer/": VoiceNormalizerPage,
+  "/video-audio-normalizer/": VideoNormalizerPage,
 };
 

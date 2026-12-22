@@ -27,6 +27,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="page-blocks">
           <section className="hero" id="tool">
                         <h1 className="hero-h1">{content.h1}</h1>
+            <p className="hero-intro">{ui.homeToolHint}</p>
             <p className="hero-display">{ui.homeDisplayLine}</p>
             <NormalizerTool ui={ui} />
             <p className="hero-intro">{renderInlineLinks(content.heroText)}</p>

@@ -1,0 +1,113 @@
+{
+  "title": "Video Audio Normalizer Online — No Upload",
+  "description": "Normalize video audio online: the browser normalizer reads a video file's sound track, measures its LUFS, applies the gain to −14, −16 or −23 LUFS and exports WAV or MP3 — nothing uploads.",
+  "h1": "Video Audio Normalizer Online: Fix Loud Video Sound in the Browser",
+  "heroText": "Drop a video file on the tool above and it reads the file's sound track on your device, measures its integrated loudness in LUFS, applies the gain needed to reach −14, −16 or −23 LUFS, and hands you back the corrected sound as WAV or MP3. Nothing uploads and no account is asked for; the before/after LUFS and the applied gain are shown beside the result so you can check the numbers yourself.",
+  "ctas": [
+    {
+      "label": "How loudness targets work",
+      "href": "/loudness-normalization/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "drop-the-video",
+      "title": "Start here: drop your video file into the tool",
+      "body": "To normalize video audio online, you do not extract the track first or install anything. The normalizer at the top of this page accepts common video containers — MP4, MOV, M4V and WebM — alongside plain audio files. Drag the file in or browse for it, and it is decoded exactly where it sits: the sound track is read from the container on your device, no upload starts, and nothing about the video itself is changed or sent anywhere.",
+      "bodyMore": [
+        "The video volume normalizer works on the decoded track the same way it works on an MP3: measure the integrated loudness, compute one gain, apply it to every sample. That is why a phone recording of an interview, a screen capture with a quiet narrator and a GoPro clip of wind all come back at the level you asked for."
+      ]
+    },
+    {
+      "id": "choose-target",
+      "title": "Choose the target loudness: −14, −16, −23 LUFS or a custom value",
+      "body": "The tool offers the three targets most platforms settle on: −14 LUFS for streaming video, −16 LUFS for spoken-word and podcast-style uploads, −23 LUFS for broadcast-flavoured masters. A custom field covers anything else — an editor who wants a clip to sit at −18 LUFS inside a longer timeline simply types −18. How these numbers relate and when each fits is laid out on the [loudness normalization guide](/loudness-normalization/); the measurement behind all of them is the same one this tool applies to your video's track."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps, no account",
+      "body": "Normalize audio from video online in three moves, with no sign-up, no e-mail and no upload at any point:",
+      "items": [
+        {
+          "title": "Drop in the video",
+          "body": "Drag the MP4, MOV, M4V or WebM file onto the tool. The browser decodes its sound track locally; the picture stream is untouched."
+        },
+        {
+          "title": "Pick the target loudness",
+          "body": "Choose −14, −16 or −23 LUFS, or type your own value. The measured loudness of the track appears as soon as decoding finishes."
+        },
+        {
+          "title": "Export the normalized audio",
+          "body": "One click applies the gain and hands you the corrected track in the format you chose, with the before/after LUFS listed beside it."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Export: the normalized audio, in the format you chose",
+      "body": "The export is the sound track only — WAV or MP3, whichever you selected. The video stream is not re-encoded or re-muxed, so there is no second-generation video to download: you lay the corrected track back under the picture in your editor, or keep the audio file on its own. Because the tool works from the loudness it measured rather than from a peak-level guess, tracks exported at the same target play at matching volume — video loudness normalization done by measurement, not by clipping the loudest moment.",
+      "bodyMore": [
+        "WAV keeps the track lossless for further editing; MP3 is the smaller choice when the corrected sound is the final deliverable."
+      ]
+    },
+    {
+      "id": "result-panel",
+      "title": "Result panel: before and after LUFS, with the gain, there to check",
+      "body": "After processing, the panel reports what happened in numbers rather than asking you to trust the export. For the interview track in the example below the readout is:",
+      "chips": [
+        { "label": "BEFORE", "value": "−21.3 LUFS" },
+        { "label": "TARGET", "value": "−16.0 LUFS" },
+        { "label": "GAIN", "value": "+5.3 dB" },
+        { "label": "AFTER", "value": "−16.0 LUFS" }
+      ],
+      "chipsNote": "The gain line is the whole change: every sample of the track was lifted by the same 5.3 dB, and the AFTER figure is the track's own loudness metered again after the export, not a copied value. Export it, drop the file back in, and the BEFORE tile re-measures it at the target.",
+      "bodyMore": [
+        "The panel also reports the true peak of the result, so you can see the headroom left before clipping before you commit the track to a timeline."
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: an interview video's track, −21.3 → −16 LUFS",
+      "body": "Take a ten-minute interview recorded on a phone: the track measures −21.3 LUFS — too quiet against a −16 LUFS podcast target. The arithmetic is checkable, and it is the whole of video loudness normalization as this tool does it: −21.3 + 5.3 = −16.0, so the video volume normalizer applies +5.3 dB of gain, evenly, to every sample. No compression squeezes the quieter answers closer to the louder questions, and nothing changes the tone of the voice; the corrected track is the same recording, 5.3 dB louder. The result panel lists BEFORE −21.3 LUFS, GAIN +5.3 dB and AFTER −16.0 LUFS, and re-dropping the exported MP3 into the tool reads the AFTER number back at the target."
+    },
+    {
+      "id": "formats-and-uneven",
+      "title": "Supported formats — and what if the volume is still uneven afterwards",
+      "body": "The tool takes the sound track from MP4, MOV, M4V and WebM containers, plus MP3, WAV, FLAC, OGG, M4A and AAC audio files. If a container's track will not decode, the tool says so instead of exporting a guess: the error names the file, and the fix is usually converting the track to WAV or MP3 first and normalizing that.",
+      "items": [
+        {
+          "title": "Uneven volume after normalizing",
+          "body": "Gain moves the whole track to the target; it does not even out loud and quiet moments within it. If one speaker sits much closer to the microphone, the track is at −16 LUFS on average but the close speaker still sounds louder. The even fix for that is compression or per-clip leveling in an editor — a different job from normalization, and one this tool deliberately does not fold in."
+        },
+        {
+          "title": "One file at a time",
+          "body": "The normalizer takes a single file per pass. To stitch several clips' audio into one track first, use the [audio joiner](/join-audio/) and normalize the joined file."
+        }
+      ]
+    },
+    {
+      "id": "related-pages",
+      "title": "Related pages: MP3 normalization · loudness guide · voice normalization",
+      "body": "Where the same engine and the same measurement are explained for other jobs: the [MP3 normalizer](/mp3-normalizer/) presets the tool for audio-only MP3 files, the [loudness normalization guide](/loudness-normalization/) explains LUFS and how to choose a target, and the [voice normalizer](/voice-normalizer/) presets it for spoken-word recordings at −16 LUFS."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which video formats does the normalizer read?",
+      "answer": "The tool reads the sound track from MP4, MOV, M4V and WebM containers, and takes plain MP3, WAV, FLAC, OGG, M4A and AAC files as well. The picture stream is never altered — only the track is decoded, measured and corrected."
+    },
+    {
+      "question": "The volume is still uneven after normalizing — what now?",
+      "answer": "Normalization sets the whole track to one loudness; it cannot even out loud and quiet passages inside the track, because it applies a single gain. For an uneven recording — one speaker close to the mic, another far away — use compression or per-clip leveling in your editor after normalizing. That is a different process, and this tool keeps it out on purpose so the export stays a clean, predictable gain change."
+    },
+    {
+      "question": "Does my video file upload anywhere?",
+      "answer": "No. The file is decoded and processed in your browser, on your device. Nothing is sent to a server at any step — measuring, applying the gain and building the export all happen locally, which is also why there is no account or file-size limit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": []
+  }
+}
