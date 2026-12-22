@@ -23,43 +23,93 @@ function SectionImage({ image }: { image?: PageImage }) {
   );
 }
 
+type SectionAsideData = NonNullable<PageSection["aside"]>;
+
+// A section's aside panel: a key-numbers figure, a pipeline strip or the
+// site's tool index, set in the right column beside the section's prose
+// (frame.css ss-body[data-aside]) so the column never stands half-empty.
+function AsidePanel({ aside }: { aside: SectionAsideData }) {
+  return (
+    <div className="panel ss-aside-panel">
+      {aside.title ? <h3>{aside.title}</h3> : null}
+      {aside.body ? <p>{renderInlineLinks(aside.body)}</p> : null}
+      {aside.flow?.length ? <FlowDiagram nodes={aside.flow} note={aside.flowNote} /> : null}
+      {aside.scale?.length ? <LufsScale marks={aside.scale} /> : null}
+      {aside.links?.length ? (
+        <ul className="ss-aside-links">
+          {aside.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
 export function StepsSection({ section }: { section: PageSection }) {
+  const aside = section.aside;
   return (
     <section className="block" id={section.id}>
       <h2>{section.title}</h2>
-      {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
-      <FlowDiagram nodes={section.flow} note={section.flowNote} />
-      <ol className="steps">
-        {(section.steps ?? []).map((step, index) => (
-          <li className="step" key={step.title}>
-            <div className="step-top">
-              <span className="step-num" aria-hidden="true">
-                {index + 1}
-              </span>
-              <h3>{step.title}</h3>
-            </div>
-            <p>{renderInlineLinks(step.body)}</p>
-          </li>
-        ))}
-      </ol>
+      <div className={aside ? "ss-body" : undefined} data-aside={aside ? "" : undefined}>
+        <div>
+          {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
+          {aside?.flow?.length ? (
+            <FlowDiagram nodes={aside.flow} note={aside.flowNote} />
+          ) : (
+            <FlowDiagram nodes={section.flow} note={section.flowNote} />
+          )}
+          <ol className="steps">
+            {(section.steps ?? []).map((step, index) => (
+              <li className="step" key={step.title}>
+                <div className="step-top">
+                  <span className="step-num" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <h3>{step.title}</h3>
+                </div>
+                <p>{renderInlineLinks(step.body)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        {aside ? (
+          <aside className="ss-aside" aria-label={aside.title ?? "More about this"}>
+            <AsidePanel aside={aside} />
+          </aside>
+        ) : null}
+      </div>
     </section>
   );
 }
 
 export function ItemsSection({ section, wide }: { section: PageSection; wide?: boolean }) {
+  const aside = section.aside;
   return (
     <section className="block" id={section.id}>
       <h2>{section.title}</h2>
-      {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
-      <SectionImage image={section.image} />
-      {section.scale ? <LufsScale marks={section.scale} /> : null}
-      <div className={wide ? "panel-list" : "cards"}>
-        {(section.items ?? []).map((item) => (
-          <div className={wide ? "panel" : "target-card"} key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{renderInlineLinks(item.body)}</p>
+      <div className={aside ? "ss-body" : undefined} data-aside={aside ? "" : undefined}>
+        <div>
+          {section.body ? <p className="block-lede">{renderInlineLinks(section.body)}</p> : null}
+          <SectionImage image={section.image} />
+          {section.scale ? <LufsScale marks={section.scale} /> : null}
+          {section.chips ? <GainChips chips={section.chips} note={section.chipsNote} /> : null}
+          <div className={wide ? "panel-list" : "cards"}>
+            {(section.items ?? []).map((item) => (
+              <div className={wide ? "panel" : "target-card"} key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{renderInlineLinks(item.body)}</p>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+        {aside ? (
+          <aside className="ss-aside" aria-label={aside.title ?? "More about this"}>
+            <AsidePanel aside={aside} />
+          </aside>
+        ) : null}
       </div>
     </section>
   );
