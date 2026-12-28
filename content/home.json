@@ -3,7 +3,7 @@
   "description": "Normalize audio online in your browser: free, no upload, no account, no watermark. The tool measures LUFS, applies the gain and shows before/after values.",
   "h1": "Audio normalization online, free and no upload",
   "lastUpdated": "2026-12-21",
-  "heroText": "Drop in one file and get it back at the loudness you want. This tool runs entirely in your browser, so nothing is uploaded and no sign-up is needed. It measures the integrated loudness of your recording, applies only the gain needed to reach the target loudness you pick, and shows the before and after numbers so you can see exactly what changed. Below you can read [how the measurement works](/loudness-normalization/), or [join two or more files](/join-audio/) and [flip polarity](/audio-invert/) with the same privacy.",
+  "heroText": "Drop in one file and get it back at the loudness you want. This tool runs entirely in your browser, so nothing is uploaded and no sign-up is needed. It measures your file's integrated loudness and shows the before and after numbers, so you can see exactly what changed. Below you can read [how the measurement works](/loudness-normalization/), or [join two or more files](/join-audio/) and [flip polarity](/audio-invert/) with the same privacy.",
   "ctas": [
     {
       "label": "Normalize a file now",
@@ -46,7 +46,16 @@
       "body": "Audio normalization is a level adjustment, not an effect. The tool measures how loud your file plays overall — its integrated loudness, expressed in LUFS — and applies one gain value to every sample, so the whole recording lands at the loudness target you chose. Nothing else changes: quiet passages stay quieter than loud ones, the dynamics, duration and spectrum are untouched, and no compression, limiting or EQ is folded in.",
       "bodyMore": [
         "That is the whole definition. If the file measures −23.1 LUFS and you target −16 LUFS, normalization adds exactly +7.1 dB everywhere and the export measures −16.0 LUFS. If instead you want the quiet and loud parts pushed closer together, that is compression — a different operation the normalizer deliberately does not perform."
-      ]
+      ],
+      "aside": {
+        "title": "Where the common targets sit",
+        "body": "The integrated loudness figure decides the gain; the scale shows where the levels visitors pick most sit.",
+        "scale": [
+          { "lufs": -23.1, "label": "Voice memo as it arrives" },
+          { "lufs": -16, "label": "Podcast target" },
+          { "lufs": -14, "label": "Music streaming" }
+        ]
+      }
     },
     {
       "id": "worked-example",
@@ -92,7 +101,16 @@
           "title": "Noise you do not want made louder",
           "body": "Gain raises the background noise together with the voice. If a far-mic recording gets too hissy at −16 LUFS, record closer to the mic or clean the noise first; the [loudness guide](/loudness-normalization/) explains why."
         }
-      ]
+      ],
+      "aside": {
+        "title": "Lower targets leave headroom",
+        "body": "A softer target needs less gain, so the true peak stays under the ceiling. Match the target to where the file plays:",
+        "scale": [
+          { "lufs": -23, "label": "Broadcast delivery" },
+          { "lufs": -16, "label": "Podcast" },
+          { "lufs": -14, "label": "Music streaming" }
+        ]
+      }
     },
     {
       "id": "how-it-works",
@@ -111,9 +129,18 @@
         },
         {
           "title": "Download the corrected file",
-          "body": "The tool applies only the gain needed, then exports a normalized MP3 or WAV. Before and after LUFS values and the gain applied are shown next to the result."
+          "body": "The export lands as an MP3 or WAV, with the before and after LUFS values and the gain applied shown next to the result."
         }
-      ]
+      ],
+      "aside": {
+        "title": "The site's other tools",
+        "body": "The same in-browser pipeline, for the jobs normalization leaves out:",
+        "links": [
+          { "label": "Join audio files into one", "href": "/join-audio/" },
+          { "label": "Flip polarity in a mix", "href": "/audio-invert/" },
+          { "label": "Normalize a video's audio track", "href": "/video-audio-normalizer/" }
+        ]
+      }
     },
     {
       "id": "real-example",
@@ -125,12 +152,20 @@
         { "label": "TRUE PEAK", "value": "−5.1 dBTP" }
       ],
       "chipsNote": "The gain applied: 19.6 dB — the same four tiles the result panel shows.",
-      "body": "Feed the tool a quiet meeting recording and the result panel answers in four numbers: BEFORE is the integrated loudness your file measures as it arrives, TARGET is the level you picked, AFTER is the same measurement taken from the exported copy, and TRUE PEAK shows how much headroom the gain left before clipping. Between them sits the gain line — the exact number of decibels applied. On a far-mic room recording the BEFORE reading lands far below the target and the gain is large; on a close-mic'd take the two numbers sit close together. The player under the numbers lets you hear the corrected file and switch back to the original, so the before/after pair is something you can listen to, not just read."
+      "body": "Feed the tool a quiet meeting recording and the result panel answers in four numbers, with the gain line between them and the player underneath. What each part means:",
+      "items": [
+        { "title": "BEFORE", "body": "The integrated loudness your file measures as it arrives." },
+        { "title": "TARGET and AFTER", "body": "TARGET is the level you picked; AFTER is the same measurement taken from the exported copy." },
+        { "title": "TRUE PEAK", "body": "How much headroom the gain left before clipping." },
+        { "title": "The gain line", "body": "The exact number of decibels applied, sitting between the tiles." },
+        { "title": "How the numbers read on real files", "body": "On a far-mic room recording the BEFORE reading lands far below the target and the gain is large; on a close-mic'd take the two numbers sit close together." },
+        { "title": "Hear the before and after", "body": "The player under the numbers lets you hear the corrected file and switch back to the original, so the before/after pair is something you can listen to, not just read." }
+      ]
     },
     {
       "id": "verify-yourself",
       "title": "Verify the numbers yourself",
-      "body": "Everything the panel reports is measured, not estimated, so you can check it without taking the page's word for it. Export the corrected MP3 or WAV, drop the download back into the same tool, and the BEFORE tile reads at your target — the file's own loudness, metered again from scratch rather than copied from the first run. That metering is the [one ITU-R BS.1770 defines](https://en.wikipedia.org/wiki/ITU-R_BS.1770), the measurement behind EBU R128 and every streaming platform's normalization. The gain line tells you exactly how many decibels were applied and the true peak figure shows the headroom left, so you can confirm the export neither clips nor drifts from the target — every number in the panel is one you can reproduce.",
+      "body": "Everything the panel reports is measured, not estimated, so you can check it without taking the page's word for it. A second pass on the exported file re-measures it from scratch rather than copying the first run — that metering is the [one ITU-R BS.1770 defines](https://en.wikipedia.org/wiki/ITU-R_BS.1770), the measurement behind EBU R128 and every streaming platform's normalization. The gain line tells you exactly how many decibels were applied and the true peak figure shows the headroom left, so you can confirm the export neither clips nor drifts from the target — every number in the panel is one you can reproduce.",
       "table": {
         "columns": ["Panel figure", "What it is", "How you check it"],
         "rows": [
@@ -159,7 +194,15 @@
           "title": "Numbers you can check",
           "body": "The result shows the integrated loudness measured before and after processing, so the change is verifiable rather than assumed."
         }
-      ]
+      ],
+      "aside": {
+        "title": "The measurement standard",
+        "body": "EBU R 128 fixes the target levels and ITU-R BS.1770 defines the metering — the same pair broadcast and streaming platforms normalize playback against.",
+        "links": [
+          { "label": "EBU R 128 (Wikipedia)", "href": "https://en.wikipedia.org/wiki/EBU_R_128" },
+          { "label": "ITU-R BS.1770 (Wikipedia)", "href": "https://en.wikipedia.org/wiki/ITU-R_BS.1770" }
+        ]
+      }
     },
     {
       "id": "limits",
@@ -178,12 +221,20 @@
           "title": "Loudness, not cleanup",
           "body": "Noise reduction, fades and trimming are out of scope. See the [loudness guide](/loudness-normalization/) for why gain alone usually solves the quiet-audio problem."
         }
-      ]
+      ],
+      "aside": {
+        "title": "Why the boundaries exist",
+        "body": "A normalizer that quietly did more would change sound you never asked to change. Gain-only is the honest scope — the rest has its own pages:",
+        "links": [
+          { "label": "The loudness guide", "href": "/loudness-normalization/" },
+          { "label": "Normalize a video's audio track", "href": "/video-audio-normalizer/" }
+        ]
+      }
     },
     {
       "id": "closing",
       "title": "Normalize a file now",
-      "body": "The tool is at the top of this page. Drop your file, pick the target loudness, and export the corrected MP3 or WAV."
+      "body": "The tool is at the top of this page: open it, drop your file in, and take the corrected copy back."
     }
   ],
   "faq": [

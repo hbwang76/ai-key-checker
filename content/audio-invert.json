@@ -21,7 +21,7 @@
       "title": "What flipping polarity does",
       "body": "Inverting audio multiplies every sample by −1. Peaks become troughs and troughs become peaks; the sound is otherwise identical on its own. The change only becomes audible when the inverted file plays together with a non-inverted copy of the same material: the two cancel out. Engineers call this a polarity flip; on mixing desks it is the Ø button.",
       "flow": ["Original waveform", "× −1 — every sample inverted", "Mirrored waveform"],
-      "flowNote": "Peaks swap with troughs; loudness, true peak level and duration are untouched."
+      "flowNote": "Peaks swap with troughs; the waveform is mirrored sample for sample."
     },
     {
       "id": "when-to-invert",
