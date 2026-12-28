@@ -452,7 +452,7 @@ export function NormalizerTool({
   return (
     <section
       className="ss-tool"
-      data-capability={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
+      data-capability={mode === "invert" ? "audio-invert" : "normalize-audio"}
       data-operation={mode === "invert" ? "tool" : "tool-spec"}
       data-state={state}
       data-error={state === "error" && errorCode ? errorCode : undefined}
@@ -572,7 +572,7 @@ export function NormalizerTool({
           <div
             className="result-part"
             id="result"
-            data-tool-output={mode === "invert" ? "audio-invert" : "loudness-normalizer"}
+            data-tool-output={mode === "invert" ? "audio-invert" : "normalize-audio"}
             data-state={state}
           >
             {state === "working" && (

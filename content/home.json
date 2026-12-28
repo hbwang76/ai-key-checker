@@ -130,7 +130,17 @@
     {
       "id": "verify-yourself",
       "title": "Verify the numbers yourself",
-      "body": "Everything the panel reports is measured, not estimated, so you can check it without taking the page's word for it. Export the corrected MP3 or WAV, drop the download back into the same tool, and the BEFORE tile reads at your target — the file's own loudness, metered again from scratch rather than copied from the first run. That metering is the [one ITU-R BS.1770 defines](https://en.wikipedia.org/wiki/ITU-R_BS.1770), the measurement behind EBU R128 and every streaming platform's normalization. The gain line tells you exactly how many decibels were applied and the true peak figure shows the headroom left, so you can confirm the export neither clips nor drifts from the target — every number in the panel is one you can reproduce."
+      "body": "Everything the panel reports is measured, not estimated, so you can check it without taking the page's word for it. Export the corrected MP3 or WAV, drop the download back into the same tool, and the BEFORE tile reads at your target — the file's own loudness, metered again from scratch rather than copied from the first run. That metering is the [one ITU-R BS.1770 defines](https://en.wikipedia.org/wiki/ITU-R_BS.1770), the measurement behind EBU R128 and every streaming platform's normalization. The gain line tells you exactly how many decibels were applied and the true peak figure shows the headroom left, so you can confirm the export neither clips nor drifts from the target — every number in the panel is one you can reproduce.",
+      "table": {
+        "columns": ["Panel figure", "What it is", "How you check it"],
+        "rows": [
+          { "cells": ["BEFORE", "The file's integrated loudness in LUFS, metered as it arrives", "Drop the export back in — the tile re-measures it from scratch, it is not copied"] },
+          { "cells": ["TARGET", "The loudness level you picked", "The value in the target field: −14, −16 or −23 LUFS, or your custom number"] },
+          { "cells": ["AFTER", "The exported copy's integrated loudness", "Re-measured from the export; BEFORE + GAIN = AFTER, to a tenth of a dB"] },
+          { "cells": ["TRUE PEAK", "The headroom the gain left before clipping", "Confirms the export neither clips nor drifts from the target"] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "method",

@@ -56,6 +56,9 @@ export function SiteHeader({
   const pathname = usePathname();
   const current = stripSlash(pathname ?? currentPath ?? route?.path ?? "");
   const nav = [...navOf(config), ...guidesOf(config)];
+  // The design's navigation model: the header carries the first four working
+  // destinations inline; every other page stays one press away in the menu.
+  const inlineNav = nav.slice(0, 4);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
@@ -68,7 +71,7 @@ export function SiteHeader({
           <span className="brand-name">{brandName(config)}</span>
         </a>
         <nav className="chrome-nav" aria-label={ui.navLabel}>
-          {nav.map((item) => (
+          {inlineNav.map((item) => (
             <NavLink key={item.href} item={item} current={current} />
           ))}
         </nav>
