@@ -172,13 +172,32 @@ export function TableSection({ section }: { section: PageSection }) {
 }
 
 export function ProseSection({ section }: { section: PageSection }) {
-  return (
-    <section className="block" id={section.id}>
-      <h2>{section.title}</h2>
+  const aside = section.aside;
+  const content = (
+    <>
       {section.body ? renderParagraphs(section.body, section.bodyMore, "block-lede") : null}
       <SectionImage image={section.image} />
       <FlowDiagram nodes={section.flow} note={section.flowNote} />
       {section.chips ? <GainChips chips={section.chips} note={section.chipsNote} /> : null}
+    </>
+  );
+  if (!aside) {
+    return (
+      <section className="block" id={section.id}>
+        <h2>{section.title}</h2>
+        {content}
+      </section>
+    );
+  }
+  return (
+    <section className="block" id={section.id}>
+      <h2>{section.title}</h2>
+      <div className="ss-body" data-aside="">
+        <div>{content}</div>
+        <aside className="ss-aside" aria-label={aside.title ?? "More about this"}>
+          <AsidePanel aside={aside} />
+        </aside>
+      </div>
     </section>
   );
 }
