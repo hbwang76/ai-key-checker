@@ -473,7 +473,7 @@ export function NormalizerTool({
               type="file"
               id="source"
               name="source"
-              data-tool-input="source"
+              data-tool-input="file"
               accept={acceptList}
               onChange={(e) => pickFile(e.target.files?.[0])}
               aria-label={dropAriaText}
