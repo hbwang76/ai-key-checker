@@ -27,9 +27,9 @@ a.quiet-action{color:var(--accent);text-decoration:underline}
 .ss-drop .choose:active{background:rgba(233,162,59,.32);transform:scale(.98)}
 .ss-drop .choose:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
  
-.ss-field select,.ss-field input{background:var(--panel-raised);color:var(--panel-text);border:1.5px solid var(--panel-line);border-radius:var(--radius);min-height:46px;padding:10px 14px;width:100%;max-width:100%;transition:background .15s,border-color .15s}
-.ss-field select:hover,.ss-field input:hover{background:var(--panel-hover);border-color:var(--panel-dim)}
-.ss-field select:active,.ss-field input:active{background:var(--panel-pressed)}
+.ss-field select,.ss-field input{background:#64767C;color:#FFFFFF;border:1.5px solid var(--panel-line);border-radius:var(--radius);min-height:46px;padding:10px 14px;width:100%;max-width:100%;transition:background .15s,border-color .15s}
+.ss-field select:hover,.ss-field input:hover{border-color:var(--panel-dim)}
+.ss-field select:active,.ss-field input:active{background:#62747B}
 .ss-select-wrap{position:relative}
 .ss-select-wrap::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--panel-dim);border-bottom:2px solid var(--panel-dim);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .ss-select-wrap select{appearance:none;padding-right:40px}

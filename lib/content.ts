@@ -72,6 +72,17 @@ export type PageSection = {
   chips?: { label: string; value: string }[];
   chipsNote?: string;
   bodyMore?: string[];
+  // An aside panel for the section's right column (frame.css ss-body[data-aside]
+  // places it): a key-numbers figure, a pipeline strip or the site's tool index,
+  // so the section's prose never stands in a half-empty row on desktop.
+  aside?: {
+    title?: string;
+    body?: string;
+    links?: { label: string; href: string }[];
+    flow?: string[];
+    flowNote?: string;
+    scale?: { lufs: number; label: string }[];
+  };
 };
 
 export type PageContent = {
@@ -202,6 +213,16 @@ export function sanitizePageContent(page: PageContent): PageContent {
       chips: section.chips?.map((chip) => ({ label: sanitizeProse(chip.label), value: sanitizeProse(chip.value) })),
       chipsNote: section.chipsNote ? sanitizeProse(section.chipsNote) : section.chipsNote,
       bodyMore: section.bodyMore?.map((text) => sanitizeProse(text)),
+      aside: section.aside
+        ? {
+            ...section.aside,
+            title: section.aside.title ? sanitizeHeading(section.aside.title) : section.aside.title,
+            body: section.aside.body ? sanitizeProse(section.aside.body) : section.aside.body,
+            links: section.aside.links?.map((link) => ({ label: sanitizeProse(link.label), href: link.href })),
+            flow: section.aside.flow?.map((node) => sanitizeProse(node)),
+            flowNote: section.aside.flowNote ? sanitizeProse(section.aside.flowNote) : section.aside.flowNote,
+          }
+        : section.aside,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };

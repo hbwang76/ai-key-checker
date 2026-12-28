@@ -45,7 +45,7 @@ const primary = {
   videoDropHint: "MP4, MOV, WebM or audio files — the sound track is decoded on your device, never uploaded",
   videoDropAria: "Video audio normalizer: drop a video, pick a loudness target and export",
   // home hero hint, one line under the h1 pointing at the tool
-  homeToolHint: "Normalize a file right at the top of this page: choose it, pick a −14/−16/−23 LUFS target, process locally and export WAV or MP3 — the before/after LUFS and the applied gain are shown.",
+  homeToolHint: "Choose a file, pick −14/−16/−23 LUFS, and export — everything runs in your browser.",
   targetLabel: "Target loudness",
   customLabel: "Custom target (LUFS)",
   customPlaceholder: "e.g. −16",

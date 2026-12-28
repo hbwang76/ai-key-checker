@@ -1,5 +1,5 @@
 {
-  "title": "Voice Normalizer Online — Normalize Voice to −16 LUFS",
+  "title": "Voice Normalization Online — Normalize Voice to −16 LUFS",
   "description": "Normalize voice recordings online to −16 LUFS in your browser: podcasts, voiceover and meeting audio, no upload, gain only, with before/after LUFS you can check.",
   "h1": "Voice Normalizer Online: Normalize Voice Recordings to −16 LUFS",
   "heroText": "Drop a podcast episode, voiceover take or meeting recording into the normalizer below — the voice preset is already applied, everything runs in your browser, and nothing uploads.",
@@ -13,7 +13,7 @@
     {
       "id": "normalize-now",
       "title": "Normalize voice now",
-      "body": "The tool at the top of this page is the site's normalizer, exactly as it works on the homepage — with the target pre-set for voice. You do not choose a number: the voice preset is loaded, you add your file, and the correction happens locally. It is aimed at the recordings people actually publish: podcast episodes, voiceover takes and meeting recordings. Music files and video tracks are a different job with different targets, handled by the full normalizer instead."
+      "body": "The tool at the top of this page is the site's normalizer, exactly as it works on the homepage — with the target pre-set for voice. You do not choose a number: the voice preset is loaded, you add your file, and the correction happens locally. It is aimed at the recordings people actually publish: podcast episodes, voiceover takes and meeting recordings. Music files and video tracks are a different job with different targets, handled by the full normalizer instead. Voice normalization online works the same measured way everywhere — integrated loudness in, one gain figure out — so the only difference on this page is that the spoken-word target is chosen for you before you arrive."
     },
     {
       "id": "how-to-use",
@@ -37,7 +37,7 @@
     {
       "id": "why-16-lufs",
       "title": "Why voice uses −16 LUFS",
-      "body": "Spoken word has its own loudness conventions, separate from music. Podcast platforms sit around −16 LUFS for their feeds, so an episode that measures near that level arrives at the listener as intended, without the platform having to turn it up or pull it down on playback. Voiceover and meeting material published alongside podcasts sounds most consistent when it meets the same target, which is why this page fixes it rather than asking you to pick. The full list of targets — music, video, platform by platform — lives on the [loudness normalization](/loudness-normalization/) page instead of being repeated here."
+      "body": "Spoken word has its own loudness conventions, separate from music. Podcast platforms sit around −16 LUFS for their feeds, so an episode that measures near that level arrives at the listener as intended, without the platform having to turn it up or pull it down on playback. Voiceover and meeting material published alongside podcasts sounds most consistent when it meets the same target, which is why this page fixes it rather than asking you to pick. The full list of targets — music, video, platform by platform — lives on the [loudness normalization](/loudness-normalization/) page instead of being repeated here. Doing voice normalization online without a preset means knowing those numbers first; this page exists so you do not have to."
     },
     {
       "id": "real-example",
@@ -47,7 +47,7 @@
     {
       "id": "gain-only",
       "title": "Gain only — your voice is not altered",
-      "body": "Normalization applies one gain figure to every sample equally. That is the entire operation. There is no compression, no EQ, no de-essing, no pitch or timing work — your voice keeps its tone and its dynamics, and the recording is simply louder overall (or quieter, if it measured above the target to begin with). If you can hear a difference beyond level, something else touched the file, because this tool cannot cause one."
+      "body": "Normalization applies one gain figure to every sample equally. That is the entire operation. There is no compression, no EQ, no de-essing, no pitch or timing work — your voice keeps its tone and its dynamics, and the recording is simply louder overall (or quieter, if it measured above the target to begin with). If you can hear a difference beyond level, something else touched the file, because this tool cannot cause one. That is the boundary any honest voice normalization online tool observes: level is the one thing gain can fix, and claiming more would be compression wearing the wrong label."
     },
     {
       "id": "noise-floor-warning",

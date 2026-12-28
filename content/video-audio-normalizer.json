@@ -21,7 +21,16 @@
     {
       "id": "choose-target",
       "title": "Choose the target loudness: −14, −16, −23 LUFS or a custom value",
-      "body": "The tool offers the three targets most platforms settle on: −14 LUFS for streaming video, −16 LUFS for spoken-word and podcast-style uploads, −23 LUFS for broadcast-flavoured masters. A custom field covers anything else — an editor who wants a clip to sit at −18 LUFS inside a longer timeline simply types −18. How these numbers relate and when each fits is laid out on the [loudness normalization guide](/loudness-normalization/); the measurement behind all of them is the same one this tool applies to your video's track."
+      "body": "The tool offers the three targets most platforms settle on: −14 LUFS for streaming video, −16 LUFS for spoken-word and podcast-style uploads, −23 LUFS for broadcast-flavoured masters. A custom field covers anything else — an editor who wants a clip to sit at −18 LUFS inside a longer timeline simply types −18. How these numbers relate and when each fits is laid out on the [loudness normalization guide](/loudness-normalization/); the measurement behind all of them is the same one this tool applies to your video's track.",
+      "table": {
+        "columns": ["Target", "Where the file plays", "Why this level"],
+        "rows": [
+          { "cells": ["−14 LUFS", "Streaming video platforms", "The level video platforms normalize playback to"] },
+          { "cells": ["−16 LUFS", "Spoken-word and podcast-style uploads", "The level most podcast platforms aim at"] },
+          { "cells": ["−23 LUFS", "Broadcast-flavoured masters", "The EBU R128 broadcast target for television and radio"] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "three-steps",
@@ -89,6 +98,11 @@
       "id": "related-pages",
       "title": "Related pages: MP3 normalization · loudness guide · voice normalization",
       "body": "Where the same engine and the same measurement are explained for other jobs: the [MP3 normalizer](/mp3-normalizer/) presets the tool for audio-only MP3 files, the [loudness normalization guide](/loudness-normalization/) explains LUFS and how to choose a target, and the [voice normalizer](/voice-normalizer/) presets it for spoken-word recordings at −16 LUFS."
+    },
+    {
+      "id": "closing",
+      "title": "Normalize your video's sound track now",
+      "body": "The tool is at the top of this page. Drop the video in, pick the target loudness, and export the corrected track — the panel shows the before/after LUFS and the gain so you can check it."
     }
   ],
   "faq": [
