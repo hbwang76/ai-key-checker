@@ -607,7 +607,7 @@ textarea:focus-visible {
 
 .lufs-track {
   position: relative;
-  height: 72px;
+  height: 104px;
   background: var(--panel);
   border-radius: 999px;
 }

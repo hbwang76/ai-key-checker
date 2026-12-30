@@ -142,7 +142,7 @@
   "faq": [
     {
       "question": "Which video formats does the normalizer read?",
-      "answer": "The tool reads the sound track from MP4, MOV, M4V and WebM containers, and takes plain MP3, WAV, FLAC, OGG, M4A and AAC files as well. The picture stream is never altered — only the track is decoded, measured and corrected."
+      "answer": "The Supported formats section above lists every container and audio file the tool reads, and that list is the same whether the input is a video or a plain audio file — nothing is accepted for a video that is not accepted on its own. The picture stream is never altered; only the sound track is decoded, measured and corrected."
     },
     {
       "question": "The volume is still uneven after normalizing — what now?",
