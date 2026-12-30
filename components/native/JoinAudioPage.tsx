@@ -29,7 +29,7 @@ export default function JoinAudioPage({ route, content, config }: NativeRoutePro
   });
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <script type="application/ld+json">{jsonLd}</script>
       <SiteHeader config={config} route={route} />
       <main id="main" className="site-main">
         <div className="page-blocks">
