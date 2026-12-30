@@ -12,6 +12,7 @@ import CookiesPage from "./CookiesPage";
 import JoinAudioPage from "./JoinAudioPage";
 import LoudnessPage from "./LoudnessPage";
 import Mp3NormalizerPage from "./Mp3NormalizerPage";
+import NormalizeAudioPage from "./NormalizeAudioPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import VideoNormalizerPage from "./VideoNormalizerPage";
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/join-audio/": JoinAudioPage,
   "/loudness-normalization/": LoudnessPage,
   "/mp3-normalizer/": Mp3NormalizerPage,
+  "/normalize-audio/": NormalizeAudioPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/voice-normalizer/": VoiceNormalizerPage,

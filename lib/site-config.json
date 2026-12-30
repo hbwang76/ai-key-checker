@@ -300,6 +300,17 @@
       "navLabel": "Video audio normalizer",
       "lastModified": "2026-12-22",
       "canonical": "/video-audio-normalizer/"
+    },
+    {
+      "path": "/normalize-audio/",
+      "contentKey": "normalize-audio",
+      "role": "guide",
+      "title": "Normalize Audio Online — Measure LUFS and Apply Gain",
+      "description": "Normalize audio in your browser: the tool measures LUFS locally, applies gain to a −14, −16 or −23 LUFS target and downloads the file. No upload, no account.",
+      "index": true,
+      "navLabel": "Normalize audio",
+      "lastModified": "2026-12-29",
+      "canonical": "/normalize-audio/"
     }
   ],
   "nav": [
@@ -335,6 +346,10 @@
         {
           "label": "Video audio normalizer",
           "href": "/video-audio-normalizer/"
+        },
+        {
+          "label": "Normalize audio",
+          "href": "/normalize-audio/"
         }
       ]
     }
@@ -1299,6 +1314,10 @@
         {
           "label": "Loudness Guide",
           "href": "/loudness-normalization/"
+        },
+        {
+          "label": "Normalize audio",
+          "href": "/normalize-audio/"
         }
       ]
     },
