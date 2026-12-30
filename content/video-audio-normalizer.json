@@ -23,11 +23,33 @@
       "title": "Choose the target loudness: −14, −16, −23 LUFS or a custom value",
       "body": "The tool offers the three targets most platforms settle on: −14 LUFS for streaming video, −16 LUFS for spoken-word and podcast-style uploads, −23 LUFS for broadcast-flavoured masters. A custom field covers anything else — an editor who wants a clip to sit at −18 LUFS inside a longer timeline simply types −18. How these numbers relate and when each fits is laid out on the [loudness normalization guide](/loudness-normalization/); the measurement behind all of them is the same one this tool applies to your video's track.",
       "table": {
-        "columns": ["Target", "Where the file plays", "Why this level"],
+        "columns": [
+          "Target",
+          "Where the file plays",
+          "Why this level"
+        ],
         "rows": [
-          { "cells": ["−14 LUFS", "Streaming video platforms", "The level video platforms normalize playback to"] },
-          { "cells": ["−16 LUFS", "Spoken-word and podcast-style uploads", "The level most podcast platforms aim at"] },
-          { "cells": ["−23 LUFS", "Broadcast-flavoured masters", "The EBU R128 broadcast target for television and radio"] }
+          {
+            "cells": [
+              "−14 LUFS",
+              "Streaming video platforms",
+              "The level video platforms normalize playback to"
+            ]
+          },
+          {
+            "cells": [
+              "−16 LUFS",
+              "Spoken-word and podcast-style uploads",
+              "The level most podcast platforms aim at"
+            ]
+          },
+          {
+            "cells": [
+              "−23 LUFS",
+              "Broadcast-flavoured masters",
+              "The EBU R128 broadcast target for television and radio"
+            ]
+          }
         ],
         "lastCheckedAt": "2026-12-21"
       }
@@ -64,10 +86,22 @@
       "title": "Result panel: before and after LUFS, with the gain, there to check",
       "body": "After processing, the panel reports what happened in numbers rather than asking you to trust the export. For the interview track in the example below the readout is:",
       "chips": [
-        { "label": "BEFORE", "value": "−21.3 LUFS" },
-        { "label": "TARGET", "value": "−16.0 LUFS" },
-        { "label": "GAIN", "value": "+5.3 dB" },
-        { "label": "AFTER", "value": "−16.0 LUFS" }
+        {
+          "label": "BEFORE",
+          "value": "−21.3 LUFS"
+        },
+        {
+          "label": "TARGET",
+          "value": "−16.0 LUFS"
+        },
+        {
+          "label": "GAIN",
+          "value": "+5.3 dB"
+        },
+        {
+          "label": "AFTER",
+          "value": "−16.0 LUFS"
+        }
       ],
       "chipsNote": "The gain line is the whole change: every sample of the track was lifted by the same 5.3 dB, and the AFTER figure is the track's own loudness metered again after the export, not a copied value. Export it, drop the file back in, and the BEFORE tile re-measures it at the target.",
       "bodyMore": [
@@ -97,7 +131,7 @@
     {
       "id": "related-pages",
       "title": "Related pages: MP3 normalization · loudness guide · voice normalization",
-      "body": "Where the same engine and the same measurement are explained for other jobs: the [MP3 normalizer](/mp3-normalizer/) presets the tool for audio-only MP3 files, the [loudness normalization guide](/loudness-normalization/) explains LUFS and how to choose a target, and the [voice normalizer](/voice-normalizer/) presets it for spoken-word recordings at −16 LUFS."
+      "body": "Where the same engine and the same measurement are explained for other jobs: the [MP3 normalizer](/mp3-normalizer/) presets the tool for audio-only MP3 files, the [loudness normalization guide](/loudness-normalization/) explains LUFS and how to choose a target, and the [voice normalizer](/voice-normalizer/) presets it for spoken-word recordings at −16 LUFS. The [audio normalization walk-through](/normalize-audio/) is the step-by-step how-to for the whole job — measure the loudness, apply the gain, export — whatever file you start from."
     },
     {
       "id": "closing",
@@ -108,7 +142,7 @@
   "faq": [
     {
       "question": "Which video formats does the normalizer read?",
-      "answer": "The tool reads the sound track from MP4, MOV, M4V and WebM containers, and takes plain MP3, WAV, FLAC, OGG, M4A and AAC files as well. The picture stream is never altered — only the track is decoded, measured and corrected."
+      "answer": "The Supported formats section above lists every container and audio file the tool reads, and that list is the same whether the input is a video or a plain audio file — nothing is accepted for a video that is not accepted on its own. The picture stream is never altered; only the sound track is decoded, measured and corrected."
     },
     {
       "question": "The volume is still uneven after normalizing — what now?",

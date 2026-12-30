@@ -113,7 +113,7 @@
     {
       "id": "choosing-a-target",
       "title": "Choosing a target",
-      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs. If the file is an MP3 that only needs bringing to one of these targets, the [MP3 normalizer](/mp3-normalizer/) applies the preset in the browser with no upload. For spoken-word recordings headed for podcast platforms, the [voice normalizer](/voice-normalizer/) opens with the −16 LUFS podcast preset already selected.",
+      "body": "One decision, three inputs: where the file plays, what it is, and how much headroom it needs. If the file is an MP3 that only needs bringing to one of these targets, the [MP3 normalizer](/mp3-normalizer/) applies the preset in the browser with no upload. For spoken-word recordings headed for podcast platforms, the [voice normalizer](/voice-normalizer/) opens with the −16 LUFS podcast preset already selected. Both are entry points into the same [audio normalization online](/) tool on the home page, which takes any file to whichever target you settle on here.",
       "steps": [
         {
           "title": "Start with the destination",
@@ -132,6 +132,121 @@
           "body": "When the target is chosen, [normalize audio on the home page](/) — it measures, applies the gain and exports an MP3 or WAV without uploading anything. For multi-file work, see [joining files](/join-audio/) and [polarity inversion](/audio-invert/)."
         }
       ]
+    },
+    {
+      "id": "premiere-loudness-not-peak",
+      "title": "Why Premiere Pro normalizes to loudness, not peak",
+      "body": "If you want to normalize audio in Premiere Pro so it plays back at a consistent volume, use loudness normalization — the Essential Sound panel's Auto-Match — rather than the clip's Normalize Max Peak command. Peak normalization only moves the highest sample to a value you choose; two clips that peak at −3 dB can still differ by 10 dB or more in how loud they actually sound. Premiere loudness normalization instead measures the whole clip in LUFS and applies one gain value, which is the measurement streaming apps, podcast players and broadcast playout compare against.",
+      "bodyMore": [
+        "Premiere's peak command answers a different question: “how loud is the loudest instant?” That matters for avoiding clipping, but it says nothing about perceived level. A heavily compressed voice-over that peaks at −3 dB sounds much louder than a dynamic interview recording peaking at the same value, so peak-matched clips still jump up and down against each other on the timeline.",
+        "The LUFS measure also gates out silence and weighs frequencies roughly the way hearing does, so the number it reports tracks what a listener hears — which is why a search for how to normalize audio in Premiere Pro ends at the Essential Sound panel and not at the Audio Gain dialog. If the file you need is already finished and only has to sit at a target, the [browser normalizer](/normalize-audio/) applies the same LUFS gain without an upload."
+      ],
+      "aside": {
+        "title": "Peak vs loudness, in one line",
+        "body": "Peak says how loud the loudest instant is; LUFS says how loud the whole clip sounds. Platforms normalize playback by LUFS, so clip-to-clip consistency comes from loudness, never from peaks.",
+        "flow": ["Measure integrated LUFS", "Apply one gain value", "Check true peak against −1 dBTP"]
+      }
+    },
+    {
+      "id": "premiere-essential-sound",
+      "title": "Step by step: set the loudness target in the Essential Sound panel",
+      "body": "The Essential Sound panel is where Premiere loudness normalization lives. It measures the tagged clip's integrated LUFS and applies the gain needed to reach the target level — the same measure-and-apply-gain loop the site's browser tool runs, inside Premiere's own workflow.",
+      "flow": ["Tag the clip as Dialogue", "Set the target level", "Click Auto-Match", "Verify with Loudness Radar"],
+      "steps": [
+        {
+          "title": "Open the panel and tag the audio",
+          "body": "Select the clip or the clips on the audio track, open Window > Essential Sound, and click Dialogue under Assign. The tag tells Premiere which loudness controls to show for spoken material."
+        },
+        {
+          "title": "Set the target loudness level",
+          "body": "In the Loudness section, set Target Loudness Level to the destination's number — −16 LUFS for a podcast, −14 for short-form video, −23 for broadcast. The panel's default of −23 LUFS follows the broadcast standard, not the podcast platforms, so set it deliberately rather than accepting it."
+        },
+        {
+          "title": "Click Auto-Match",
+          "body": "Auto-Match measures the integrated loudness of every tagged clip and applies a single gain value per clip to reach the target. It is gain only: dynamics, fades and EQ stay untouched. If a clip was recorded very low, watch the peak meters — a large gain can push true peaks over the ceiling."
+        },
+        {
+          "title": "Listen and verify",
+          "body": "Play the sequence and check the clip meters by ear and by eye. For a measurement you can put next to the platform's own report, run Loudness Radar over the master track — the next section shows exactly how."
+        }
+      ],
+      "aside": {
+        "title": "Worked example: a −22 LUFS podcast clip to −16 LUFS",
+        "body": "An interview clip measures −22 LUFS integrated with peaks at −7.2 dBTP. Target −16 LUFS needs +6 dB of gain, applied to the whole clip, so the dynamics stay exactly as recorded. The gain carries the peaks to −1.2 dBTP — still under the −1 dBTP ceiling, so no limiter is needed. Verify: run Loudness Radar on the master track and read Integrated −16.0 LUFS, True Peak −1.2 dBTP.",
+        "scale": [
+          { "lufs": -22, "label": "Before" },
+          { "lufs": -16, "label": "After" }
+        ]
+      }
+    },
+    {
+      "id": "premiere-loudness-radar",
+      "title": "Measure the whole file's LUFS with Loudness Radar",
+      "body": "The meters in the clip header show sample peaks, not loudness. To get the number the platforms measure, use the Loudness Radar meter: it plays through the audio and reports integrated LUFS, momentary and short-term loudness, loudness range (LRA) and true peak for the whole pass.",
+      "bodyMore": [
+        "Apply it from the Effects panel under Special > Loudness Radar meter, on the master track in the Audio Track Mixer — or on the individual clip if you only want that clip's number. Press play and let the whole sequence run; the radar traces a disc around the target line and the Integrated readout settles on one number. That number is what a podcast host's −16 LUFS check or a broadcast QC report compares against.",
+        "Read the Premiere Pro audio loudness report in order: Integrated for the target, True Peak for the ceiling, LRA for how much dynamic room the material has left. A trace that sits well below the target line means gain is still missing; one that crosses −1 dBTP at the outer ring means a limiter or a lower gain before export."
+      ],
+      "aside": {
+        "title": "Where the numbers come from",
+        "flow": ["Effects > Special > Loudness Radar", "On the master track, play the whole sequence", "Read Integrated and True Peak"],
+        "links": [
+          { "label": "Measure a finished file in the browser", "href": "/normalize-audio/" }
+        ]
+      }
+    },
+    {
+      "id": "premiere-target-choice",
+      "title": "Choosing the target: −14 for short-form video, −16 for podcasts, −23 for broadcast",
+      "body": "In Premiere, the target is the number you type into Essential Sound's Target Loudness Level, so choose it before you touch Auto-Match. Pick by destination, not by taste:",
+      "scale": [
+        { "lufs": -23, "label": "Broadcast" },
+        { "lufs": -16, "label": "Podcast" },
+        { "lufs": -14, "label": "Short video" }
+      ],
+      "items": [
+        {
+          "title": "−14 LUFS — short-form video and music streaming",
+          "body": "YouTube, Spotify and most social players normalize playback toward about −14 LUFS, so video audio headed for those feeds carries the highest level of the three. Keep true peak at −1 dBTP or lower and expect the platform's own playback normalization to sit on top of yours."
+        },
+        {
+          "title": "−16 LUFS — podcasts and spoken word",
+          "body": "Podcast hosting and apps converge on −16 LUFS for stereo programs (−19 LUFS for mono). Set it in Essential Sound, then confirm with one Loudness Radar pass so episode two matches episode one without listening back to back."
+        },
+        {
+          "title": "−23 LUFS — broadcast (EBU R128)",
+          "body": "TV and broadcast delivery mixes at −23 LUFS within a ±0.5 LU tolerance and a −1 dBTP ceiling. It is also Essential Sound's default target, which is easy to accept by accident — correct for broadcast work, too quiet for a podcast feed."
+        }
+      ]
+    },
+    {
+      "id": "premiere-true-peak",
+      "title": "The true-peak check before you export",
+      "body": "Loudness gain raises peaks by exactly the amount you applied, so the last check before export is a true-peak check, not a loudness one. A clip can sit at −16 LUFS and still overshoot 0 dBTP after decoding on a player and clip audibly — which is why every loudness target travels with a true-peak ceiling, almost always −1 dBTP.",
+      "bodyMore": [
+        "In Premiere, read the true-peak value on Loudness Radar after the Auto-Match gain. If it sits above −1 dBTP, add the Hard Limiter effect (Effects > Audio Effects > Dynamics) to the master track with its ceiling at −1.0 dBTP and run the radar pass again. The limiter only touches what crosses the ceiling, so the integrated LUFS barely moves.",
+        "There is no loudness setting in the Export dialog: Premiere applies loudness and peak control on the timeline, and the export carries them through. So verify the delivered file itself — drop the exported MP3 or WAV into the [browser normalizer](/normalize-audio/) and read its before/after LUFS and true-peak numbers. When the file already sits on target, the tool reports a gain of 0 dB, and you know the export passed."
+      ],
+      "aside": {
+        "title": "Export checklist",
+        "flow": ["Integrated at the target", "True peak ≤ −1 dBTP", "Hard Limiter ceiling −1.0 dBTP", "Re-measure the exported file"]
+      }
+    },
+    {
+      "id": "premiere-browser-alternative",
+      "title": "Don't want to open Premiere? Normalize in the browser in one step",
+      "body": "When the job is not editing but matching — a finished recording that has to sit at −16 LUFS or −14 LUFS — the Essential Sound panel is more setup than the task needs. The site's in-browser tool does the same loudness normalization in one step: it measures integrated LUFS, applies the single gain that brings the file to the target you pick, keeps true peak under −1 dBTP, and exports an MP3 or WAV — with the file never leaving your browser.",
+      "bodyMore": [
+        "It is the same measure-and-gain loop as Auto-Match, without a project: drop the file on [the step-by-step normalizer](/normalize-audio/) or [normalize audio on the home page](/), choose the target, and the result panel reports the before/after LUFS, the gain applied and the true peak — the same three numbers Loudness Radar gives you."
+      ],
+      "aside": {
+        "title": "The site's normalizers",
+        "links": [
+          { "label": "How to normalize audio — step by step", "href": "/normalize-audio/" },
+          { "label": "MP3 normalizer", "href": "/mp3-normalizer/" },
+          { "label": "Voice normalizer (−16 preset)", "href": "/voice-normalizer/" }
+        ]
+      }
     }
   ],
   "faq": [
@@ -149,7 +264,7 @@
     },
     {
       "question": "Can loudness normalization fix a recording that is too quiet?",
-      "answer": "It brings the average level up to the target, which solves playback consistency. If the recording sits far below the target, the required gain may run into the true-peak ceiling, so some of the quiet passages stay quiet. The before/after LUFS numbers show how large the correction was."
+      "answer": "It brings the average level up to the target, which solves playback consistency. If the recording sits far below the target, the required gain may run into the true-peak ceiling, so some of the quiet passages stay quiet. The before/after LUFS numbers show how large the correction was. For a step-by-step walk-through that ends in a normalized file you can download, see [How to normalize audio](/normalize-audio/)."
     },
     {
       "question": "What true-peak ceiling should I use?",
@@ -158,6 +273,22 @@
     {
       "question": "Does normalizing an MP3 degrade its quality?",
       "answer": "The tool decodes the file, applies the gain and re-encodes once, so there is a single additional MP3 generation. Exporting WAV avoids re-encoding loss if you plan further edits. The gain itself does not change the sound."
+    },
+    {
+      "question": "Does Premiere Pro have a loudness normalization feature?",
+      "answer": "Yes — the Essential Sound panel's Loudness section. Tag the clip as Dialogue, set Target Loudness Level, and Auto-Match applies gain-only loudness normalization to that LUFS target. Verify the result with the Loudness Radar meter, which reports integrated LUFS and true peak for a whole sequence."
+    },
+    {
+      "question": "What is the difference between Normalize Max Peak and loudness normalization in Premiere?",
+      "answer": "Normalize Max Peak (right-click > Audio Gain) moves the highest sample to a value you set — peak control, useful for headroom, but useless for consistency because it ignores perceived loudness. Loudness normalization (Essential Sound > Auto-Match) moves integrated LUFS to the target, which is what players and platforms match on. Use the peak command for headroom and Auto-Match for level."
+    },
+    {
+      "question": "How do I check LUFS in Premiere Pro?",
+      "answer": "Apply the Loudness Radar meter (Effects > Special > Loudness Radar meter) to the master track, play the whole sequence, and read the Integrated value. The same pass also reports momentary and short-term loudness, loudness range and true peak, so it answers both the LUFS target and the −1 dBTP ceiling in one run."
+    },
+    {
+      "question": "Can Premiere export audio already normalized to −14 or −16 LUFS?",
+      "answer": "There is no loudness option in the Export dialog — the export carries whatever the timeline measures. Reach the target with Essential Sound's Auto-Match before exporting, keep true peak at or under −1 dBTP, and verify the finished file afterwards: the browser tool reports a gain of 0 dB when a file already sits on target."
     }
   ],
   "schema": {

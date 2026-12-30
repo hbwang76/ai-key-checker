@@ -80,7 +80,7 @@
     },
     {
       "question": "Which target loudness should I pick?",
-      "answer": "−16 LUFS for podcasts, −14 LUFS for streaming platforms, or a custom number if you have a specific requirement. The [loudness normalization guide](/loudness-normalization/) explains what the targets mean and how to choose."
+      "answer": "−16 LUFS for podcasts, −14 LUFS for streaming platforms, or a custom number if you have a specific requirement. The [loudness normalization guide](/loudness-normalization/) explains what the targets mean and how to choose. The walk-through [How to normalize audio](/normalize-audio/) takes the same choice through to a finished, downloaded file."
     }
   ]
 }

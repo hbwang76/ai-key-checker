@@ -109,6 +109,13 @@
           { "lufs": -23, "label": "Broadcast delivery" },
           { "lufs": -16, "label": "Podcast" },
           { "lufs": -14, "label": "Music streaming" }
+        ],
+        "links": [
+          { "label": "Choosing the target: −14, −16 or −23 LUFS", "href": "/loudness-normalization/" },
+          { "label": "Normalize a voice recording", "href": "/voice-normalizer/" },
+          { "label": "Normalize the audio inside a video", "href": "/video-audio-normalizer/" },
+          { "label": "Normalize an MP3 in the browser", "href": "/mp3-normalizer/" },
+          { "label": "Join two takes into one file", "href": "/join-audio/" }
         ]
       }
     },

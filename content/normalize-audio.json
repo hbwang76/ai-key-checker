@@ -1,0 +1,126 @@
+{
+  "title": "Normalize Audio Online — Measure LUFS and Apply Gain",
+  "description": "Normalize audio in your browser: the tool measures LUFS locally, applies gain to a −14 or −16 LUFS target and downloads the file. No upload, no account.",
+  "h1": "How to Normalize Audio: Measure Loudness and Apply Gain in Your Browser",
+  "heroText": "Normalizing audio means measuring a file's integrated loudness in LUFS and applying one gain value so the whole file lands on a target loudness, such as −14 LUFS for streaming or −16 LUFS for podcast delivery. It moves everything together — unlike boosting the volume on one quiet section — and the dynamics inside the file stay exactly as they were. The how-it-works background lives on [loudness normalization](/loudness-normalization/); this page is the practical walk-through. When you are ready to try, [open the tool](/) and follow the steps below.",
+  "ctas": [
+    {
+      "label": "Normalize a file now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How loudness measurement works",
+      "href": "/loudness-normalization/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Normalize a file, step by step",
+      "body": "The whole job takes four moves in the [tool on the home page](/). Nothing is installed and nothing is signed up for.",
+      "items": [
+        {
+          "title": "1. Open the tool and drop in your file",
+          "body": "Open the homepage and drag one audio or video file onto the drop area. Video files work too — the tool reads their audio track, so for a clip headed straight to a video platform the [video audio normalizer](/video-audio-normalizer/) scenario is the same flow."
+        },
+        {
+          "title": "2. Read the measured loudness",
+          "body": "Your browser measures the file's integrated loudness locally and shows the number in LUFS before anything else happens. This measurement is the honest answer to \"how loud is this file actually?\" — many files that sound fine turn out to sit several decibels below the target they are headed for."
+        },
+        {
+          "title": "3. Pick a target preset",
+          "body": "The tool offers presets: −14 LUFS for streaming and −16 LUFS for podcast delivery. Which one fits depends on where the file is going; the FAQ below has the short version, and the [loudness normalization guide](/loudness-normalization/) has the full platform picture."
+        },
+        {
+          "title": "4. Apply the gain and download",
+          "body": "The tool computes the single gain value that moves your file from its measured loudness to the target, applies it, and you download the normalized file. The before and after LUFS numbers stay on screen, so you can check that the gain did exactly what it promised."
+        }
+      ]
+    },
+    {
+      "id": "what-is-an-audio-normalizer",
+      "title": "What an audio normalizer does (and does not)",
+      "body": "An audio normalizer is a tool that answers one question about your file — how loud is it, really? — and then moves the whole file to where you want it. First it measures the file's integrated loudness, the LUFS number the [loudness normalization](/loudness-normalization/) guide explains in depth. Then it computes a single gain value and applies that one gain to the entire file, so the quiet moments and the loud moments shift by exactly the same amount. That two-move job — measure loudness, apply one gain value — is what it means to normalize audio.",
+      "bodyMore": [
+        "Just as useful is knowing what an audio normalizer does not do. It does not make loud parts quieter or quiet parts louder relative to each other, so it cannot even out a recording whose level drifts halfway through. It does not remove hiss, hum or background noise — whatever noise sits in the file rises by the same gain as the voice. And it does not change the character of the sound: the dynamics, the tone and the arrangement are left exactly as they were, because the gain touches every sample equally. If your file needs any of those jobs first, do them before you normalize audio; the tool then handles the last step in seconds. When the file is ready, the [audio normalization online](/) home page runs that loop on it — measure, gain, download — with no upload and no account."
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: −21.4 LUFS in, −16 LUFS out",
+      "body": "Say you have a voice recording that sounds fine on your headphones but is quietly mixed next to other episodes in a podcast player. Here is what the same run looks like with real numbers from the tool.",
+      "items": [
+        {
+          "title": "The input measurement",
+          "body": "You drop in the file and the tool reports −21.4 LUFS integrated loudness. That is 5.4 dB below the −16 LUFS podcast target — a gap a listener hears as \"this episode is too quiet\" even though nothing is technically wrong with the recording."
+        },
+        {
+          "title": "The gain the tool applies",
+          "body": "To reach −16 LUFS, the file needs one gain value of +5.4 dB, applied to every sample equally. Quiet passages rise 5.4 dB, loud passages rise 5.4 dB, and the space between them — the dynamics — does not change. That is the whole definition of normalizing audio: one measurement, one gain, one target."
+        },
+        {
+          "title": "The checked output",
+          "body": "After the gain is applied, the after-measurement reads −16.0 LUFS, confirming the file now sits on target. The tool also shows the true peak the gain leaves — the detail that matters next, because raising a file by 5.4 dB also raises its peaks by 5.4 dB."
+        }
+      ]
+    },
+    {
+      "id": "peak-vs-loudness",
+      "title": "Peak normalization vs loudness normalization",
+      "body": "Two different jobs share the word \"normalize\", and picking the wrong one is the most common mistake in this task.",
+      "items": [
+        {
+          "title": "Peak normalization aims at a ceiling",
+          "body": "Classic peak normalization looks at the highest sample in the file and applies gain until that peak touches a ceiling, such as −1 dBTP. It guarantees no clipping, but it says nothing about how loud the file sounds: a sparse, dynamic recording and a crushed, dense one can end up with identical peaks and very different perceived loudness."
+        },
+        {
+          "title": "Loudness normalization aims at perception",
+          "body": "Loudness normalization measures what the ear hears — integrated LUFS — and gains toward a target like −14 or −16 LUFS. That is what streaming and podcast platforms match on, and it is what the tool here does."
+        },
+        {
+          "title": "The clipping risk, and how to catch it",
+          "body": "Gain-only normalization can push true peak above the ceiling: if your file was already mastered hot and the needed gain is large, the loudest moments may clip after the gain is applied. This is why the tool shows the true peak the gain leaves. Check that number after processing — if it has crossed a safe ceiling, the fix is not more gain but a quieter starting recording or a different approach to the material."
+        }
+      ]
+    },
+    {
+      "id": "when-gain-is-wrong",
+      "title": "When gain-only normalization is the wrong fix",
+      "body": "Normalization is one gain value for the whole file. Two common problems need something else first.",
+      "items": [
+        {
+          "title": "Volume that drifts within the recording",
+          "body": "If the speaker leans away from the microphone halfway through and the level drops, one gain value cannot fix it — raising the whole file lifts the loud parts and the quiet parts by the same amount. Drifting volume needs compression or editing before normalizing, which is an editor's job, not this tool's."
+        },
+        {
+          "title": "Background noise that rides up with the voice",
+          "body": "Gain is deaf: it raises background hiss, room tone and fan noise by exactly as many decibels as it raises the voice. A noisy recording normalized from far below target comes back with the noise louder too. Clean the noise first, or record closer to the target, then normalize the result."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "The file never leaves your device",
+      "body": "Everything on this page — the measurement, the gain, the export — runs in your browser on your own machine. No upload, no account, no queue on a server: the file you dropped in stays where it is until you download the result. The verifiable version of that promise is on the [privacy page](/privacy/), which explains exactly what does and does not leave your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which target should I pick?",
+      "answer": "Go by destination: −14 LUFS for files headed to streaming, −16 LUFS for podcast and spoken-word delivery. If the same file serves both, the louder-listening context usually wins. The full reasoning per platform is on the [loudness normalization](/loudness-normalization/) page."
+    },
+    {
+      "question": "What does LUFS mean, in one line?",
+      "answer": "LUFS is the unit that measures how loud a file sounds to a human ear across its whole duration — closer to zero means louder, and platform targets are stated in it."
+    },
+    {
+      "question": "Does my file get uploaded anywhere?",
+      "answer": "No. The measurement and the gain happen entirely in your browser on your device; only the downloaded result is a new file, created locally. Details are on the [privacy page](/privacy/)."
+    },
+    {
+      "question": "Is this different from the MP3 or video normalizer pages?",
+      "answer": "The audio normalizer is the same; those pages are the same flow written for a specific file type. For music files see the [MP3 normalizer](/mp3-normalizer/); for clips with a video track, the [video audio normalizer](/video-audio-normalizer/)."
+    }
+  ]
+}
