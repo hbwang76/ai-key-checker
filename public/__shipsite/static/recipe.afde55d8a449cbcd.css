@@ -19,6 +19,10 @@ h1,h2,h3{font-family:'Familjen Grotesk',system-ui,sans-serif;font-weight:600;let
 a.quiet-action{color:var(--accent);text-decoration:underline}
  
 .ss-tool{background:var(--panel);color:var(--panel-text);border-radius:16px;max-width:100%}
+.ss-tool-body:not([data-split]){display:flex;flex-direction:column;gap:var(--ss-related,16px)}
+.ss-tool .tool-part,.ss-tool .result-part{display:flex;flex-direction:column;gap:var(--ss-related,16px);min-width:0}
+.ss-tool .tool-part>*,.ss-tool .result-part>*{margin:0}
+.ss-tool .fields{display:grid;gap:var(--ss-related,16px)}
 .ss-drop{border:1.5px dashed var(--panel-line);border-radius:var(--radius);min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--panel-dim);padding:20px;text-align:center;transition:background .15s,border-color .15s}
 .ss-drop:hover{border-color:var(--panel-dim);background:rgba(255,255,255,.03)}
 .ss-drop.dragover{border-color:var(--accent-bright);border-style:solid;background:rgba(233,162,59,.1)}
@@ -38,7 +42,7 @@ a.quiet-action{color:var(--accent);text-decoration:underline}
 .ss-field input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent-bright);border:none;cursor:pointer}
 .ss-field select:focus-visible,.ss-field input:focus-visible,.ss-tool .field select:focus-visible,.ss-tool .field input:focus-visible,.ss-drop .choose:focus-visible{outline:2px solid var(--accent-bright);outline-offset:1px}
 .ss-field-label,.ss-tool .field-label{font-size:14px;color:var(--panel-dim)}
-.ss-tool .field{min-width:0}
+.ss-tool .field{min-width:0;display:grid;gap:6px}
 .ss-tool .tool-hint{font-size:13px;color:var(--panel-dim)}
  
 .lufs-scale{position:relative;height:14px;border-radius:7px;background:var(--panel-raised);width:100%;max-width:560px}

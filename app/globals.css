@@ -860,7 +860,7 @@ textarea:focus-visible {
 }
 
 .legal-index a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
 }
 
@@ -945,7 +945,7 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   padding: 10px 2px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   font-size: 15px;
   text-decoration: underline;
@@ -1139,7 +1139,7 @@ textarea:focus-visible {
 
 .readout .ok {
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .nums {
