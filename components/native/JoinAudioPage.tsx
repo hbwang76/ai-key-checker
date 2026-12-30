@@ -4,7 +4,6 @@ import { renderInlineLinks } from "@/components/site/Faq";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { absoluteSiteUrl } from "@/lib/site-config";
 
 // Join audio: the joiner is this page's tool and its first screen — the
 // order list, the crossfade and the export live in the one panel. The frozen
@@ -19,17 +18,10 @@ function formatUpdated(value: string, locale: string): string {
 
 export default function JoinAudioPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language ?? "en");
-  const canonical = absoluteSiteUrl(route.path);
-  const jsonLd = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: content.h1,
-    url: canonical,
-    ...(content.lastUpdated ? { dateModified: content.lastUpdated } : {}),
-  });
+  // Structured data ships through the pinned shell (PageRenderer pageGraph:
+  // the WebPage node with h1, canonical URL and dateModified for this route).
   return (
     <>
-      <script type="application/ld+json">{jsonLd}</script>
       <SiteHeader config={config} route={route} />
       <main id="main" className="site-main">
         <div className="page-blocks">
